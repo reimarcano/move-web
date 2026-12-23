@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { origenVisita } from '../data/whatsapp';
 
 type OptionalPreferences = { analytics: boolean; maps: boolean };
 type StoredConsent = OptionalPreferences & { savedAt: number; version: 2 };
@@ -99,7 +100,7 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
       const method = WHATSAPP_HREF.test(href) ? 'whatsapp' : href.startsWith('tel:') ? 'phone' : null;
       if (!method) return;
       const leadSource = window.location.pathname || '/';
-      window.gtag?.('event', 'generate_lead', { method, lead_source: leadSource });
+      window.gtag?.('event', 'generate_lead', { method, lead_source: leadSource, traffic_origin: origenVisita() });
       /* Evento para GTM: el activador «Evento personalizado = whatsapp_click» dispara la conversión */
       if (method === 'whatsapp') {
         window.dataLayer?.push({
@@ -107,6 +108,7 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
           whatsapp_url: href,
           cta_text: (link?.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 100),
           lead_source: leadSource,
+          traffic_origin: origenVisita(),
         });
       }
     };

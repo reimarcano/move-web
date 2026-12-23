@@ -19,7 +19,7 @@ const pasos = [
   },
   {
     titulo: "Te recomendamos tu plan",
-    texto: "El que mejor encaja contigo. Si te apuntas, se descuenta de tu primer mes o bono.",
+    texto: "El que mejor encaja contigo. Si decides continuar, se descuenta de tu primer bono.",
     etiqueta: "Precio",
     dato: String(VALORACION_PRECIO),
   },

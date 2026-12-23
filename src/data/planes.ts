@@ -1,3 +1,5 @@
+import { whatsappUrl } from "./whatsapp";
+
 export interface PlanGrupal {
   nombre: string;
   frecuencia: string;
@@ -17,7 +19,6 @@ export const planesGrupales: PlanGrupal[] = [
 export const ventajasGrupales = ["Grupos de máx. 4 personas", "Validez de 35 días", "Descuentos en eventos MOVE"];
 
 export const planWhatsappUrl = (plan: PlanGrupal) =>
-  "https://wa.me/34654495508?text=" +
-  encodeURIComponent(
-    `Hola, me interesa el plan ${plan.nombre} (${plan.frecuencia}) de MOVE Pilates Boutique. ¿Podéis indicarme disponibilidad?`
+  whatsappUrl(
+    `me interesa el plan ${plan.nombre}, de ${plan.frecuencia.replace(" / ", " a la ")}. Me gustaría saber cómo podría empezar.`
   );

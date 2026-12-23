@@ -4,8 +4,7 @@
    de WhatsApp y preguntas), así la página solo se ocupa de la puesta en escena.
    ──────────────────────────────────────────── */
 
-const WHATSAPP = "https://wa.me/34654495508?text=";
-const whatsapp = (mensaje: string) => WHATSAPP + encodeURIComponent(mensaje);
+import { MENSAJES, whatsappUrl } from "./whatsapp";
 
 const retiro = (n: number) => `/assets/move-retiro-bienestar-sinergia-madrid-${String(n).padStart(2, "0")}-900.webp`;
 const brunch = (n: number | "portada") =>
@@ -83,7 +82,7 @@ export const experiencias: Experiencia[] = [
     cierre: {
       pregunta: "¿Quieres estar en el próximo retiro?",
       boton: "Apúntame al próximo retiro",
-      whatsapp: whatsapp("Hola, me gustaría apuntarme a la lista de espera del próximo retiro de bienestar MOVE."),
+      whatsapp: whatsappUrl(MENSAJES.listaRetiro),
     },
   },
   {
@@ -125,14 +124,12 @@ export const experiencias: Experiencia[] = [
     cierre: {
       pregunta: "¿Quieres estar en el próximo Pilates Brunch?",
       boton: "Apúntame al próximo brunch",
-      whatsapp: whatsapp("Hola, me gustaría apuntarme a la lista de espera del próximo Pilates Brunch de MOVE."),
+      whatsapp: whatsappUrl(MENSAJES.listaBrunch),
     },
   },
 ];
 
-export const WHATSAPP_LISTA_ESPERA = whatsapp(
-  "Hola, me gustaría apuntarme a la lista de espera de la próxima experiencia MOVE (retiro o Pilates Brunch).",
-);
+export const WHATSAPP_LISTA_ESPERA = whatsappUrl(MENSAJES.listaEventos);
 
 /* Preguntas que la gente hace (y que los buscadores y las IAs responden con esta página) */
 export const faqsEventos = [

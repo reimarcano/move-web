@@ -5,8 +5,9 @@ import FichaValoracion from '../components/FichaValoracion';
 import { VALORACION_WHATSAPP_URL } from '../data/valoracion';
 import { planesGrupales as planes } from '../data/planes';
 import { useNaceDelBorde } from '../hooks/useNaceDelBorde';
+import { MENSAJES, whatsappUrl } from '../data/whatsapp';
 
-const WHATSAPP_URL = 'https://wa.me/34654495508';
+const WHATSAPP_URL = whatsappUrl(MENSAJES.elegirPlan);
 
 interface Plan {
   nombre: string;
@@ -109,7 +110,7 @@ export default function Pricing() {
               Tu primera sesión guiada para conocer tu nivel, tu postura y tus objetivos.
             </p>
             <FichaValoracion />
-            <p className="pr-band-note reveal">Se descuenta de tu primer mes o bono.</p>
+            <p className="pr-band-note reveal">Se abona al reservar y se descuenta de tu primer bono.</p>
             <div className="pv-cta reveal">
               <a
                 href={VALORACION_WHATSAPP_URL}

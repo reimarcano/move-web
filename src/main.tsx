@@ -5,6 +5,7 @@ import { BrowserRouter } from 'react-router-dom';
 import App, { normalizePath, preloadPage } from './App.tsx';
 import { CookieConsentProvider } from './components/CookieConsent.tsx';
 import './index.css';
+import { iniciarOrigenWhatsapp } from './data/whatsapp';
 
 const app = (
   <StrictMode>
@@ -17,6 +18,8 @@ const app = (
     </HelmetProvider>
   </StrictMode>
 );
+
+iniciarOrigenWhatsapp();
 
 const container = document.getElementById('root')!;
 

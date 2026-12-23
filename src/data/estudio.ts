@@ -5,6 +5,7 @@
    ──────────────────────────────────────────── */
 
 import type { Foto, Momento } from "./eventos";
+import { MENSAJES, whatsappUrl } from "./whatsapp";
 
 const espacio = (n: number) => `/assets/${String(n).padStart(2, "0")}-move-pilates-pozuelo-900.webp`;
 const clase = (n: number) => `/assets/move-pilates-madrid-${String(n).padStart(2, "0")}-900.webp`;
@@ -92,6 +93,4 @@ export const GENESIS = {
     "Instructora y fundadora de MOVE Pilates Boutique en Pozuelo de Alarcón. Cada clase que diseña parte de una convicción: que moverse bien cambia cómo te sientes, cómo te mueves y cómo te habitas.",
 };
 
-export const WHATSAPP_VISITA =
-  "https://wa.me/34654495508?text=" +
-  encodeURIComponent("Hola, me gustaría conocer el estudio MOVE y reservar mi clase de valoración.");
+export const WHATSAPP_VISITA = whatsappUrl(MENSAJES.visita);
