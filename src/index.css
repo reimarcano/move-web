@@ -406,6 +406,12 @@ html {
     box-shadow: 0 4px 16px rgba(73, 53, 35, 0.18);
   }
 
+  /* CTA compacto del header: misma pieza que btn-primary, a la altura de la barra */
+  .header-cta {
+    padding: 9px 20px;
+    white-space: nowrap;
+  }
+
   .btn-inverted {
     font-family: var(--btn-font);
     font-size: var(--btn-font-size);

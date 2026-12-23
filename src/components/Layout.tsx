@@ -4,6 +4,7 @@ import { Menu, X, Instagram, MessageCircle } from 'lucide-react';
 import { CookieSettingsButton } from './CookieConsent';
 import InstagramFeed from './InstagramFeed';
 import { MENSAJES, whatsappUrl } from "../data/whatsapp";
+import { valoracionWhatsappUrl } from "../data/valoracion";
 
 // Páginas clave donde se muestra la galería de Instagram antes del footer
 const INSTAGRAM_FEED_PATHS = ['/', '/precios', '/estudio'];
@@ -79,7 +80,7 @@ export default function Layout() {
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 w-full h-full">
           {/* Desktop Nav */}
-          <div className="hidden md:grid grid-cols-3 items-center h-full">
+          <div className="hidden md:grid grid-cols-3 xl:grid-cols-[1fr_auto_1fr] xl:gap-x-12 items-center h-full">
             {/* Left Column */}
             <nav className="flex justify-end gap-8" aria-label="Navegación principal izquierda">
               {leftLinks.map((link) => (
@@ -107,18 +108,29 @@ export default function Layout() {
             </div>
 
             {/* Right Column */}
-            <nav className="flex justify-start gap-8" aria-label="Navegación principal derecha">
-              {rightLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  className={`nav-link ${location.pathname === link.path ? 'active' : ''}`}
-                  aria-current={location.pathname === link.path ? 'page' : undefined}
-                >
-                  {link.name}
-                </Link>
-              ))}
-            </nav>
+            <div className="flex items-center gap-6">
+              <nav className="flex justify-start gap-8 whitespace-nowrap" aria-label="Navegación principal derecha">
+                {rightLinks.map((link) => (
+                  <Link
+                    key={link.name}
+                    to={link.path}
+                    className={`nav-link ${location.pathname === link.path ? 'active' : ''}`}
+                    aria-current={location.pathname === link.path ? 'page' : undefined}
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+              </nav>
+              <a
+                href={valoracionWhatsappUrl()}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary header-cta ml-auto !hidden xl:!inline-block"
+                aria-label="Reserva tu clase de prueba por WhatsApp"
+              >
+                Reserva tu clase
+              </a>
+            </div>
           </div>
 
           {/* Mobile Header Content */}
@@ -132,6 +144,16 @@ export default function Layout() {
               />
             </Link>
 
+            <div className="flex items-center gap-4">
+            <a
+              href={valoracionWhatsappUrl()}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-primary header-cta"
+              aria-label="Reserva tu clase de prueba por WhatsApp"
+            >
+              Reserva tu clase
+            </a>
             <button
               className="text-negro-move"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -141,6 +163,7 @@ export default function Layout() {
             >
               {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
             </button>
+            </div>
           </div>
         </div>
 
