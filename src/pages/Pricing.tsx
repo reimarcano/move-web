@@ -110,7 +110,7 @@ export default function Pricing() {
                 Tu primera sesión guiada para conocer tu nivel, tu postura y tus objetivos.
               </p>
               <FichaValoracion />
-              <p className="pv-card-note">Se descuenta de tu primer mes o bono.</p>
+              <p className="pv-card-note">Se abona al reservar y se descuenta de tu primer bono.</p>
               <a
                 href={valoracionWhatsappUrl()}
                 target="_blank"

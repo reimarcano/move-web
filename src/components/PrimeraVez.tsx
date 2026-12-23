@@ -13,7 +13,7 @@ const pasos = [
   },
   {
     titulo: "Te recomendamos tu plan",
-    texto: `Y si te apuntas, descontamos los ${VALORACION_PRECIO} € de tu primer mes o bono.`,
+    texto: `Y si decides continuar, descontamos los ${VALORACION_PRECIO} € de tu primer bono.`,
   },
 ];
 
