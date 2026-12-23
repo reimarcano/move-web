@@ -18,7 +18,7 @@ export const faqs: FAQ[] = [
   {
     question: "¿Tenéis clase de prueba?",
     answer:
-      "Sí: una clase de valoración de 50 minutos por 18 €. Conocemos tu nivel, tu postura y tus objetivos, y te recomendamos el plan que mejor encaja contigo. Si te apuntas, los 18 € se descuentan de tu primer mes o bono.",
+      "Sí: una clase de valoración de 50 minutos por 18 €. Conocemos tu nivel, tu postura y tus objetivos, y te recomendamos el plan que mejor encaja contigo. Se abonan al reservar y, si decides continuar, se descuentan de tu primer bono.",
     link: { label: "Reservar por WhatsApp", href: VALORACION_WHATSAPP_URL },
   },
   {
@@ -29,7 +29,7 @@ export const faqs: FAQ[] = [
   {
     question: "¿Cuáles son las tarifas de Move Pilates Reformer en Pozuelo?",
     answer:
-      "Clases grupales (máximo 4 personas): 115 €/mes con 1 sesión semanal, 190 € con 2 y 220 € con 3. Sesiones privadas 1:1: bono de 4 por 210 € o de 8 por 400 €. Todas las clases duran 50 minutos. Puedes empezar con la clase de valoración de 18 €, que se descuenta de tu primer plan.",
+      "Clases grupales (máximo 4 personas): 115 €/mes con 1 sesión semanal, 190 € con 2 y 220 € con 3. Sesiones privadas 1:1: bono de 4 por 210 € o de 8 por 400 €. Todas las clases duran 50 minutos. Puedes empezar con la clase de valoración de 18 €, que se abona al reservar y se descuenta de tu primer bono si decides continuar.",
     link: { label: "Ver todas las tarifas", href: "/precios" },
   },
   {

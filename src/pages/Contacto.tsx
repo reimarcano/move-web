@@ -2,6 +2,7 @@ import { MapPin, Clock, Phone, Mail, Instagram } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useCookieConsent } from '../components/CookieConsent';
+import { MENSAJES, whatsappUrl } from "../data/whatsapp";
 
 const horario = [
   { dias: 'Lunes y Miércoles', horas: '8:00 – 21:00' },
@@ -75,7 +76,7 @@ export default function Contacto() {
 
           <div className="ct-bloque">
             <a
-              href="https://wa.me/34654495508"
+              href={whatsappUrl(MENSAJES.contacto)}
               target="_blank"
               rel="noreferrer"
               className="btn-primary w-full md:w-auto"

@@ -7,12 +7,13 @@ import PrimeraVez from "../components/PrimeraVez";
 import TextoRespira from "../components/TextoRespira";
 import PlanesGrupales from "../components/PlanesGrupales";
 import FaqItem from "../components/FaqItem";
+import { MENSAJES, whatsappUrl } from "../data/whatsapp";
 
 /* ────────────────────────────────────────────
    Constants
    ──────────────────────────────────────────── */
 
-const WHATSAPP_URL = "https://wa.me/34654495508";
+const WHATSAPP_URL = whatsappUrl(MENSAJES.dudas);
 
 /* ────────────────────────────────────────────
    Feature cards data

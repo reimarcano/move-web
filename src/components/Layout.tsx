@@ -4,6 +4,10 @@ import { CookieSettingsButton } from './CookieConsent';
 import InstagramFeed from './InstagramFeed';
 import { useScrollSereno } from '../hooks/useScrollSereno';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { MENSAJES, whatsappUrl } from '../data/whatsapp';
+import { VALORACION_WHATSAPP_URL } from '../data/valoracion';
+
+const WHATSAPP_GENERAL = whatsappUrl(MENSAJES.general);
 
 // Páginas clave donde se muestra la galería de Instagram antes del footer
 const INSTAGRAM_FEED_PATHS = ['/', '/precios', '/estudio'];
@@ -112,7 +116,7 @@ export default function Layout() {
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 w-full h-full">
           {/* Desktop Nav */}
-          <div className="hidden md:grid grid-cols-3 items-center h-full">
+          <div className="hidden md:grid grid-cols-3 xl:grid-cols-[1fr_auto_1fr] xl:gap-x-12 items-center h-full">
             {/* Left Column */}
             <nav className="flex justify-end gap-8" aria-label="Navegación principal izquierda">
               {leftLinks.map((link) => (
@@ -133,6 +137,8 @@ export default function Layout() {
                 <img 
                   src="/assets/logo-move.webp" 
                   alt="Logo de MOVE Pilates Boutique" 
+                  width={461}
+                  height={108}
                   className="h-6 w-auto object-contain"
                   referrerPolicy="no-referrer"
                 />
@@ -140,18 +146,29 @@ export default function Layout() {
             </div>
 
             {/* Right Column */}
-            <nav className="flex justify-start gap-8" aria-label="Navegación principal derecha">
-              {rightLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  className={`nav-link ${pathname === link.path ? 'active' : ''}`}
-                  aria-current={pathname === link.path ? 'page' : undefined}
-                >
-                  {link.name}
-                </Link>
-              ))}
-            </nav>
+            <div className="flex items-center gap-6">
+              <nav className="flex justify-start gap-8 whitespace-nowrap" aria-label="Navegación principal derecha">
+                {rightLinks.map((link) => (
+                  <Link
+                    key={link.name}
+                    to={link.path}
+                    className={`nav-link ${pathname === link.path ? 'active' : ''}`}
+                    aria-current={pathname === link.path ? 'page' : undefined}
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+              </nav>
+              <a
+                href={VALORACION_WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary header-cta ml-auto !hidden xl:!inline-block"
+                aria-label="Reserva tu clase de prueba por WhatsApp"
+              >
+                Reserva tu clase
+              </a>
+            </div>
           </div>
 
           {/* Mobile Header Content */}
@@ -160,22 +177,35 @@ export default function Layout() {
               <img 
                 src="/assets/logo-move.webp" 
                 alt="Logo de MOVE Pilates Boutique" 
+                width={461}
+                height={108}
                 className="h-[21px] w-auto object-contain"
                 referrerPolicy="no-referrer"
               />
             </Link>
 
-            <button
-              className={`mnav-toggle${mobileMenuOpen ? ' is-open' : ''}`}
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-menu"
-              aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
-            >
-              {/* Dos líneas finas que se cruzan al abrir */}
-              <span aria-hidden="true" />
-              <span aria-hidden="true" />
-            </button>
+            <div className="flex items-center gap-4">
+              <a
+                href={VALORACION_WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary header-cta"
+                aria-label="Reserva tu clase de prueba por WhatsApp"
+              >
+                Reserva tu clase
+              </a>
+              <button
+                className={`mnav-toggle${mobileMenuOpen ? ' is-open' : ''}`}
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-menu"
+                aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+              >
+                {/* Dos líneas finas que se cruzan al abrir */}
+                <span aria-hidden="true" />
+                <span aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -204,7 +234,7 @@ export default function Layout() {
           ))}
         </nav>
         <div className="mnav__foot" style={{ '--i': navLinks.length } as CSSProperties}>
-          <a href="https://wa.me/34654495508" target="_blank" rel="noreferrer">WhatsApp</a>
+          <a href={WHATSAPP_GENERAL} target="_blank" rel="noreferrer">WhatsApp</a>
           <a href="https://instagram.com/move.pilatesboutique" target="_blank" rel="noreferrer">Instagram</a>
           <p>Av. de Europa, 31 · Pozuelo de Alarcón</p>
         </div>
@@ -231,7 +261,7 @@ export default function Layout() {
         </div>
         
         <a 
-          href="https://wa.me/34654495508" 
+          href={WHATSAPP_GENERAL} 
           target="_blank" 
           rel="noreferrer"
           className="whatsapp-bubble w-[52px] h-[52px] md:w-[56px] md:h-[56px] bg-marron-move rounded-full flex items-center justify-center text-crema-move shadow-[0_4px_16px_rgba(73, 53, 35, 0.30)] hover:bg-hover-move hover:scale-108 transition-all duration-200 ease-in-out"
@@ -262,8 +292,12 @@ export default function Layout() {
             <div className="sm:col-span-2 lg:col-span-1">
               <Link to="/" className="inline-block">
                 <img 
-                  src="/assets/move pilates boutique pozuelo_logo.png" 
+                  src="/assets/move-logo-pozuelo-720.webp" 
                   alt="MOVE Pilates Boutique" 
+                  width={720}
+                  height={232}
+                  loading="lazy"
+                  decoding="async"
                   className="h-8 md:h-9 w-auto object-contain brightness-0 invert"
                   referrerPolicy="no-referrer"
                 />
@@ -284,8 +318,8 @@ export default function Layout() {
 
             {/* Column 2 - Estudio */}
             <div>
-              <h4 
-                className="mb-5 font-normal"
+              <h2 
+                className="mb-5 font-normal leading-normal"
                 style={{ 
                   fontFamily: 'var(--font-sans)',
                   fontSize: 'var(--fs-micro)',
@@ -295,7 +329,7 @@ export default function Layout() {
                 }}
               >
                 ESTUDIO
-              </h4>
+              </h2>
               <p 
                 style={{ 
                   fontFamily: 'var(--font-sans)',
@@ -326,8 +360,8 @@ export default function Layout() {
 
             {/* Column 3 - Contacto */}
             <div>
-              <h4 
-                className="mb-5 font-normal"
+              <h2 
+                className="mb-5 font-normal leading-normal"
                 style={{ 
                   fontFamily: 'var(--font-sans)',
                   fontSize: 'var(--fs-micro)',
@@ -337,10 +371,10 @@ export default function Layout() {
                 }}
               >
                 CONTACTO
-              </h4>
+              </h2>
               <div className="flex flex-col gap-3">
                 <a 
-                  href="https://wa.me/34654495508" 
+                  href={WHATSAPP_GENERAL} 
                   target="_blank" 
                   rel="noreferrer" 
                   className="flex items-center gap-[10px] transition-all duration-200 ease-in-out group"
@@ -397,8 +431,8 @@ export default function Layout() {
 
             {/* Column 4 - Páginas */}
             <div>
-              <h4 
-                className="mb-5 font-normal"
+              <h2 
+                className="mb-5 font-normal leading-normal"
                 style={{ 
                   fontFamily: 'var(--font-sans)',
                   fontSize: 'var(--fs-micro)',
@@ -408,7 +442,7 @@ export default function Layout() {
                 }}
               >
                 PÁGINAS
-              </h4>
+              </h2>
               <nav className="flex flex-col" aria-label="Navegación del pie de página">
                 {[
                   { name: 'Clases', path: '/clases' },
