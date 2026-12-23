@@ -1038,7 +1038,7 @@ html {
 .ev-text { max-width: 640px; margin: 0 auto; line-height: 1.85; }
 .ev-frase { max-width: 32ch; margin: var(--section-y) auto 48px; text-align: center; color: var(--color-dark); text-wrap: balance; }
 .ev-separador { margin-bottom: var(--section-y); }
-/* Galería: las formaciones salen del margen de la sección (ver GaleriaFormaciones) */
+/* Galería: sale del margen de la sección, a sangre (ver GaleriaHorizontal) */
 .ev-gallery { margin-inline: calc(var(--section-x) * -1); }
 
 /* ── Nuestro estudio · galerías y quién te guía ── */
@@ -1643,22 +1643,36 @@ html {
   .ritual__panel img, .ritual__momento, .ritual__list::after { transition: none; }
 }
 
-/* ── Nuestro estudio · Galería en formaciones ──
-   Punto → anillo → columna con la foto activa grande en el centro. Sin textos al lado. */
-.formacion { position: relative; height: var(--formacion-h); }
-.formacion__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.formacion__item { position: absolute; left: 50%; top: 50%; height: var(--formacion-alto, 70svh); aspect-ratio: 9 / 14; padding: 0; border: 0; overflow: hidden; background: var(--color-soft); cursor: pointer; }
-.formacion__item img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; -webkit-user-drag: none; user-select: none; }
-.formacion__item:focus-visible { outline: 1px solid var(--color-dark); outline-offset: 4px; }
+/* ── Nuestro estudio · El barrido ──
+   Fotos verticales a sangre en una escena fija: cada hoja entra por la derecha y barre a la
+   anterior; el texto cambia justo en el borde (ver GaleriaBarrido) */
+.barrido { --por-hoja: 78svh; position: relative; height: calc((var(--hojas) - 1) * var(--por-hoja) + 100svh); }
+.barrido__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; overflow: clip; background: var(--color-soft); }
+.barrido__hoja { position: absolute; inset: 0; display: flex; }
+.barrido__foto { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; }
+.barrido__foto + .barrido__foto { box-shadow: -1px 0 0 var(--color-base); }
+.barrido__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+.barrido__velo { position: absolute; inset: 0; background: rgba(30, 22, 17, 0.42); pointer-events: none; }
+/* El titular queda siempre a la misma altura: así una frase continúa en la otra al cruzar el borde */
+.barrido__texto { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 var(--section-x); text-align: center; pointer-events: none; }
+.barrido__titulo { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(36px, 4.8vw, 92px); line-height: 1.05; letter-spacing: -0.015em; color: var(--color-base); text-wrap: balance; }
+.barrido__titulo em { font-style: italic; }
+.barrido__enlace { position: absolute; left: 50%; bottom: clamp(48px, 11svh, 104px); translate: -50% 0; padding: 12px 0 6px; font-family: var(--font-serif); font-style: italic; font-size: var(--fs-h4, 20px); color: var(--color-base); border-bottom: 1px solid rgb(247 242 235 / 0.5); pointer-events: auto; transition: border-color 0.4s var(--ease-move); }
+.barrido__enlace:hover { border-color: var(--color-base); }
+.barrido__enlace:focus-visible { outline: 1px solid var(--color-base); outline-offset: 6px; }
+.es-cierre .m-foot { margin-top: 0; }
 
-/* El logo de MOVE en el centro del anillo: las fotos salen de él */
-.formacion__logo { position: absolute; left: 50%; top: 50%; z-index: 0; width: min(150px, 30vw); height: auto; opacity: 0; transform: translate(-50%, -50%) scale(0.7); pointer-events: none; will-change: transform, opacity; }
+/* En ordenador la rueda avanza más que el dedo: pide más recorrido por hoja */
+@media (min-width: 768px) {
+  .barrido { --por-hoja: 100svh; }
+}
+@media (max-width: 767px) {
+  .barrido__foto:not(.barrido__foto--movil) { display: none; }
+}
 
-/* Movimiento reducido: una tira plana que se desliza */
-.formacion--static .formacion__logo { display: none; }
-.formacion--static { height: auto; }
-.formacion--static .formacion__stage { position: relative; height: auto; overflow: visible; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; }
-.formacion--static .formacion__item { position: relative; left: auto; top: auto; flex: none; height: 60svh; transform: none; }
+/* Movimiento reducido: las hojas, una debajo de otra */
+.barrido--static, .barrido--static .barrido__stage { position: relative; height: auto; }
+.barrido--static .barrido__hoja { position: relative; height: 100svh; }
 
 /* ── Visor de fotos ── */
 .visor { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 64px 16px 40px; background: rgb(73 53 35 / 0.97); animation: visor-in 0.35s var(--ease-move) both; }
