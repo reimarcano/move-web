@@ -5,9 +5,12 @@
    ──────────────────────────────────────────── */
 
 import type { Foto, Momento } from "./eventos";
+import { instagramPosts } from "./instagram";
 import { MENSAJES, whatsappUrl } from "./whatsapp";
 
 const espacio = (n: number) => `/assets/${String(n).padStart(2, "0")}-move-pilates-pozuelo-900.webp`;
+const instagram = (n: number): Foto =>
+  instagramPosts.find((post) => post.src.includes(`-${String(n).padStart(2, "0")}.`))!;
 const clase = (n: number) => `/assets/move-pilates-madrid-${String(n).padStart(2, "0")}-900.webp`;
 
 export const APERTURA_ESTUDIO = {
@@ -72,15 +75,54 @@ export const momentosEspacio: Momento[] = [
   },
 ];
 
-export const galeriaClases: Foto[] = [
-  { src: clase(1), alt: "Instructora acompañando un ejercicio avanzado en el reformer" },
-  { src: clase(4), alt: "Alumna en un estiramiento en arco sobre el reformer a contraluz" },
-  { src: clase(7), alt: "Instructora corrigiendo a una alumna en un ejercicio con correas" },
-  { src: clase(8), alt: "Dos alumnas trabajando piernas con correas en el reformer" },
-  { src: clase(10), alt: "Alumna con aro de Pilates de rodillas sobre el reformer" },
-  { src: clase(11), alt: "Alumna trabajando con aro de Pilates en clase grupal" },
-  { src: clase(13), alt: "Alumna en un ejercicio de equilibrio con correa sobre el reformer" },
-  { src: clase(15), alt: "Clase grupal de Pilates Reformer en MOVE Pozuelo" },
+/* La galería: cada hoja, tres fotos verticales y una frase que las describe a las tres
+   (si cambias una foto, que siga contando lo mismo). En el móvil se ve solo la del centro.
+   La última lleva al perfil de Instagram */
+export const galeriaEstudio: { titulo: string; enfasis: string; fotos: [Foto, Foto, Foto] }[] = [
+  {
+    /* Ejercicios, a contraluz */
+    titulo: "El movimiento en",
+    enfasis: "cada sesión.",
+    fotos: [
+      { src: clase(8), alt: "Dos alumnas trabajando piernas con correas en el reformer" },
+      { src: clase(1), alt: "Instructora acompañando un ejercicio avanzado en el reformer" },
+      { src: clase(4), alt: "Alumna en un estiramiento en arco sobre el reformer a contraluz" },
+    ],
+  },
+  {
+    /* Clases en grupo */
+    titulo: "Grupos reducidos de",
+    enfasis: "máximo 4 personas.",
+    fotos: [
+      { src: clase(2), alt: "Alumnas haciendo shoulder bridge a la vez en sus reformers" },
+      { src: clase(15), alt: "Clase grupal de Pilates Reformer en MOVE Pozuelo" },
+      { src: clase(11), alt: "Alumna trabajando con aro de Pilates en clase grupal" },
+    ],
+  },
+  {
+    /* Correcciones de la instructora */
+    titulo: "La atención en",
+    enfasis: "cada gesto.",
+    fotos: [
+      instagram(12),
+      { src: clase(7), alt: "Instructora corrigiendo a una alumna en un ejercicio con correas" },
+      instagram(9),
+    ],
+  },
+  {
+    /* Objetos de cerca */
+    titulo: "El cuidado en",
+    enfasis: "cada detalle.",
+    fotos: [{ src: clase(9), alt: "Detalle del muelle y la barra del reformer" }, ARO, TOALLA],
+  },
+  {
+    /* El estudio, sin nadie */
+    titulo: "La calma en",
+    enfasis: "cada pausa.",
+    fotos: [PLANTAS, SALA, RINCON],
+  },
+  /* La comunidad */
+  { titulo: "Sigue el", enfasis: "movimiento.", fotos: [instagram(7), instagram(11), instagram(2)] },
 ];
 
 export const GENESIS = {
