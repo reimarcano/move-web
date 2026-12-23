@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { VALORACION_PRECIO, VALORACION_WHATSAPP_URL } from "../data/valoracion";
+import { VALORACION_PRECIO, valoracionWhatsappUrl } from "../data/valoracion";
 import FichaValoracion from "./FichaValoracion";
 
 const pasos = [
@@ -128,7 +128,7 @@ export default function PrimeraVez() {
 
           <div className="pv-cta reveal reveal-delay-3">
             <a
-              href={VALORACION_WHATSAPP_URL}
+              href={valoracionWhatsappUrl()}
               target="_blank"
               rel="noreferrer"
               aria-label="Reservar clase de valoración por WhatsApp"

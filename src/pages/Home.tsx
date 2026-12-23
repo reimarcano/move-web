@@ -5,13 +5,13 @@ import { faqs } from "../data/faqs";
 import Reviews from "../components/Reviews";
 import PrimeraVez from "../components/PrimeraVez";
 import PlanesGrupales from "../components/PlanesGrupales";
-import { VALORACION_WHATSAPP_URL } from "../data/valoracion";
+import { valoracionWhatsappUrl } from "../data/valoracion";
+import { MENSAJES, whatsappUrl } from "../data/whatsapp";
 
 /* ────────────────────────────────────────────
    Constants
    ──────────────────────────────────────────── */
 
-const WHATSAPP_URL = "https://wa.me/34654495508";
 
 /* ────────────────────────────────────────────
    Feature cards data
@@ -136,7 +136,7 @@ export default function Home() {
 
           <div className="reveal reveal-delay-1 mt-4">
             <a
-              href={VALORACION_WHATSAPP_URL}
+              href={valoracionWhatsappUrl()}
               target="_blank"
               rel="noreferrer"
               aria-label="Reserva tu clase de prueba por WhatsApp"
@@ -234,7 +234,7 @@ export default function Home() {
           <div className="m-foot reveal">
             <p className="m-closing">¿Tienes más preguntas?</p>
             <a
-              href={WHATSAPP_URL}
+              href={whatsappUrl(MENSAJES.dudas)}
               target="_blank"
               rel="noreferrer"
               className="btn-primary"

@@ -1,5 +1,6 @@
 import clasesGrupales from "../assets/move-pilates-pozuelo-grupos-01.webp";
 import sesionesPrivadas from "../assets/move-pilates-madrid-05.webp";
+import { MENSAJES, whatsappUrl } from "../data/whatsapp";
 
 interface Formato {
   foto: string;
@@ -145,7 +146,7 @@ export default function Classes() {
           </p>
           <p className="m-closing">¿No sabes cuál es tu formato?</p>
           <a
-            href="https://wa.me/34654495508"
+            href={whatsappUrl(MENSAJES.elegirClase)}
             target="_blank"
             rel="noreferrer"
             className="btn-primary"

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import movePilatesMadrid05 from '../assets/move-pilates-madrid-05.webp';
+import { MENSAJES, whatsappUrl } from "../data/whatsapp";
 // Gallery 1: Nuestro Espacio
 const espacioImages = [
   '/assets/01-move-pilates-pozuelo.webp',
@@ -417,7 +418,7 @@ export default function NuestroEstudio() {
         <div className="m-foot mt-0 reveal">
           <p className="m-closing">¿Quieres conocer el estudio en persona?</p>
           <a
-            href="https://wa.me/34654495508"
+            href={whatsappUrl(MENSAJES.visita)}
             target="_blank"
             rel="noreferrer"
             className="btn-primary"

@@ -1,3 +1,4 @@
+import { origenVisita } from '../data/whatsapp';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 type OptionalPreferences = { analytics: boolean; maps: boolean };
@@ -77,7 +78,7 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
       if (!(target instanceof Element)) return;
       const href = target.closest('a')?.getAttribute('href') ?? '';
       const method = href.includes('wa.me/34654495508') ? 'whatsapp' : href.startsWith('tel:+34654495508') ? 'phone' : null;
-      if (method) window.gtag?.('event', 'generate_lead', { method, lead_source: window.location.pathname || '/' });
+      if (method) window.gtag?.('event', 'generate_lead', { method, lead_source: window.location.pathname || '/', traffic_origin: origenVisita() });
     };
     document.addEventListener('click', trackLead);
     return () => document.removeEventListener('click', trackLead);

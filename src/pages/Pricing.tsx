@@ -1,10 +1,10 @@
 import { MessageCircle } from 'lucide-react';
 import Reviews from '../components/Reviews';
 import FichaValoracion from '../components/FichaValoracion';
-import { VALORACION_WHATSAPP_URL } from '../data/valoracion';
+import { valoracionWhatsappUrl } from '../data/valoracion';
+import { MENSAJES, whatsappUrl } from '../data/whatsapp';
 import { planesGrupales as planes } from '../data/planes';
 
-const WHATSAPP_URL = 'https://wa.me/34654495508';
 
 interface Plan {
   nombre: string;
@@ -112,7 +112,7 @@ export default function Pricing() {
               <FichaValoracion />
               <p className="pv-card-note">Se descuenta de tu primer mes o bono.</p>
               <a
-                href={VALORACION_WHATSAPP_URL}
+                href={valoracionWhatsappUrl()}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Reservar clase de valoración por WhatsApp"
@@ -132,7 +132,7 @@ export default function Pricing() {
             </p>
             <div className="m-foot pt-10 border-t border-line reveal">
               <p className="m-closing">¿Dudas sobre qué plan elegir?</p>
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-outline inline-flex items-center gap-2">
+              <a href={whatsappUrl(MENSAJES.elegirPlan)} target="_blank" rel="noreferrer" className="btn-outline inline-flex items-center gap-2">
                 <MessageCircle size={16} aria-hidden="true" />
                 Escríbenos por WhatsApp
               </a>

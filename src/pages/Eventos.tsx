@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { MENSAJES, whatsappUrl } from "../data/whatsapp";
 
 // --- Components ---
 
@@ -570,7 +571,7 @@ export default function Eventos() {
 
           <div className="m-foot mt-8 gap-3 reveal reveal-delay-3">
             <a
-              href="https://wa.me/34654495508"
+              href={whatsappUrl(MENSAJES.eventos)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary inline-flex items-center gap-2"

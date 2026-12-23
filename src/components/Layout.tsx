@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X, Instagram, MessageCircle } from 'lucide-react';
 import { CookieSettingsButton } from './CookieConsent';
 import InstagramFeed from './InstagramFeed';
+import { MENSAJES, whatsappUrl } from "../data/whatsapp";
 
 // Páginas clave donde se muestra la galería de Instagram antes del footer
 const INSTAGRAM_FEED_PATHS = ['/', '/precios', '/estudio'];
@@ -185,7 +186,7 @@ export default function Layout() {
         </div>
         
         <a 
-          href="https://wa.me/34654495508" 
+          href={whatsappUrl(MENSAJES.general)} 
           target="_blank" 
           rel="noreferrer"
           className="whatsapp-bubble w-[52px] h-[52px] md:w-[56px] md:h-[56px] bg-marron-move rounded-full flex items-center justify-center text-crema-move shadow-[0_4px_16px_rgba(73, 53, 35, 0.30)] hover:bg-hover-move hover:scale-108 transition-all duration-200 ease-in-out"
@@ -294,7 +295,7 @@ export default function Layout() {
               </h4>
               <div className="flex flex-col gap-3">
                 <a 
-                  href="https://wa.me/34654495508" 
+                  href={whatsappUrl(MENSAJES.general)} 
                   target="_blank" 
                   rel="noreferrer" 
                   className="flex items-center gap-[10px] transition-all duration-200 ease-in-out group"
