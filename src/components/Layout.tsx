@@ -3,8 +3,12 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X, Instagram, MessageCircle } from 'lucide-react';
 import { CookieSettingsButton } from './CookieConsent';
 import InstagramFeed from './InstagramFeed';
-import { MENSAJES, whatsappUrl } from "../data/whatsapp";
-import { valoracionWhatsappUrl } from "../data/valoracion";
+import { useScrollSereno } from '../hooks/useScrollSereno';
+import { useScrollReveal } from '../hooks/useScrollReveal';
+import { MENSAJES, whatsappUrl } from '../data/whatsapp';
+import { VALORACION_WHATSAPP_URL } from '../data/valoracion';
+
+const WHATSAPP_GENERAL = whatsappUrl(MENSAJES.general);
 
 // Páginas clave donde se muestra la galería de Instagram antes del footer
 const INSTAGRAM_FEED_PATHS = ['/', '/precios', '/estudio'];
@@ -14,6 +18,15 @@ export default function Layout() {
   const [lastScrollY, setLastScrollY] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const pathname = location.pathname.replace(/\/+$/, '') || '/';
+
+  /* Entradas al hacer scroll. Va aquí, dentro del Suspense de las rutas, y no en App:
+     así no toca el HTML precompilado hasta que React lo ha hidratado (lo que está
+     dentro de un Suspense se hidrata en una segunda pasada). */
+  useScrollReveal();
+
+  // Scroll sereno en toda la web: cada gesto de rueda avanza algo menos y llega con inercia
+  useScrollSereno();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -54,8 +67,8 @@ export default function Layout() {
   const navLinks = [
     { name: 'Clases', path: '/clases' },
     { name: 'Precios', path: '/precios' },
-    { name: 'Eventos', path: '/eventos' },
     { name: 'Nuestro Estudio', path: '/estudio' },
+    { name: 'Eventos', path: '/eventos' },
     { name: 'Contacto', path: '/contacto' },
   ];
 
@@ -87,8 +100,8 @@ export default function Layout() {
                 <Link
                   key={link.name}
                   to={link.path}
-                  className={`nav-link ${location.pathname === link.path ? 'active' : ''}`}
-                  aria-current={location.pathname === link.path ? 'page' : undefined}
+                  className={`nav-link ${pathname === link.path ? 'active' : ''}`}
+                  aria-current={pathname === link.path ? 'page' : undefined}
                 >
                   {link.name}
                 </Link>
@@ -101,6 +114,8 @@ export default function Layout() {
                 <img 
                   src="/assets/logo-move.webp" 
                   alt="Logo de MOVE Pilates Boutique" 
+                  width={461}
+                  height={108}
                   className="h-6 w-auto object-contain"
                   referrerPolicy="no-referrer"
                 />
@@ -114,15 +129,15 @@ export default function Layout() {
                   <Link
                     key={link.name}
                     to={link.path}
-                    className={`nav-link ${location.pathname === link.path ? 'active' : ''}`}
-                    aria-current={location.pathname === link.path ? 'page' : undefined}
+                    className={`nav-link ${pathname === link.path ? 'active' : ''}`}
+                    aria-current={pathname === link.path ? 'page' : undefined}
                   >
                     {link.name}
                   </Link>
                 ))}
               </nav>
               <a
-                href={valoracionWhatsappUrl()}
+                href={VALORACION_WHATSAPP_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-primary header-cta ml-auto !hidden xl:!inline-block"
@@ -139,30 +154,32 @@ export default function Layout() {
               <img 
                 src="/assets/logo-move.webp" 
                 alt="Logo de MOVE Pilates Boutique" 
+                width={461}
+                height={108}
                 className="h-[21px] w-auto object-contain"
                 referrerPolicy="no-referrer"
               />
             </Link>
 
             <div className="flex items-center gap-4">
-            <a
-              href={valoracionWhatsappUrl()}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-primary header-cta"
-              aria-label="Reserva tu clase de prueba por WhatsApp"
-            >
-              Reserva tu clase
-            </a>
-            <button
-              className="text-negro-move"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-menu"
-              aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
-            >
-              {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
-            </button>
+              <a
+                href={VALORACION_WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary header-cta"
+                aria-label="Reserva tu clase de prueba por WhatsApp"
+              >
+                Reserva tu clase
+              </a>
+              <button
+                className="text-negro-move"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-menu"
+                aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+              >
+                {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+              </button>
             </div>
           </div>
         </div>
@@ -186,7 +203,7 @@ export default function Layout() {
                   key={link.name}
                   to={link.path}
                   className="text-h2 font-serif text-negro-move"
-                  aria-current={location.pathname === link.path ? 'page' : undefined}
+                  aria-current={pathname === link.path ? 'page' : undefined}
                 >
                   {link.name}
                 </Link>
@@ -209,7 +226,7 @@ export default function Layout() {
         </div>
         
         <a 
-          href={whatsappUrl(MENSAJES.general)} 
+          href={WHATSAPP_GENERAL} 
           target="_blank" 
           rel="noreferrer"
           className="whatsapp-bubble w-[52px] h-[52px] md:w-[56px] md:h-[56px] bg-marron-move rounded-full flex items-center justify-center text-crema-move shadow-[0_4px_16px_rgba(73, 53, 35, 0.30)] hover:bg-hover-move hover:scale-108 transition-all duration-200 ease-in-out"
@@ -228,7 +245,7 @@ export default function Layout() {
       </div>
 
       {/* Galería de Instagram */}
-      {INSTAGRAM_FEED_PATHS.includes(location.pathname.replace(/\/$/, '') || '/') && <InstagramFeed />}
+      {INSTAGRAM_FEED_PATHS.includes(pathname) && <InstagramFeed />}
 
       {/* Footer */}
       <footer className="bg-[#493523] text-[#F6F3EC] py-12 md:py-16 px-[24px] md:px-[8%]">
@@ -240,8 +257,12 @@ export default function Layout() {
             <div className="sm:col-span-2 lg:col-span-1">
               <Link to="/" className="inline-block">
                 <img 
-                  src="/assets/move pilates boutique pozuelo_logo.png" 
+                  src="/assets/move-logo-pozuelo-720.webp" 
                   alt="MOVE Pilates Boutique" 
+                  width={720}
+                  height={232}
+                  loading="lazy"
+                  decoding="async"
                   className="h-8 md:h-9 w-auto object-contain brightness-0 invert"
                   referrerPolicy="no-referrer"
                 />
@@ -262,8 +283,8 @@ export default function Layout() {
 
             {/* Column 2 - Estudio */}
             <div>
-              <h4 
-                className="mb-5 font-normal"
+              <h2 
+                className="mb-5 font-normal leading-normal"
                 style={{ 
                   fontFamily: 'var(--font-sans)',
                   fontSize: 'var(--fs-micro)',
@@ -273,7 +294,7 @@ export default function Layout() {
                 }}
               >
                 ESTUDIO
-              </h4>
+              </h2>
               <p 
                 style={{ 
                   fontFamily: 'var(--font-sans)',
@@ -304,8 +325,8 @@ export default function Layout() {
 
             {/* Column 3 - Contacto */}
             <div>
-              <h4 
-                className="mb-5 font-normal"
+              <h2 
+                className="mb-5 font-normal leading-normal"
                 style={{ 
                   fontFamily: 'var(--font-sans)',
                   fontSize: 'var(--fs-micro)',
@@ -315,10 +336,10 @@ export default function Layout() {
                 }}
               >
                 CONTACTO
-              </h4>
+              </h2>
               <div className="flex flex-col gap-3">
                 <a 
-                  href={whatsappUrl(MENSAJES.general)} 
+                  href={WHATSAPP_GENERAL} 
                   target="_blank" 
                   rel="noreferrer" 
                   className="flex items-center gap-[10px] transition-all duration-200 ease-in-out group"
@@ -375,8 +396,8 @@ export default function Layout() {
 
             {/* Column 4 - Páginas */}
             <div>
-              <h4 
-                className="mb-5 font-normal"
+              <h2 
+                className="mb-5 font-normal leading-normal"
                 style={{ 
                   fontFamily: 'var(--font-sans)',
                   fontSize: 'var(--fs-micro)',
@@ -386,13 +407,13 @@ export default function Layout() {
                 }}
               >
                 PÁGINAS
-              </h4>
+              </h2>
               <nav className="flex flex-col" aria-label="Navegación del pie de página">
                 {[
                   { name: 'Clases', path: '/clases' },
                   { name: 'Tarifas', path: '/precios' },
-                  { name: 'Eventos', path: '/eventos' },
                   { name: 'Nuestro Estudio', path: '/estudio' },
+                  { name: 'Eventos', path: '/eventos' },
                   { name: 'Contacto', path: '/contacto' },
                 ].map((link) => (
                   <Link
