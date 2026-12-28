@@ -1202,33 +1202,30 @@ html {
 
 }
 
-/* ── Galería de Instagram antes del footer (Ventanas) ── */
-.ig-feed { --ig-tile: clamp(220px, 19vw, 280px); --ig-gap: 14px; background: var(--color-arena); padding: var(--section-y) 0 calc(var(--section-y) + 8px); overflow: hidden; }
+/* ── Galería de Instagram antes del footer ── */
+.ig-feed { --ig-tile: clamp(290px, 26vw, 400px); --ig-gap: 24px; background: var(--color-arena); padding: var(--section-y) 0 calc(var(--section-y) + 16px); overflow: hidden; }
 .ig-head { max-width: 1180px; margin: 0 auto 56px; padding: 0 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
 .ig-follow { padding-bottom: 4px; font-family: var(--font-serif); font-style: italic; font-size: var(--fs-sub); color: var(--color-dark); text-decoration: none; background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size 0.6s var(--ease-move); }
 .ig-follow:hover { background-size: 100% 1px; }
 
-/* La tira la mueve InstagramFeed.tsx (avance continuo + paralaje dentro de cada marco) */
-/* El gesto horizontal es de la tira (se arrastra con el dedo); el vertical, de la página */
+/* La fila la mueve InstagramFeed.tsx. El gesto horizontal es suyo (se arrastra); el vertical, de la página */
 .ig-strip { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
-.ig-tile img { -webkit-user-drag: none; }
 .ig-track { display: flex; gap: var(--ig-gap); width: max-content; margin: 0; padding: 0; list-style: none; will-change: transform; }
-.ig-tile { position: relative; display: block; width: var(--ig-tile); aspect-ratio: 4 / 5; overflow: hidden; background: var(--color-soft); }
-.ig-tile img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.ig-tile { display: block; width: var(--ig-tile); aspect-ratio: 8 / 11; border-radius: 14px; overflow: hidden; background: var(--color-soft); box-shadow: 0 26px 54px -18px rgb(73 53 35 / 0.5); }
+.ig-tile img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; transition: transform 0.7s var(--ease-move); }
+.ig-tile:hover img { transform: scale(1.02); }
 .ig-tile:focus-visible { outline: 1px solid var(--color-dark); outline-offset: 4px; }
-.ig-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(73 53 35 / 0.55), rgb(73 53 35 / 0) 45%); opacity: 0; transition: opacity 0.7s var(--ease-move); }
-.ig-caption { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px; padding-top: 10px; border-top: 1px solid var(--color-paper-line); font-family: var(--font-sans); font-size: var(--fs-label); letter-spacing: 0.08em; color: var(--color-base); opacity: 0; transform: translateY(8px); transition: opacity 0.6s var(--ease-move), transform 0.7s var(--ease-move); }
-.ig-tile:hover::after, .ig-tile:focus-visible::after { opacity: 1; }
-.ig-tile:hover .ig-caption, .ig-tile:focus-visible .ig-caption { opacity: 1; transform: none; }
+.ig-strip.is-arrastrada .ig-tile { cursor: grabbing; }
 
 @media (max-width: 900px) {
-  .ig-feed { --ig-tile: 64vw; --ig-gap: 10px; }
+  .ig-feed { --ig-tile: clamp(240px, 68vw, 320px); --ig-gap: 16px; }
   .ig-head { flex-direction: column; align-items: flex-start; padding: 0 16px; margin-bottom: 36px; gap: 20px; }
 }
 
-/* Sin animación: la tira se recorre a mano */
+/* Sin animación: la fila se recorre a mano, sin la copia que cierra el bucle */
 @media (prefers-reduced-motion: reduce) {
-  .ig-strip { overflow-x: auto; touch-action: auto; }
+  .ig-strip { overflow-x: auto; touch-action: auto; scrollbar-width: thin; scrollbar-color: var(--color-dark) transparent; padding: 0 var(--section-x) 60px; margin-bottom: -60px; }
+  .ig-track li[aria-hidden] { display: none; }
 }
 
 /* ────────────────────────────────────────────
