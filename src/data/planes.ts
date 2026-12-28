@@ -1,12 +1,17 @@
 import { whatsappUrl } from "./whatsapp";
 
-export interface PlanGrupal {
+export interface Plan {
   nombre: string;
-  frecuencia: string;
   lema: string;
   precio: number;
   porClase: string;
   masElegido?: boolean;
+  /* Solo en los planes mensuales: cuántas clases por semana */
+  frecuencia?: string;
+}
+
+export interface PlanGrupal extends Plan {
+  frecuencia: string;
 }
 
 /* Planes de clases grupales: los mismos nombres en el Home y en Precios */
@@ -22,3 +27,12 @@ export const planWhatsappUrl = (plan: PlanGrupal) =>
   whatsappUrl(
     `me interesa el plan ${plan.nombre}, de ${plan.frecuencia.replace(" / ", " a la ")}. Me gustaría saber cómo podría empezar.`
   );
+
+/* Sesiones privadas 1:1: el precio es por bono, no al mes */
+export const bonosPrivados: Plan[] = [
+  { nombre: "Bono de 4 sesiones", lema: "Un trabajo solo para ti.", precio: 210, porClase: "52,50 €" },
+  { nombre: "Bono de 8 sesiones", lema: "Más tiempo para avanzar.", precio: 400, porClase: "50 €" },
+];
+
+export const bonoWhatsappUrl = (bono: Plan) =>
+  whatsappUrl(`me interesa el ${bono.nombre.toLowerCase()} privadas. Me gustaría saber cómo podría empezar.`);

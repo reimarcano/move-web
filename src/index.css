@@ -894,9 +894,11 @@
 /* En la tarjeta de Precios el raíl queda alineado a la izquierda */
 .pv-card .pv-specs { margin: 32px 0 18px; text-align: left; }
 
-/* ── Home · Planes de clases grupales ── */
+/* ── Columnas de planes (PlanColumnas): Home y Precios ── */
 
 .pl-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+/* Dos planes: el mismo ancho de columna que con tres, centradas */
+.pl-grid.is-duo { max-width: calc(1180px * 2 / 3); grid-template-columns: repeat(2, 1fr); }
 .pl-card { position: relative; display: flex; flex-direction: column; padding: 44px 44px 8px; color: var(--color-dark); }
 .pl-freq { font-family: var(--font-sans); font-size: var(--fs-micro); letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-ink-3); }
 .pl-card h3 { margin: 14px 0 6px; font-family: var(--font-serif); font-weight: 400; font-style: italic; font-size: var(--fs-h3); line-height: 1.15; color: inherit; }
@@ -933,7 +935,7 @@
 .pl-incluye li:first-child { color: var(--color-dark); }
 
 @media (max-width: 900px) {
-  .pl-grid { grid-template-columns: 1fr; }
+  .pl-grid, .pl-grid.is-duo { max-width: 1180px; grid-template-columns: 1fr; }
   .pl-card { padding: 40px 4px 44px; }
   /* En móvil los filetes son horizontales y se trazan de izquierda a derecha */
   .pl-card + .pl-card::before { right: 0; bottom: auto; width: auto; height: 1px; transform-origin: left; }
@@ -951,6 +953,14 @@
 
 @media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
   .pl-card + .pl-card.reveal::before { transform: scaleX(0); }
+  .pl-card + .pl-card.reveal.visible::before { transform: none; }
+}
+
+/* Tableta: columnas con menos aire para que ningún botón se parta en dos líneas */
+@media (min-width: 901px) and (max-width: 1120px) {
+  .pl-card { padding-left: 24px; padding-right: 24px; }
+  .pl-card.is-key::after { left: 24px; right: 24px; }
+  .pl-btn { padding-left: 12px; padding-right: 12px; }
 }
 
 /* ── Home · Lo que nos hace diferentes ── */
@@ -1041,7 +1051,7 @@
 .ev-text { max-width: 640px; margin: 0 auto; line-height: 1.85; }
 .ev-frase { max-width: 32ch; margin: var(--section-y) auto 48px; text-align: center; color: var(--color-dark); text-wrap: balance; }
 .ev-separador { margin-bottom: var(--section-y); }
-/* Galería: las formaciones salen del margen de la sección (ver GaleriaFormaciones) */
+/* Galería: sale del margen de la sección, a sangre (ver GaleriaHorizontal) */
 .ev-gallery { margin-inline: calc(var(--section-x) * -1); }
 
 /* ── Nuestro estudio · galerías y quién te guía ── */
@@ -1172,7 +1182,7 @@
 }
 
 /* ── Sistema MOVE: un solo lenguaje para títulos, antetítulos, secciones y superficies ──
-   Fondos: crema por defecto, arena para bloques de consulta (FAQ, Instagram).
+   Fondos: crema por defecto, arena para alternar (reseñas de la home, FAQ de Eventos, Instagram).
    Marrón en cintas a sangre (m-band: valoración, filosofía, footer) y en la tarjeta destacada.
    Tarjetas: arena sobre crema; marrón para la destacada. */
 @layer components {
@@ -1205,33 +1215,30 @@
 
 }
 
-/* ── Galería de Instagram antes del footer (Ventanas) ── */
-.ig-feed { --ig-tile: clamp(220px, 19vw, 280px); --ig-gap: 14px; background: var(--color-arena); padding: var(--section-y) 0 calc(var(--section-y) + 8px); overflow: hidden; }
+/* ── Galería de Instagram antes del footer ── */
+.ig-feed { --ig-tile: clamp(290px, 26vw, 400px); --ig-gap: 24px; background: var(--color-arena); padding: var(--section-y) 0 calc(var(--section-y) + 16px); overflow: hidden; }
 .ig-head { max-width: 1180px; margin: 0 auto 56px; padding: 0 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
 .ig-follow { padding-bottom: 4px; font-family: var(--font-serif); font-style: italic; font-size: var(--fs-sub); color: var(--color-dark); text-decoration: none; background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size 0.6s var(--ease-move); }
 .ig-follow:hover { background-size: 100% 1px; }
 
-/* La tira la mueve InstagramFeed.tsx (avance continuo + paralaje dentro de cada marco) */
-/* El gesto horizontal es de la tira (se arrastra con el dedo); el vertical, de la página */
+/* La fila la mueve InstagramFeed.tsx. El gesto horizontal es suyo (se arrastra); el vertical, de la página */
 .ig-strip { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
-.ig-tile img { -webkit-user-drag: none; }
 .ig-track { display: flex; gap: var(--ig-gap); width: max-content; margin: 0; padding: 0; list-style: none; will-change: transform; }
-.ig-tile { position: relative; display: block; width: var(--ig-tile); aspect-ratio: 4 / 5; overflow: hidden; background: var(--color-soft); }
-.ig-tile img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.ig-tile { display: block; width: var(--ig-tile); aspect-ratio: 8 / 11; border-radius: 14px; overflow: hidden; background: var(--color-soft); box-shadow: 0 26px 54px -18px rgb(73 53 35 / 0.5); }
+.ig-tile img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; transition: transform 0.7s var(--ease-move); }
+.ig-tile:hover img { transform: scale(1.02); }
 .ig-tile:focus-visible { outline: 1px solid var(--color-dark); outline-offset: 4px; }
-.ig-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(73 53 35 / 0.55), rgb(73 53 35 / 0) 45%); opacity: 0; transition: opacity 0.7s var(--ease-move); }
-.ig-caption { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px; padding-top: 10px; border-top: 1px solid var(--color-paper-line); font-family: var(--font-sans); font-size: var(--fs-label); letter-spacing: 0.08em; color: var(--color-base); opacity: 0; transform: translateY(8px); transition: opacity 0.6s var(--ease-move), transform 0.7s var(--ease-move); }
-.ig-tile:hover::after, .ig-tile:focus-visible::after { opacity: 1; }
-.ig-tile:hover .ig-caption, .ig-tile:focus-visible .ig-caption { opacity: 1; transform: none; }
+.ig-strip.is-arrastrada .ig-tile { cursor: grabbing; }
 
 @media (max-width: 900px) {
-  .ig-feed { --ig-tile: 64vw; --ig-gap: 10px; }
+  .ig-feed { --ig-tile: clamp(240px, 68vw, 320px); --ig-gap: 16px; }
   .ig-head { flex-direction: column; align-items: flex-start; padding: 0 16px; margin-bottom: 36px; gap: 20px; }
 }
 
-/* Sin animación: la tira se recorre a mano */
+/* Sin animación: la fila se recorre a mano, sin la copia que cierra el bucle */
 @media (prefers-reduced-motion: reduce) {
-  .ig-strip { overflow-x: auto; touch-action: auto; }
+  .ig-strip { overflow-x: auto; touch-action: auto; scrollbar-width: thin; scrollbar-color: var(--color-dark) transparent; padding: 0 var(--section-x) 60px; margin-bottom: -60px; }
+  .ig-track li[aria-hidden] { display: none; }
 }
 
 /* ────────────────────────────────────────────
@@ -1515,6 +1522,7 @@
 .rv-quote figcaption { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .rv-name { font-family: var(--font-sans); font-size: var(--fs-micro); letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-dark); }
 .rv-source { font-family: var(--font-sans); font-size: var(--fs-label); font-style: italic; color: var(--color-mid); }
+.bg-arena .rv-source { color: var(--color-ink-2); } /* sobre arena, el gris no llega al contraste mínimo */
 
 /* El texto completo, a un clic y en letra pequeña */
 .rv-full { margin-top: 18px; max-width: 58ch; }
@@ -1542,36 +1550,15 @@
 .rv-node:focus-visible { outline: 1px solid var(--color-dark); outline-offset: 6px; }
 
 /* ── Precios ──
-   La valoración usa la misma cinta que el Home (foto a sangre + marrón); la carta va en
-   dos columnas editoriales con filetes que se trazan al entrar. */
+   La valoración usa la misma cinta que el Home (foto a sangre + marrón); grupales y privadas
+   se leen en las mismas columnas de planes que el Home (PlanColumnas). */
 .pr-band { margin-top: var(--head-gap); }
 .pr-band-note { margin: 18px 0 0; font-family: var(--font-sans); font-size: var(--fs-label); font-style: italic; color: var(--color-paper-3); }
 .pr-band .pv-cta { margin-top: 32px; }
 
-.pr-carta { max-width: 1180px; margin: var(--section-y) auto 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 96px; }
-.pr-title { margin: 12px 0 8px; }
-.pr-list { list-style: none; margin: 0; padding: 0; }
-.pr-row { padding: 20px 0 18px; }
-.pr-line { display: flex; align-items: baseline; gap: 14px; }
-.pr-name { flex: none; font-family: var(--font-serif); font-size: var(--fs-sub); line-height: 1.2; color: var(--color-dark); }
-.pr-name.is-named { font-style: italic; }
-.pr-leader { flex: 1; min-width: 24px; height: 1px; transform: translateY(-0.3em); background: var(--color-line-strong); transform-origin: left; }
-.pr-price { flex: none; font-family: var(--font-serif); font-size: var(--fs-h3); line-height: 1; color: var(--color-dark); font-variant-numeric: tabular-nums; }
-.pr-detail { margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-family: var(--font-sans); font-size: var(--fs-small); font-style: italic; color: var(--color-mid); }
-.pr-badge { font-style: normal; }
-/* El más elegido: su filete en marrón */
-.pr-row.is-key .pr-leader { background: var(--color-dark); }
-.pr-note { margin: 10px 0 0; font-family: var(--font-sans); font-size: var(--fs-label); color: var(--color-mid); }
+.pr-seccion { margin-top: var(--section-y); }
+.pr-note { margin: 40px 0 0; font-family: var(--font-sans); font-size: var(--fs-small); color: var(--color-mid); text-align: center; }
 .pr-legal { max-width: 1180px; margin: 48px auto 0; padding-top: 22px; border-top: 1px solid var(--color-line); font-family: var(--font-sans); font-size: var(--fs-label); line-height: 1.8; color: var(--color-mid); text-align: center; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .pr-row.reveal .pr-leader { transform: translateY(-0.3em) scaleX(0); transition: transform 1.2s var(--ease-move) calc(0.25s + var(--i, 0) * 0.12s); }
-  .pr-row.reveal.visible .pr-leader { transform: translateY(-0.3em); }
-}
-
-@media (max-width: 900px) {
-  .pr-carta { grid-template-columns: minmax(0, 1fr); gap: 56px; }
-}
 
 /* ── Eventos · Apertura de cine ──
    La promesa arriba; el vídeo nace de un punto (como la foto de la home) y llena la escena. */
@@ -1646,22 +1633,36 @@
   .ritual__panel img, .ritual__momento, .ritual__list::after { transition: none; }
 }
 
-/* ── Nuestro estudio · Galería en formaciones ──
-   Punto → anillo → columna con la foto activa grande en el centro. Sin textos al lado. */
-.formacion { position: relative; height: var(--formacion-h); }
-.formacion__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.formacion__item { position: absolute; left: 50%; top: 50%; height: var(--formacion-alto, 70svh); aspect-ratio: 9 / 14; padding: 0; border: 0; overflow: hidden; background: var(--color-soft); cursor: pointer; }
-.formacion__item img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; -webkit-user-drag: none; user-select: none; }
-.formacion__item:focus-visible { outline: 1px solid var(--color-dark); outline-offset: 4px; }
+/* ── Nuestro estudio · El barrido ──
+   Fotos verticales a sangre en una escena fija: cada hoja entra por la derecha y barre a la
+   anterior; el texto cambia justo en el borde (ver GaleriaBarrido) */
+.barrido { --por-hoja: 78svh; position: relative; height: calc((var(--hojas) - 1) * var(--por-hoja) + 100svh); }
+.barrido__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; overflow: clip; background: var(--color-soft); }
+.barrido__hoja { position: absolute; inset: 0; display: flex; }
+.barrido__foto { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; }
+.barrido__foto + .barrido__foto { box-shadow: -1px 0 0 var(--color-base); }
+.barrido__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+.barrido__velo { position: absolute; inset: 0; background: rgba(30, 22, 17, 0.42); pointer-events: none; }
+/* El titular queda siempre a la misma altura: así una frase continúa en la otra al cruzar el borde */
+.barrido__texto { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 var(--section-x); text-align: center; pointer-events: none; }
+.barrido__titulo { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(36px, 4.8vw, 92px); line-height: 1.05; letter-spacing: -0.015em; color: var(--color-base); text-wrap: balance; }
+.barrido__titulo em { font-style: italic; }
+.barrido__enlace { position: absolute; left: 50%; bottom: clamp(48px, 11svh, 104px); translate: -50% 0; padding: 12px 0 6px; font-family: var(--font-serif); font-style: italic; font-size: var(--fs-h4, 20px); color: var(--color-base); border-bottom: 1px solid rgb(247 242 235 / 0.5); pointer-events: auto; transition: border-color 0.4s var(--ease-move); }
+.barrido__enlace:hover { border-color: var(--color-base); }
+.barrido__enlace:focus-visible { outline: 1px solid var(--color-base); outline-offset: 6px; }
+.es-cierre .m-foot { margin-top: 0; }
 
-/* El logo de MOVE en el centro del anillo: las fotos salen de él */
-.formacion__logo { position: absolute; left: 50%; top: 50%; z-index: 0; width: min(150px, 30vw); height: auto; opacity: 0; transform: translate(-50%, -50%) scale(0.7); pointer-events: none; will-change: transform, opacity; }
+/* En ordenador la rueda avanza más que el dedo: pide más recorrido por hoja */
+@media (min-width: 768px) {
+  .barrido { --por-hoja: 100svh; }
+}
+@media (max-width: 767px) {
+  .barrido__foto:not(.barrido__foto--movil) { display: none; }
+}
 
-/* Movimiento reducido: una tira plana que se desliza */
-.formacion--static .formacion__logo { display: none; }
-.formacion--static { height: auto; }
-.formacion--static .formacion__stage { position: relative; height: auto; overflow: visible; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; }
-.formacion--static .formacion__item { position: relative; left: auto; top: auto; flex: none; height: 60svh; transform: none; }
+/* Movimiento reducido: las hojas, una debajo de otra */
+.barrido--static, .barrido--static .barrido__stage { position: relative; height: auto; }
+.barrido--static .barrido__hoja { position: relative; height: 100svh; }
 
 /* ── Visor de fotos ── */
 .visor { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 64px 16px 40px; background: rgb(73 53 35 / 0.97); animation: visor-in 0.35s var(--ease-move) both; }

@@ -1,190 +1,177 @@
 import { useEffect, useRef } from "react";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, instagramPosts } from "../data/instagram";
 
-const SPEED = 42; // px/s: avance calmado hacia la izquierda (+20% sobre los 35 iniciales)
+const RITMO = 24; // px/s: avance muy calmado hacia la izquierda
+const EMPUJE_SCROLL = 0.5; // px de fila por px de scroll de la página
 
 /* Galería "Sigue el movimiento" antes del footer.
-   Ventanas: los marcos avanzan solos hacia la izquierda en bucle (la pista va duplicada) y la foto,
-   dentro de cada marco, se desplaza algo más despacio, como si cada marco fuera una ventana al estudio.
-   Con el cursor encima la tira frena con suavidad hasta detenerse; cada foto abre Instagram.
-   Formato vertical de Instagram (4:5) y sin iconos encima: al pasar, la foto respira y
-   aparece el usuario sobre un filete fino.
-   En móvil la tira se coge con el dedo: se detiene bajo él, se arrastra y, al soltar,
-   sigue con la inercia del gesto hasta recuperar su ritmo.
-   El scroll de la página también la empuja: al bajar avanza más rápido y al subir
-   retrocede, para recorrer todas las fotos de un vistazo. */
+   Una fila de fotos verticales grandes que avanza sola en bucle (la lista va duplicada). Se arrastra
+   con el ratón o el dedo y sigue con la inercia del gesto; el scroll de la página la empuja un poco,
+   y con el cursor encima se detiene. Cada foto abre Instagram.
+   Con movimiento reducido no se mueve sola: se desliza a mano. */
 export default function InstagramFeed() {
-  const stripRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLUListElement>(null);
-  const loop = [...instagramPosts, ...instagramPosts];
+  const tiraRef = useRef<HTMLDivElement>(null);
+  const filaRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
-    const strip = stripRef.current;
-    const track = trackRef.current;
-    if (!strip || !track) return;
+    const tira = tiraRef.current;
+    const fila = filaRef.current;
+    if (!tira || !fila) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const tiles = Array.from(track.querySelectorAll<HTMLElement>(".ig-tile"));
-    const imgs = tiles.map((tile) => tile.querySelector("img") as HTMLImageElement);
-    let half = 0;
-    let lefts: number[] = [];
-    let tileW = 0;
-    const measure = () => {
-      half = track.scrollWidth / 2 + parseFloat(getComputedStyle(track).columnGap || "0") / 2;
-      lefts = tiles.map((tile) => (tile.parentElement as HTMLElement).offsetLeft);
-      tileW = tiles[0]?.offsetWidth ?? 0;
-    };
-
-    let offset = 0;
-    let vel = SPEED;
-    let target = SPEED;
-    let visible = true;
-    let last = performance.now();
+    let vuelta = 0; // lo que mide una lista completa, con su último hueco
+    let pos = 0;
+    let velocidad = RITMO;
+    let meta = RITMO;
+    let pendiente = 0; // desplazamiento extra (scroll, trackpad, teclado) que se reparte con suavidad
+    let visible = false;
+    let antes = 0;
     let raf = 0;
-
-    const frame = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      vel += (target - vel) * Math.min(1, dt * 1.8); // frena y arranca con suavidad
-      if (!dragging) offset += vel * dt + scrollPush;
-      scrollPush = 0;
-      offset = ((offset % half) + half) % half;
-      track.style.transform = `translate3d(${-offset}px, 0, 0)`;
-
-      // Paralaje dentro del marco según su posición en pantalla
-      const W = strip.clientWidth;
-      for (let k = 0; k < tiles.length; k++) {
-        const x = lefts[k] - offset;
-        if (x < -tileW || x > W) continue;
-        const p = (x + tileW / 2) / W - 0.5; // -0.5 izquierda · 0 centro · 0.5 derecha
-        imgs[k].style.transform = `scale(1.2) translateX(${(p * -14).toFixed(2)}%)`;
-      }
-      raf = visible ? requestAnimationFrame(frame) : 0;
+    const medir = () => {
+      vuelta = (fila.children[instagramPosts.length] as HTMLElement).offsetLeft - (fila.children[0] as HTMLElement).offsetLeft;
     };
 
-    const start = () => {
-      if (raf) return;
-      last = performance.now();
-      raf = requestAnimationFrame(frame);
+    const fotograma = (ahora: number) => {
+      const dt = Math.min(0.05, (ahora - antes) / 1000);
+      antes = ahora;
+      if (!arrastrando) {
+        velocidad += (meta - velocidad) * (1 - Math.exp(-dt * 3.2));
+        pos += velocidad * dt;
+      }
+      const paso = pendiente * (1 - Math.exp(-dt / 0.14));
+      pendiente -= paso;
+      pos = (((pos + paso) % vuelta) + vuelta) % vuelta;
+      fila.style.transform = `translate3d(${-pos}px, 0, 0)`;
+      raf = visible ? requestAnimationFrame(fotograma) : 0;
     };
 
     // Solo se anima mientras la sección está en pantalla
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) start();
+    const observador = new IntersectionObserver(([entrada]) => {
+      visible = entrada.isIntersecting;
+      if (!visible || raf) return;
+      antes = performance.now();
+      raf = requestAnimationFrame(fotograma);
     });
-    io.observe(strip);
+    observador.observe(tira);
+    const tamano = new ResizeObserver(medir);
+    tamano.observe(tira);
+    medir();
 
-    // Empuje del scroll de la página (suavizado en cada fotograma)
-    const SCROLL_PUSH = 0.9;
-    let scrollPush = 0;
-    let lastScrollY = window.scrollY;
-    const onPageScroll = () => {
-      const y = window.scrollY;
-      if (visible) scrollPush += (y - lastScrollY) * SCROLL_PUSH;
-      lastScrollY = y;
-    };
+    const control = new AbortController();
+    const { signal } = control;
 
-    // Ratón y foco: la tira frena al pasar por encima (ignorando los eventos que emula el táctil)
-    let lastTouch = 0;
-    const pause = (e: Event) => {
-      if (performance.now() - lastTouch < 800) return;
-      if ((e.target as HTMLElement).closest(".ig-tile")) target = 0;
-    };
-    const resume = () => {
-      if (performance.now() - lastTouch < 800) return;
-      target = SPEED;
-    };
-
-    // Táctil: arrastre horizontal con inercia; el gesto vertical sigue desplazando la página
-    let dragging = false;
-    let axis: "x" | "y" | null = null;
-    let startX = 0;
-    let startY = 0;
-    let lastX = 0;
-    let lastT = 0;
-    let fingerVel = 0;
-    let moved = false;
-
-    const onTouchStart = (e: TouchEvent) => {
-      lastTouch = performance.now();
-      const t = e.touches[0];
-      startX = lastX = t.clientX;
-      startY = t.clientY;
-      lastT = performance.now();
-      axis = null;
-      moved = false;
-      fingerVel = 0;
-    };
-    const onTouchMove = (e: TouchEvent) => {
-      lastTouch = performance.now();
-      const t = e.touches[0];
-      if (!axis) {
-        const dx = Math.abs(t.clientX - startX);
-        const dy = Math.abs(t.clientY - startY);
-        if (dx < 6 && dy < 6) return;
-        axis = dx > dy ? "x" : "y";
-        if (axis === "x") {
-          dragging = true;
-          vel = 0;
-          target = 0;
+    // Arrastre: el gesto horizontal es de la fila; el vertical, de la página (touch-action: pan-y)
+    let arrastrando = false;
+    let pulsado = false;
+    let movido = false;
+    let x0 = 0;
+    let y0 = 0;
+    let ultimoX = 0;
+    let ultimoT = 0;
+    let gesto = 0;
+    tira.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (e.button !== 0) return;
+        pulsado = true;
+        movido = false;
+        gesto = 0;
+        x0 = ultimoX = e.clientX;
+        y0 = e.clientY;
+        ultimoT = e.timeStamp;
+      },
+      { signal },
+    );
+    tira.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType !== "touch" && !arrastrando) meta = (e.target as HTMLElement).closest(".ig-tile") ? 0 : RITMO;
+        if (!pulsado) return;
+        if (!arrastrando) {
+          const dx = Math.abs(e.clientX - x0);
+          if (dx < 6 || dx < Math.abs(e.clientY - y0)) return;
+          arrastrando = movido = true;
+          tira.setPointerCapture(e.pointerId);
+          tira.classList.add("is-arrastrada");
         }
-      }
-      if (axis !== "x") return;
-      const now = performance.now();
-      const dx = t.clientX - lastX;
-      offset -= dx;
-      moved = true;
-      const dtMove = Math.max(1, now - lastT) / 1000;
-      fingerVel = fingerVel * 0.6 + (dx / dtMove) * 0.4;
-      lastX = t.clientX;
-      lastT = now;
+        const dx = e.clientX - ultimoX;
+        pos -= dx;
+        gesto = gesto * 0.6 + (dx / Math.max(1, e.timeStamp - ultimoT)) * 1000 * 0.4;
+        ultimoX = e.clientX;
+        ultimoT = e.timeStamp;
+      },
+      { signal },
+    );
+    const soltar = (e: PointerEvent) => {
+      if (arrastrando) velocidad = e.timeStamp - ultimoT < 80 ? Math.max(-1400, Math.min(1400, -gesto)) : 0;
+      arrastrando = pulsado = false;
+      tira.classList.remove("is-arrastrada");
+      setTimeout(() => (movido = false), 50); // pasado el clic del propio gesto
     };
-    const onTouchEnd = () => {
-      lastTouch = performance.now();
-      if (dragging) {
-        // Al soltar, la tira sigue con la inercia del dedo y vuelve poco a poco a su ritmo
-        vel = Math.max(-2200, Math.min(2200, -fingerVel));
-        dragging = false;
-      }
-      target = SPEED;
-      axis = null;
-    };
+    tira.addEventListener("pointerup", soltar, { signal });
+    tira.addEventListener("pointercancel", soltar, { signal });
+    tira.addEventListener(
+      "pointerleave",
+      () => {
+        if (arrastrando) return;
+        pulsado = false;
+        meta = RITMO;
+      },
+      { signal },
+    );
     // Un arrastre no debe abrir Instagram al soltar sobre una foto
-    const onClickCapture = (e: MouseEvent) => {
-      if (moved) {
+    tira.addEventListener(
+      "click",
+      (e) => {
+        if (!movido) return;
         e.preventDefault();
         e.stopPropagation();
-        moved = false;
-      }
-    };
-    strip.addEventListener("mouseover", pause);
-    strip.addEventListener("mouseleave", resume);
-    strip.addEventListener("focusin", pause);
-    strip.addEventListener("focusout", resume);
-    strip.addEventListener("touchstart", onTouchStart, { passive: true });
-    strip.addEventListener("touchmove", onTouchMove, { passive: true });
-    strip.addEventListener("touchend", onTouchEnd);
-    strip.addEventListener("touchcancel", onTouchEnd);
-    strip.addEventListener("click", onClickCapture, true);
-    window.addEventListener("resize", measure);
-    window.addEventListener("scroll", onPageScroll, { passive: true });
-    measure();
+      },
+      { signal, capture: true },
+    );
+
+    // Desplazamiento lateral del trackpad; el vertical sigue siendo de la página
+    tira.addEventListener(
+      "wheel",
+      (e) => {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        pendiente += e.deltaX;
+      },
+      { signal, passive: false },
+    );
+
+    // El scroll de la página empuja la fila: al bajar avanza y al subir retrocede
+    let scrollAntes = window.scrollY;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (visible) pendiente += (window.scrollY - scrollAntes) * EMPUJE_SCROLL;
+        scrollAntes = window.scrollY;
+      },
+      { signal, passive: true },
+    );
+
+    // Con el teclado, la foto enfocada viene al centro y la fila espera
+    tira.addEventListener(
+      "focusin",
+      (e) => {
+        const foto = e.target as HTMLElement;
+        if (!foto.matches(":focus-visible")) return;
+        tira.parentElement!.scrollLeft = 0; // el navegador intenta desplazar la sección para mostrar el foco
+        const caja = foto.getBoundingClientRect();
+        pendiente = caja.left + caja.width / 2 - tira.clientWidth / 2;
+        velocidad = meta = 0;
+      },
+      { signal },
+    );
+    tira.addEventListener("focusout", () => (meta = RITMO), { signal });
 
     return () => {
       cancelAnimationFrame(raf);
-      io.disconnect();
-      strip.removeEventListener("mouseover", pause);
-      strip.removeEventListener("mouseleave", resume);
-      strip.removeEventListener("focusin", pause);
-      strip.removeEventListener("focusout", resume);
-      strip.removeEventListener("touchstart", onTouchStart);
-      strip.removeEventListener("touchmove", onTouchMove);
-      strip.removeEventListener("touchend", onTouchEnd);
-      strip.removeEventListener("touchcancel", onTouchEnd);
-      strip.removeEventListener("click", onClickCapture, true);
-      window.removeEventListener("resize", measure);
-      window.removeEventListener("scroll", onPageScroll);
+      observador.disconnect();
+      tamano.disconnect();
+      control.abort();
     };
   }, []);
 
@@ -202,22 +189,29 @@ export default function InstagramFeed() {
         </a>
       </div>
 
-      <div className="ig-strip" ref={stripRef}>
-        <ul className="ig-track" ref={trackRef}>
-          {loop.map((post, i) => {
-            const clone = i >= instagramPosts.length;
+      <div className="ig-strip" ref={tiraRef}>
+        <ul className="ig-track" ref={filaRef}>
+          {[...instagramPosts, ...instagramPosts].map(({ src, alt, foco = 50 }, i) => {
+            const copia = i >= instagramPosts.length;
             return (
-              <li key={i} aria-hidden={clone || undefined}>
+              <li key={i} aria-hidden={copia || undefined}>
                 <a
                   href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="ig-tile"
-                  tabIndex={clone ? -1 : undefined}
-                  aria-label={`${post.alt} — ver en Instagram`}
+                  draggable={false}
+                  tabIndex={copia ? -1 : undefined}
+                  aria-label={`${alt} — ver en Instagram`}
                 >
-                  <img src={post.src} alt="" loading="lazy" decoding="async" draggable={false} />
-                  <span className="ig-caption" aria-hidden="true">@{INSTAGRAM_HANDLE}</span>
+                  <img
+                    src={src}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    style={{ objectPosition: `${foco}% 50%` }}
+                  />
                 </a>
               </li>
             );

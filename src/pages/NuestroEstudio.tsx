@@ -1,16 +1,14 @@
-import { useCallback, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import RecorridoEstudio from '../components/RecorridoEstudio';
-import GaleriaFormaciones from '../components/GaleriaFormaciones';
-import VisorFotos from '../components/VisorFotos';
+import GaleriaBarrido from '../components/GaleriaBarrido';
 import { useNaceDelBorde } from '../hooks/useNaceDelBorde';
 import { VALORACION_WHATSAPP_URL } from '../data/valoracion';
-import type { Foto } from '../data/eventos';
 import {
   APERTURA_ESTUDIO,
   GENESIS,
   INTRO_ESTUDIO,
-  galeriaClases,
+  galeriaEstudio,
   recorridoEstudio,
   WHATSAPP_VISITA,
 } from '../data/estudio';
@@ -21,22 +19,9 @@ import {
    1. El estudio a pantalla completa: hojas de fotos que suben en franjas, como las
       cortinas del ventanal. La primera lleva el título.
    2. Quién te guía: Génesis sube como telón sobre la última hoja.
-   3. Las clases: la galería que nace de la M de MOVE y pasa en horizontal.
+   3. La galería: clases, estudio e Instagram en fotos verticales que se barren de lado. La
+      última hoja lleva al perfil, así que esta página no usa la galería de Instagram del Layout.
    ──────────────────────────────────────────── */
-
-/* Galería con su visor: las fotos hablan solas; la descripción aparece al ampliar */
-function GaleriaConVisor({ fotos, etiqueta }: { fotos: Foto[]; etiqueta: string }) {
-  const [visor, setVisor] = useState<number | null>(null);
-  const cerrar = useCallback(() => setVisor(null), []);
-  return (
-    <>
-      <div className="ev-gallery">
-        <GaleriaFormaciones fotos={fotos} etiqueta={etiqueta} onOpen={setVisor} />
-      </div>
-      {visor !== null && <VisorFotos fotos={fotos} index={visor} onChange={setVisor} onClose={cerrar} />}
-    </>
-  );
-}
 
 export default function NuestroEstudio() {
   const fotoGenesisRef = useRef<HTMLElement>(null);
@@ -69,17 +54,10 @@ export default function NuestroEstudio() {
         </div>
       </section>
 
-      {/* Las clases en movimiento */}
-      <section className="m-section" aria-labelledby="clases-titulo">
-        <div className="m-head">
-          <span className="m-eyebrow reveal">Nuestras clases</span>
-          <h2 id="clases-titulo" className="m-title reveal reveal-delay-1">
-            El movimiento en <em>cada sesión.</em>
-          </h2>
-        </div>
+      {/* Clases, estudio e Instagram en una sola galería */}
+      <GaleriaBarrido hojas={galeriaEstudio} />
 
-        <GaleriaConVisor fotos={galeriaClases} etiqueta="Fotos de las clases en MOVE" />
-
+      <section className="m-section es-cierre" aria-label="Visita el estudio">
         <div className="m-foot reveal">
           <p className="m-closing">¿Quieres conocer el estudio en persona?</p>
           <a href={WHATSAPP_VISITA} target="_blank" rel="noopener noreferrer" className="btn-primary">
