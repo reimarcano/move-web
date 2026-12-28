@@ -1169,7 +1169,7 @@ html {
 }
 
 /* ── Sistema MOVE: un solo lenguaje para títulos, antetítulos, secciones y superficies ──
-   Fondos: crema por defecto, arena para bloques de consulta (FAQ, Instagram).
+   Fondos: crema por defecto, arena para alternar (reseñas de la home, FAQ de Eventos, Instagram).
    Marrón en cintas a sangre (m-band: valoración, filosofía, footer) y en la tarjeta destacada.
    Tarjetas: arena sobre crema; marrón para la destacada. */
 @layer components {
@@ -1512,6 +1512,7 @@ html {
 .rv-quote figcaption { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .rv-name { font-family: var(--font-sans); font-size: var(--fs-micro); letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-dark); }
 .rv-source { font-family: var(--font-sans); font-size: var(--fs-label); font-style: italic; color: var(--color-mid); }
+.bg-arena .rv-source { color: var(--color-ink-2); } /* sobre arena, el gris no llega al contraste mínimo */
 
 /* El texto completo, a un clic y en letra pequeña */
 .rv-full { margin-top: 18px; max-width: 58ch; }

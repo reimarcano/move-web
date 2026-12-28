@@ -102,7 +102,7 @@ export default function PrimeraVez() {
   }, []);
 
   return (
-    <section className="m-section primera-vez chapter-sheet" id="primera-vez" aria-labelledby="primera-vez-titulo">
+    <section className="m-section primera-vez" id="primera-vez" aria-labelledby="primera-vez-titulo">
       <div className="m-head">
         <span className="m-eyebrow reveal">¿Primera vez en MOVE?</span>
         <p className="m-title-sm mt-3.5 reveal reveal-delay-1">
