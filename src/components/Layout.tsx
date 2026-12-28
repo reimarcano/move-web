@@ -16,7 +16,6 @@ const INSTAGRAM_FEED_PATHS = ['/', '/precios'];
 
 export default function Layout() {
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const pathname = location.pathname.replace(/\/+$/, '') || '/';
@@ -30,6 +29,8 @@ export default function Layout() {
   useScrollSereno();
 
   useEffect(() => {
+    // Fuera del estado de React: guardarlo ahí volvía a pintar menú y pie en cada paso del scroll
+    let lastScrollY = window.scrollY;
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       
@@ -41,7 +42,7 @@ export default function Layout() {
         setIsVisible(true);
       }
       
-      setLastScrollY(currentScrollY);
+      lastScrollY = currentScrollY;
     };
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -50,14 +51,14 @@ export default function Layout() {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('mousemove', handleMouseMove);
     
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('mousemove', handleMouseMove);
     };
-  }, [lastScrollY]);
+  }, []);
 
   useEffect(() => {
     setMobileMenuOpen(false);

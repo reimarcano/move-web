@@ -7,6 +7,8 @@ import PrimeraVez from "../components/PrimeraVez";
 import TextoRespira from "../components/TextoRespira";
 import PlanesGrupales from "../components/PlanesGrupales";
 import FaqItem from "../components/FaqItem";
+import Formatos from "../components/reformer3d/Formatos";
+import { useReformer3D } from "../data/reformer3d";
 import { MENSAJES, whatsappUrl } from "../data/whatsapp";
 
 /* ────────────────────────────────────────────
@@ -49,6 +51,7 @@ const features = [
 
 export default function Home() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const ordenReformer = useReformer3D();
 
   const toggleFaq = useCallback((index: number) => {
     setOpenIndex((prev) => (prev === index ? null : index));
@@ -65,41 +68,45 @@ export default function Home() {
           Fondos: dos cintas marrones nunca quedan separadas solo por una franja crema. */}
       <div className="chapter-sheet">
         {/* ── Lo que nos hace diferentes ── */}
-        <section className="m-section">
-          <div className="m-head">
-            <span className="m-eyebrow reveal">La experiencia MOVE</span>
-            <h2 className="m-title reveal reveal-delay-1">
-              Lo que nos hace <em>diferentes.</em>
-            </h2>
-          </div>
+        {ordenReformer ? (
+          <Formatos key={ordenReformer} orden={ordenReformer} />
+        ) : (
+          <section className="m-section">
+            <div className="m-head">
+              <span className="m-eyebrow reveal">La experiencia MOVE</span>
+              <h2 className="m-title reveal reveal-delay-1">
+                Lo que nos hace <em>diferentes.</em>
+              </h2>
+            </div>
 
-          <div className="ft-grid">
-            {features.map((feature, index) => (
-              <div
-                key={feature.title}
-                className={`ft-item reveal reveal-delay-${index + 1}`}
-                style={{ "--i": index } as React.CSSProperties}
-              >
-                <div className="ft-icon">
-                  {/* El círculo se dibuja desde un punto, como el muelle de la portada */}
-                  <svg className="ft-ring" viewBox="0 0 92 92" aria-hidden="true">
-                    <circle cx="46" cy="46" r="45.5" pathLength={1} />
-                  </svg>
-                  <img
-                    src={feature.icon}
-                    alt={feature.iconAlt}
-                    width={feature.iconSize}
-                    height={feature.iconSize}
-                    loading="lazy"
-                    decoding="async"
-                  />
+            <div className="ft-grid">
+              {features.map((feature, index) => (
+                <div
+                  key={feature.title}
+                  className={`ft-item reveal reveal-delay-${index + 1}`}
+                  style={{ "--i": index } as React.CSSProperties}
+                >
+                  <div className="ft-icon">
+                    {/* El círculo se dibuja desde un punto, como el muelle de la portada */}
+                    <svg className="ft-ring" viewBox="0 0 92 92" aria-hidden="true">
+                      <circle cx="46" cy="46" r="45.5" pathLength={1} />
+                    </svg>
+                    <img
+                      src={feature.icon}
+                      alt={feature.iconAlt}
+                      width={feature.iconSize}
+                      height={feature.iconSize}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <h3 className="m-title-sm">{feature.title}</h3>
+                  <p className="m-text">{feature.description}</p>
                 </div>
-                <h3 className="m-title-sm">{feature.title}</h3>
-                <p className="m-text">{feature.description}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* ── ¿Primera vez en MOVE? (clase de valoración) ── */}
         <PrimeraVez />
