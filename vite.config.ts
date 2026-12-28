@@ -17,7 +17,7 @@ export default defineConfig(({mode}) => {
     },
     ssr: {
       // Su build ESM no se puede importar tal cual desde Node: va dentro del bundle de prerender
-      noExternal: ['react-helmet-async'],
+      noExternal: ['react-helmet-async', 'gsap', '@gsap/react'],
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

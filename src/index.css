@@ -1011,40 +1011,184 @@
   .ph-photo { width: 136px; height: 136px; }
 }
 
-/* ── Clases · formatos (grupales y privadas) ──
-   La fila sale del margen de la sección: la foto arranca en el borde de la pantalla y,
-   en escritorio, se queda fija a pantalla completa mientras se lee el formato. */
-.cl-row { margin-inline: calc(var(--section-x) * -1); display: grid; grid-template-columns: 50% minmax(0, 1fr); align-items: start; }
-.cl-row + .cl-row { margin-top: var(--section-y); }
-.cl-photo { position: sticky; top: 0; height: 100svh; margin: 0; overflow: hidden; background: var(--color-soft); will-change: clip-path; }
-.cl-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
-.cl-copy { max-width: calc(1180px / 2); padding: 12svh 64px 12svh 80px; }
-.cl-row.is-flipped .cl-photo { order: 2; }
-.cl-row.is-flipped .cl-copy { justify-self: end; padding: 12svh 80px 12svh 64px; }
+/* ── Clases ──
+   Cada sección es una carta a pantalla completa, de fondo plano. Movimientos en useRecorrido.ts;
+   todo lo demás entra con .reveal, como en la portada.
+   Cuatro tamaños de letra, los de toda la web y ninguno más:
+   --fs-display títulos · --fs-h3 bloques · --fs-body texto · --fs-label botones */
+.cl {
+  --cl-oliva: #6B6452;                     /* El oliva de la marca, un paso más oscuro: texto crema con contraste AA */
+  --abre: 80svh;                           /* Scroll que tarda el punto en llenar la pantalla */
+  position: relative;
+  overflow-x: clip;
+}
+.cl [data-tono="crema"] { --fondo: var(--color-base); --tinta: var(--color-dark); --tinta-2: var(--color-ink-2); --linea: var(--color-line-strong); }
+.cl [data-tono="marron"] { --fondo: var(--color-dark); --tinta: var(--color-base); --tinta-2: var(--color-paper-2); --linea: rgb(246 243 236 / 0.4); }
+.cl [data-tono="piedra"] { --fondo: var(--color-soft); --tinta: var(--color-dark); --tinta-2: var(--color-dark); --linea: rgb(73 53 35 / 0.45); }
+.cl [data-tono="oliva"] { --fondo: var(--cl-oliva); --tinta: var(--color-base); --tinta-2: var(--color-base); --linea: rgb(246 243 236 / 0.45); }
+.cl [data-tono] { background: var(--fondo); color: var(--tinta); }
+.cl section { position: relative; }
+.cl-wrap { position: relative; width: 100%; max-width: calc(1280px + var(--section-x) * 2); margin-inline: auto; padding-inline: calc(var(--section-x) + 4px); }
+.cl p { margin: 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: 1.6; color: var(--tinta-2); text-wrap: pretty; }
+.cl h1, .cl h2, .cl h3 { margin: 0; font-family: var(--font-serif); font-size: var(--fs-display); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; color: var(--tinta); text-wrap: balance; }
+.cl :focus-visible { outline: 2px solid var(--tinta, var(--color-dark)); outline-offset: 4px; }
+.cl-enlace { font-family: var(--font-sans); font-size: var(--fs-body); color: var(--tinta); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 
-.cl-datos { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; max-width: 420px; }
-.cl-datos .m-dato { margin: 0; }
+/* Tres ideas y ninguna línea: la única de la pantalla es la del menú. Marca el ritmo la palabra en cursiva */
+.ventajas { margin: 28px 0 0; padding: 0; list-style: none; }
+.ventajas > li + li { margin-top: 22px; }
+.ventajas strong { display: block; font-family: var(--font-serif); font-weight: 400; font-size: var(--fs-h3); line-height: 1.25; color: var(--tinta); }
+.ventajas em { font-style: italic; }
+.ventajas span, .ventajas blockquote, .ventajas cite { display: block; margin: 4px 0 0; font-family: var(--font-sans); font-style: normal; font-size: var(--fs-body); line-height: 1.5; color: var(--tinta-2); text-wrap: pretty; }
 
-/* Ventajas: numeradas y separadas por filetes que se trazan al entrar */
-.cl-list { list-style: none; margin: 36px 0 32px; padding: 0; border-bottom: 1px solid var(--color-line); }
-.cl-list li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 16px 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: 1.6; color: var(--color-ink-2); }
-.cl-list li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--color-line); transform-origin: left; }
-.cl-n { font-family: var(--font-sans); font-size: var(--fs-micro); letter-spacing: 0.16em; color: var(--color-ink-3); }
-.cl-block { padding: 24px 0; border-top: 1px solid var(--color-line); }
-.cl-list + .cl-block { border-top: 0; }
-.cl-block .m-eyebrow { margin-bottom: 12px; }
-.cl-block .m-text + .m-text { margin-top: 14px; }
-.cl-aviso { max-width: 60ch; margin: 0 0 24px; font-family: var(--font-sans); font-size: var(--fs-label); font-style: italic; line-height: 1.8; color: var(--color-ink-3); }
+/* Apertura: solo el título, en el aire claro de la foto, sin pisar a la persona */
+.cl .ap { min-height: 100svh; margin-top: -56px; overflow: hidden; }
+.cl-viva .ap { position: sticky; top: 0; }
+.ap-foto { position: absolute; inset: auto 0 0; height: 68svh; }
+.ap-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 12% 100%; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%); mask-image: linear-gradient(to bottom, transparent, #000 22%); }
+.ap .cl-wrap { z-index: 1; padding-top: 104px; }
+.ap h1 { max-width: 9em; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .cl-list li.reveal::before { transform: scaleX(0); transition: transform 1.2s var(--ease-move) calc(var(--i, 0) * 0.1s); }
-  .cl-list li.reveal.visible::before { transform: none; }
+/* Los dos formatos. El primero sube en arco sobre la foto (--arco: de 1 a 0) */
+.fmt { display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; }
+.cl-viva .fmt[data-arco] { border-radius: 50% 50% 0 0 / calc(var(--arco, 0) * 30vw) calc(var(--arco, 0) * 30vw) 0 0; }
+.fmt h2 { max-width: 7em; }
+.fmt-copy { position: relative; z-index: 1; padding-bottom: 56px; }
+.cl .fmt-dato { margin-top: 14px; font-family: var(--font-serif); font-style: italic; font-size: var(--fs-h3); line-height: 1.3; color: var(--tinta); }
+.fmt-copy .fmt-dato + p { max-width: 38ch; margin-top: 12px; }
+.fmt-precio { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 24px; max-width: 420px; }
+.cl .fmt-precio { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--linea); color: var(--tinta); }
+.fmt-precio .cl-enlace { padding-block: 8px; }
+.fmt-pausa { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px; padding: 0; border: 0; background: none; font-family: var(--font-sans); font-size: var(--fs-body); color: var(--tinta); cursor: pointer; }
+.fmt-video { position: relative; flex: 1 0 50svh; margin-bottom: -5svh; -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent); mask-image: linear-gradient(to bottom, #000 66%, transparent); }
+.clip { position: absolute; inset: 0; overflow: hidden; }
+.clip img, .clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
+.fmt-privada .clip img, .fmt-privada .clip video { object-position: 50% 12%; }
+.clip video { opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
+.clip video.is-listo { opacity: 1; }
+
+/* Para quién: una frase y su punto */
+.idea-escenario { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; text-align: center; }
+.cl .idea h2 { font-family: var(--font-sans); font-size: var(--fs-body); letter-spacing: 0; line-height: 1.5; color: var(--tinta-2); }
+.cl .idea-frase { max-width: 17em; margin: 18px auto 0; font-family: var(--font-serif); font-size: var(--fs-display); letter-spacing: -0.01em; line-height: 1.2; color: var(--tinta); text-wrap: balance; }
+.punto { position: relative; display: inline-block; width: 13px; height: 13px; margin-left: 4px; border-radius: 50%; background: var(--color-dark); vertical-align: baseline; }
+.cl-viva .punto::after { content: ""; position: absolute; inset: -14px; border: 1px solid var(--color-dark); border-radius: 50%; animation: hero-move-ring 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite both; }
+.cl-viva .idea { height: calc(100lvh + var(--abre)); }
+.cl-viva .idea-escenario { position: sticky; top: 0; min-height: 100lvh; }
+
+/* Los perfiles: una carta por pantalla. Todos pisan la misma línea, que es también el menú */
+.gente { --suelo: 132px; --viaje: 0px; }
+.gente-ancla { position: absolute; top: 0; left: 0; }
+.gente-escenario { position: relative; height: 100svh; min-height: 560px; overflow: clip; background: var(--color-dark); }
+.cl-viva .gente { --suelo: calc(132px + 100lvh - 100svh); height: calc(100lvh + var(--abre) + var(--viaje)); margin-top: calc(-100lvh - var(--abre)); pointer-events: none; }
+.cl-viva .gente[data-lateral="true"] { --viaje: calc((var(--cartas) - 1) * 100vh); }
+.cl-viva .gente-ancla { top: var(--abre); }
+.cl-viva .gente-escenario { position: sticky; top: 0; height: 100lvh; pointer-events: auto; }
+.cl-viva .gente:not([data-abierta="true"]) .gente-escenario { pointer-events: none; }
+.cl-viva .gente:not([data-abierta]) .gente-escenario { clip-path: circle(0px at 50% 0px); }
+.cl-viva .pista, .cl-viva .suelo { opacity: var(--llega, 0); }
+.pista { display: flex; height: 100%; margin: 0; padding: 0; list-style: none; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+.gente[data-lateral="true"] .pista { overflow: visible; scroll-snap-type: none; will-change: transform; }
+.perfil { flex: 0 0 100%; min-width: 0; overflow: clip; scroll-snap-align: start; scroll-snap-stop: always; }
+.perfil .cl-wrap { display: flex; flex-direction: column; height: 100%; padding-top: 72px; padding-bottom: var(--suelo); }
+/* La persona llena su hueco y se pierde en el color del fondo hacia abajo (--visto: cuánto se ve de ella) */
+.perfil-foto { position: relative; flex: 1 1 0; min-height: 0; margin: 14px calc(var(--section-x) * -1) 0; container-type: size; -webkit-mask-image: linear-gradient(to top, transparent 2%, #000 34%); mask-image: linear-gradient(to top, transparent 2%, #000 34%); }
+.perfil-foto img { position: absolute; top: 0; left: 50%; width: auto; max-width: none; height: min(100cqh / var(--visto), 100cqw / var(--prop)); transform: translateX(-50%); }
+
+.cl .suelo { position: absolute; inset: auto 0 0; height: var(--suelo); background: none; transition: color 0.45s; }
+.suelo::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: currentColor; }
+.suelo .cl-wrap { padding-inline: 0; }
+.suelo ol { position: relative; display: flex; margin: 0; padding: 0 88px 0 calc(var(--section-x) + 4px); list-style: none; overflow-x: auto; overflow-y: hidden; transform: translateY(-9px); }
+.suelo li { flex: none; }
+.suelo button { position: relative; display: block; min-height: 72px; padding: 32px 30px 12px 0; border: 0; background: none; font-family: var(--font-sans); font-size: var(--fs-body); line-height: 1.4; color: inherit; text-align: left; cursor: pointer; }
+.suelo button::before { content: ""; position: absolute; left: 0; top: 0; width: 19px; height: 19px; border-radius: 50%; background: currentColor; transform: scale(0.37); transform-origin: 0 50%; transition: transform 0.5s var(--ease-move); }
+.suelo button[aria-current]::before { transform: none; }
+.suelo button:focus-visible { outline-color: currentColor; outline-offset: -4px; }
+
+/* Reseñas: una pantalla para respirar; la valoración sube encima como una carta */
+.voz { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding-block: 88px; }
+.voz-google { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 14px; }
+.voz .ventajas { margin-top: 36px; }
+
+/* Valoración */
+.val-sitio { position: relative; z-index: 1; }
+.cl .val { display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; border-radius: 28px 28px 0 0; }
+.val-foto { position: relative; flex: 1 0 40svh; margin-bottom: -7svh; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+.val-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.val-copy { position: relative; padding-bottom: 56px; }
+.val h2 { max-width: 8em; }
+.cl .val-precio { margin: 14px 0 12px; font-family: var(--font-serif); font-style: italic; font-size: var(--fs-h3); line-height: 1.3; color: var(--tinta); }
+.val-copy > p { max-width: 50ch; }
+.val-copy .btn-primary { margin-top: 24px; }
+.cl .val-nota { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--linea); }
+.cl .cl-ia { padding: 14px 20px; background: var(--color-soft); text-align: center; color: var(--color-dark); }
+
+@media (min-width: 768px) { .cl .ap { margin-top: -64px; } }
+
+@media (min-width: 900px) {
+  .cl { --abre: 100vh; }
+  .ap-foto { inset: 0; height: auto; }
+  .ap-foto img { object-position: 50% 66%; -webkit-mask-image: none; mask-image: none; }
+  .ap .cl-wrap { padding-top: 116px; }
+  .ap h1 { max-width: none; }
+
+  /* Vídeo a un lado y a otro, fundido en el color del fondo. La mitad de la pantalla: así no se amplía */
+  .fmt { justify-content: center; }
+  .fmt-copy { max-width: min(460px, 38vw); padding-block: 72px 40px; }
+  .fmt-video { position: absolute; inset: 0 0 0 auto; width: 54vw; margin: 0; clip-path: inset(0 0 0 3px); /* sin él se ve el borde a medio píxel */
+    -webkit-mask-image: linear-gradient(to right, transparent 1%, #000 26%); mask-image: linear-gradient(to right, transparent 1%, #000 26%); }
+  .fmt-privada .fmt-video { inset: 0 auto 0 0; clip-path: inset(0 3px 0 0); -webkit-mask-image: linear-gradient(to left, transparent 1%, #000 26%); mask-image: linear-gradient(to left, transparent 1%, #000 26%); }
+  .fmt-privada .fmt-copy { margin-left: auto; }
+
+  .gente { --suelo: 100px; }
+  .cl-viva .gente { --suelo: 100px; }
+  /* Texto y persona, juntos en el centro */
+  .gente .cl-wrap { max-width: calc(1120px + var(--section-x) * 2); }
+  .perfil .cl-wrap { flex-direction: row; align-items: center; gap: 24px; padding-top: 48px; }
+  .perfil-copy { flex: 0 0 min(400px, 40%); }
+  .perfil-foto { align-self: stretch; margin: 0 -40px 0 0; }
+  .suelo ol { display: grid; grid-template-columns: repeat(var(--cartas), 1fr); padding-right: calc(var(--section-x) + 4px); overflow: visible; }
+  .suelo button { width: 100%; padding-right: 8px; }
+
+  .voz { padding-block: 72px; }
+  .voz .cl-wrap { display: grid; grid-template-columns: 4fr 7fr; align-items: center; gap: 64px; }
+  .voz h2 { max-width: 8em; }
+  .voz .ventajas { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 40px; margin: 0; }
+  .voz .ventajas > li + li { margin: 0; }
+
+  .val { justify-content: center; }
+  .val-foto { position: absolute; inset: 0 0 0 auto; width: min(57vw, 100vw - 500px); margin: 0; clip-path: inset(0 0 0 3px); -webkit-mask-image: linear-gradient(to right, transparent, #000 14%); mask-image: linear-gradient(to right, transparent, #000 14%); }
+  .val-copy { max-width: min(520px, 42vw); padding-block: 80px 48px; }
 }
 
-@media (max-width: 900px) {
-  .cl-row { grid-template-columns: minmax(0, 1fr); }
-  .cl-photo, .cl-row.is-flipped .cl-photo { position: relative; order: 0; height: 72svh; }
-  .cl-copy, .cl-row.is-flipped .cl-copy { max-width: none; justify-self: stretch; padding: 40px var(--section-x) 0; }
+/* Las reseñas se quedan quietas mientras la valoración sube por encima como una carta */
+@media (min-width: 900px) and (min-height: 600px) {
+  .cl-viva .voz-sitio { height: 200vh; }
+  .cl-viva .voz { position: sticky; top: 0; }
+  @media (max-width: 1199px) {
+    .suelo ol { padding-right: 88px; }
+    .val-foto img { object-position: 10% 28%; }
+  }
+  .cl-viva .val-sitio { height: 130vh; margin-top: -100vh; }
+  .cl-viva .val { position: sticky; top: 0; }
+}
+/* En el móvil la valoración se queda fija un momento antes de dejar paso al pie */
+@media (max-width: 899px) and (min-height: 640px) {
+  .cl-viva .val-sitio { min-height: 145svh; }
+  .cl-viva .val { position: sticky; top: 0; }
+}
+
+/* Móviles bajos: menos aire en el texto para que la persona no se quede pequeña */
+@media (max-width: 899px) and (max-height: 720px) {
+  .cl .gente { --suelo: 104px; }
+  .perfil .cl-wrap { padding-top: 44px; }
+  .perfil .ventajas { margin-top: 16px; }
+  .perfil .ventajas > li + li { margin-top: 10px; }
+  .perfil .ventajas span { margin-top: 0; line-height: 1.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clip video, .suelo button::before { transition: none !important; }
 }
 
 /* ── Eventos · retiros y Pilates Brunch ── */
