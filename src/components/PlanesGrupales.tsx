@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
+import PlanColumnas from "./PlanColumnas";
 import { planesGrupales, planWhatsappUrl, ventajasGrupales } from "../data/planes";
 
-/* Home: planes de clases grupales como columnas editoriales, sin tarjetas y en orden
-   (1, 2 y 3 clases por semana). Los filetes que las separan se dibujan al entrar; el más
-   elegido lleva su etiqueta sobre un filete superior y el botón lleno. Lo que comparten
+/* Home: planes de clases grupales, en orden (1, 2 y 3 clases por semana). Lo que comparten
    los tres planes se dice una sola vez, debajo. */
 export default function PlanesGrupales() {
   return (
@@ -19,34 +18,7 @@ export default function PlanesGrupales() {
         </p>
       </div>
 
-      <div className="pl-grid">
-        {planesGrupales.map((plan, i) => (
-          <article
-            key={plan.nombre}
-            className={`pl-card reveal reveal-delay-${i + 1}${plan.masElegido ? " is-key" : ""}`}
-          >
-            {plan.masElegido && <span className="pl-badge">Más elegido</span>}
-            <span className="pl-freq">{plan.frecuencia}</span>
-            <h3>{plan.nombre}</h3>
-            <p className="pl-lema">{plan.lema}</p>
-            <p className="pl-price">
-              <b>{plan.precio}</b>
-              <span>/ mes</span>
-            </p>
-            {/* El precio por clase, justo debajo del total: se leen juntos */}
-            <p className="pl-per">{plan.porClase} por clase</p>
-            <a
-              href={planWhatsappUrl(plan)}
-              target="_blank"
-              rel="noreferrer"
-              className={`pl-btn ${plan.masElegido ? "btn-primary" : "btn-outline"}`}
-              aria-label={`Elegir el plan ${plan.nombre} por WhatsApp`}
-            >
-              Elegir {plan.nombre}
-            </a>
-          </article>
-        ))}
-      </div>
+      <PlanColumnas planes={planesGrupales} periodo="mes" unidad="clase" enlace={planWhatsappUrl} />
 
       <div className="pl-incluye reveal">
         <span className="m-eyebrow">Todos los planes incluyen</span>

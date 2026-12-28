@@ -891,9 +891,11 @@ html {
 /* En la tarjeta de Precios el raíl queda alineado a la izquierda */
 .pv-card .pv-specs { margin: 32px 0 18px; text-align: left; }
 
-/* ── Home · Planes de clases grupales ── */
+/* ── Columnas de planes (PlanColumnas): Home y Precios ── */
 
 .pl-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+/* Dos planes: el mismo ancho de columna que con tres, centradas */
+.pl-grid.is-duo { max-width: calc(1180px * 2 / 3); grid-template-columns: repeat(2, 1fr); }
 .pl-card { position: relative; display: flex; flex-direction: column; padding: 44px 44px 8px; color: var(--color-dark); }
 .pl-freq { font-family: var(--font-sans); font-size: var(--fs-micro); letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-ink-3); }
 .pl-card h3 { margin: 14px 0 6px; font-family: var(--font-serif); font-weight: 400; font-style: italic; font-size: var(--fs-h3); line-height: 1.15; color: inherit; }
@@ -930,7 +932,7 @@ html {
 .pl-incluye li:first-child { color: var(--color-dark); }
 
 @media (max-width: 900px) {
-  .pl-grid { grid-template-columns: 1fr; }
+  .pl-grid, .pl-grid.is-duo { max-width: 1180px; grid-template-columns: 1fr; }
   .pl-card { padding: 40px 4px 44px; }
   /* En móvil los filetes son horizontales y se trazan de izquierda a derecha */
   .pl-card + .pl-card::before { right: 0; bottom: auto; width: auto; height: 1px; transform-origin: left; }
@@ -948,6 +950,14 @@ html {
 
 @media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
   .pl-card + .pl-card.reveal::before { transform: scaleX(0); }
+  .pl-card + .pl-card.reveal.visible::before { transform: none; }
+}
+
+/* Tableta: columnas con menos aire para que ningún botón se parta en dos líneas */
+@media (min-width: 901px) and (max-width: 1120px) {
+  .pl-card { padding-left: 24px; padding-right: 24px; }
+  .pl-card.is-key::after { left: 24px; right: 24px; }
+  .pl-btn { padding-left: 12px; padding-right: 12px; }
 }
 
 /* ── Home · Lo que nos hace diferentes ── */
@@ -1537,36 +1547,15 @@ html {
 .rv-node:focus-visible { outline: 1px solid var(--color-dark); outline-offset: 6px; }
 
 /* ── Precios ──
-   La valoración usa la misma cinta que el Home (foto a sangre + marrón); la carta va en
-   dos columnas editoriales con filetes que se trazan al entrar. */
+   La valoración usa la misma cinta que el Home (foto a sangre + marrón); grupales y privadas
+   se leen en las mismas columnas de planes que el Home (PlanColumnas). */
 .pr-band { margin-top: var(--head-gap); }
 .pr-band-note { margin: 18px 0 0; font-family: var(--font-sans); font-size: var(--fs-label); font-style: italic; color: var(--color-paper-3); }
 .pr-band .pv-cta { margin-top: 32px; }
 
-.pr-carta { max-width: 1180px; margin: var(--section-y) auto 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 96px; }
-.pr-title { margin: 12px 0 8px; }
-.pr-list { list-style: none; margin: 0; padding: 0; }
-.pr-row { padding: 20px 0 18px; }
-.pr-line { display: flex; align-items: baseline; gap: 14px; }
-.pr-name { flex: none; font-family: var(--font-serif); font-size: var(--fs-sub); line-height: 1.2; color: var(--color-dark); }
-.pr-name.is-named { font-style: italic; }
-.pr-leader { flex: 1; min-width: 24px; height: 1px; transform: translateY(-0.3em); background: var(--color-line-strong); transform-origin: left; }
-.pr-price { flex: none; font-family: var(--font-serif); font-size: var(--fs-h3); line-height: 1; color: var(--color-dark); font-variant-numeric: tabular-nums; }
-.pr-detail { margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-family: var(--font-sans); font-size: var(--fs-small); font-style: italic; color: var(--color-mid); }
-.pr-badge { font-style: normal; }
-/* El más elegido: su filete en marrón */
-.pr-row.is-key .pr-leader { background: var(--color-dark); }
-.pr-note { margin: 10px 0 0; font-family: var(--font-sans); font-size: var(--fs-label); color: var(--color-mid); }
+.pr-seccion { margin-top: var(--section-y); }
+.pr-note { margin: 40px 0 0; font-family: var(--font-sans); font-size: var(--fs-small); color: var(--color-mid); text-align: center; }
 .pr-legal { max-width: 1180px; margin: 48px auto 0; padding-top: 22px; border-top: 1px solid var(--color-line); font-family: var(--font-sans); font-size: var(--fs-label); line-height: 1.8; color: var(--color-mid); text-align: center; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .pr-row.reveal .pr-leader { transform: translateY(-0.3em) scaleX(0); transition: transform 1.2s var(--ease-move) calc(0.25s + var(--i, 0) * 0.12s); }
-  .pr-row.reveal.visible .pr-leader { transform: translateY(-0.3em); }
-}
-
-@media (max-width: 900px) {
-  .pr-carta { grid-template-columns: minmax(0, 1fr); gap: 56px; }
-}
 
 /* ── Eventos · Apertura de cine ──
    La promesa arriba; el vídeo nace de un punto (como la foto de la home) y llena la escena. */
