@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Solo para los scripts: pinta la máquina sola con la pose que se le pida. -->
+<meta charset="utf-8" />
+<title>plató</title>
+<style>
+  html, body { margin: 0; background: #f6f3ec; }
+  canvas { position: absolute; inset: 0; width: 100vw; height: 100vh; }
+</style>
+<canvas></canvas>
+<script type="module">
+  import { gsap } from "gsap";
+  import { pedirArchivos } from "/src/components/reformer3d/archivos.ts";
+  import { crearEscena } from "/src/components/reformer3d/escena.ts";
+  import { moverEscena } from "/src/components/reformer3d/montaje.ts";
+  import { crearPose } from "/src/components/reformer3d/pose.ts";
+  const pose = crearPose();
+  window.escena = await crearEscena(document.querySelector("canvas"), pose, { ligero: false }, await pedirArchivos(false));
+  const pinta = (cambios) => {
+    Object.assign(pose, cambios);
+    escena.pide();
+    return new Promise((listo) => requestAnimationFrame(() => requestAnimationFrame(() => listo(escena.datos()))));
+  };
+  window.pon = (cambios) => pinta({ ...crearPose(), ...cambios });
+  /* Un instante del recorrido, en pantallas de scroll */
+  window.momento = (s, formato, cambios, orden) => {
+    const tl = gsap.timeline({ paused: true });
+    moverEscena(tl, pose, formato, orden);
+    tl.time(s + 1);
+    return pinta(cambios);
+  };
+  document.title = "listo";
+</script>
