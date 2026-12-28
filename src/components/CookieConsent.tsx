@@ -97,10 +97,15 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
       if (!(target instanceof Element)) return;
       const link = target.closest('a');
       const href = link?.getAttribute('href') ?? '';
+      /* Sección de la página desde la que se hace clic (hoy, solo en Clases) */
+      const leadBlock = link?.closest<HTMLElement>('[data-bloque]')?.dataset.bloque;
+      if (leadBlock && href === '/precios') {
+        window.gtag?.('event', 'precios_click', { lead_source: window.location.pathname, lead_block: leadBlock });
+      }
       const method = WHATSAPP_HREF.test(href) ? 'whatsapp' : href.startsWith('tel:') ? 'phone' : null;
       if (!method) return;
       const leadSource = window.location.pathname || '/';
-      window.gtag?.('event', 'generate_lead', { method, lead_source: leadSource, traffic_origin: origenVisita() });
+      window.gtag?.('event', 'generate_lead', { method, lead_source: leadSource, lead_block: leadBlock, traffic_origin: origenVisita() });
       /* Evento para GTM: el activador «Evento personalizado = whatsapp_click» dispara la conversión */
       if (method === 'whatsapp') {
         window.dataLayer?.push({
@@ -108,6 +113,7 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
           whatsapp_url: href,
           cta_text: (link?.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 100),
           lead_source: leadSource,
+          lead_block: leadBlock,
           traffic_origin: origenVisita(),
         });
       }
