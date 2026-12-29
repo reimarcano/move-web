@@ -1,66 +1,66 @@
 /* ── Home · Lo que nos hace diferentes: un Reformer, cuatro Reformers ──
    Todo es página normal salvo el lienzo, que flota por encima sin fondo: la máquina pasa por
    delante de las letras y, cuando un texto se para a leerse, ya se ha apartado. */
-.fmt { --descanso: 0.6; position: relative; color: var(--color-dark); }
+.r3d { --descanso: 0.6; position: relative; color: var(--color-dark); }
 
-.fmt__aire { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.fmt__lienzo { position: sticky; top: 0; display: block; width: 100%; height: 100svh; transform-origin: 0 0; opacity: 0; transition: opacity 0.5s linear; }
-.fmt--3d .fmt__lienzo { opacity: 1; }
+.r3d__aire { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.r3d__lienzo { position: sticky; top: 0; display: block; width: 100%; height: 100svh; transform-origin: 0 0; opacity: 0; transition: opacity 0.5s linear; }
+.r3d--3d .r3d__lienzo { opacity: 1; }
 
 /* Sin 3D: cada momento lleva su imagen, en el mismo sitio en que estaría la máquina */
-.fmt__foto { position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity 0.5s linear; }
-.fmt__foto img { width: 100%; height: 100%; object-fit: cover; }
-.fmt--3d .fmt__foto { opacity: 0; }
+.r3d__foto { position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity 0.5s linear; }
+.r3d__foto img { width: 100%; height: 100%; object-fit: cover; }
+.r3d--3d .r3d__foto { opacity: 0; }
 
 /* ── Título: letras grandes que la máquina tapa al pasar ── */
-.fmt__titulo { position: relative; height: 100svh; min-height: 560px; }
-.fmt__titulo h2 {
+.r3d__titulo { position: relative; height: 100svh; min-height: 560px; }
+.r3d__titulo h2 {
   margin: 0; padding-top: clamp(84px, 13svh, 150px);
   font-family: var(--font-serif); font-weight: 400; font-size: clamp(56px, 11vw, 212px); line-height: 0.92; letter-spacing: -0.035em; text-align: center;
 }
-.fmt__titulo em { display: block; }
-.fmt__notas { position: absolute; inset: auto 5vw 9svh; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
-.fmt__notas h3 { margin: 0; max-width: 8em; font-family: var(--font-serif); font-weight: 400; font-size: var(--fs-h3); line-height: 1.1; }
-.fmt__notas p { margin: 0; max-width: 27ch; font-family: var(--font-sans); font-size: var(--fs-body); line-height: 1.6; color: var(--color-ink-2); }
+.r3d__titulo em { display: block; }
+.r3d__notas { position: absolute; inset: auto 5vw 9svh; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+.r3d__notas h3 { margin: 0; max-width: 8em; font-family: var(--font-serif); font-weight: 400; font-size: var(--fs-h3); line-height: 1.1; }
+.r3d__notas p { margin: 0; max-width: 27ch; font-family: var(--font-sans); font-size: var(--fs-body); line-height: 1.6; color: var(--color-ink-2); }
 
 /* ── Cada formato: se queda quieto un trozo de scroll para leerse ── */
-.fmt__formato { height: calc(100svh * (1 + var(--descanso))); min-height: 560px; }
-.fmt__escenario { position: sticky; top: 0; height: 100svh; min-height: 560px; }
-.fmt__cifra {
+.r3d__formato { height: calc(100svh * (1 + var(--descanso))); min-height: 560px; }
+.r3d__escenario { position: sticky; top: 0; height: 100svh; min-height: 560px; }
+.r3d__cifra {
   position: absolute; top: 50%; right: 13vw; transform: translateY(-62%);
   font-family: var(--font-serif); font-size: min(40vw, 84svh); line-height: 0.8; letter-spacing: -0.04em; color: var(--color-soft);
 }
-.fmt__texto { position: absolute; z-index: 1; top: 50%; left: 7vw; width: min(31vw, 430px); transform: translateY(-50%); }
-.fmt__texto h3 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(40px, 4.3vw, 72px); line-height: 0.98; letter-spacing: -0.02em; text-wrap: balance; }
-.fmt__texto p { margin: 22px 0 0; font-family: var(--font-sans); font-size: var(--fs-lead); line-height: 1.6; color: var(--color-ink-2); }
-.fmt__texto ul { margin: 30px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--color-line); }
-.fmt__texto li { padding: 13px 0; border-bottom: 1px solid var(--color-line); font-family: var(--font-sans); font-size: var(--fs-body); line-height: 1.45; }
-.fmt__formato--cuatro .fmt__cifra { right: auto; left: 33vw; transform: translateY(-78%); }
-.fmt__formato--cuatro .fmt__texto { left: auto; right: 7vw; }
+.r3d__texto { position: absolute; z-index: 1; top: 50%; left: 7vw; width: min(31vw, 430px); transform: translateY(-50%); }
+.r3d__texto h3 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(40px, 4.3vw, 72px); line-height: 0.98; letter-spacing: -0.02em; text-wrap: balance; }
+.r3d__texto p { margin: 22px 0 0; font-family: var(--font-sans); font-size: var(--fs-lead); line-height: 1.6; color: var(--color-ink-2); }
+.r3d__texto ul { margin: 30px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--color-line); }
+.r3d__texto li { padding: 13px 0; border-bottom: 1px solid var(--color-line); font-family: var(--font-sans); font-size: var(--fs-body); line-height: 1.45; }
+.r3d__formato--cuatro .r3d__cifra { right: auto; left: 33vw; transform: translateY(-78%); }
+.r3d__formato--cuatro .r3d__texto { left: auto; right: 7vw; }
 
 /* ── Móvil: la máquina arriba, el texto debajo ── */
 @media (orientation: portrait) {
-  .fmt { --descanso: 0.4; }
-  .fmt__titulo h2 { font-size: min(19.5vw, 13svh); line-height: 0.94; }
-  .fmt__notas { inset: auto var(--section-x) 5svh; padding-right: 72px; flex-direction: column; align-items: flex-start; gap: 6px; }
-  .fmt__notas h3 { max-width: none; }
-  .fmt__notas p { max-width: 34ch; line-height: 1.5; }
-  .fmt__cifra, .fmt__formato--cuatro .fmt__cifra { top: 8svh; right: auto; left: 50%; transform: translateX(-50%); font-size: min(68vw, 40svh); }
-  .fmt__texto, .fmt__formato--cuatro .fmt__texto { top: auto; bottom: 84px; left: var(--section-x); right: var(--section-x); width: auto; max-width: 560px; transform: none; }
-  .fmt__texto h3 { font-size: clamp(34px, 10vw, 60px); }
-  .fmt__texto p { margin-top: 12px; font-size: var(--fs-body); line-height: 1.5; }
-  .fmt__texto ul { margin-top: 16px; padding-right: 0; }
-  .fmt__texto li { padding: 9px 0; font-size: var(--fs-small); }
+  .r3d { --descanso: 0.4; }
+  .r3d__titulo h2 { font-size: min(19.5vw, 13svh); line-height: 0.94; }
+  .r3d__notas { inset: auto var(--section-x) 5svh; padding-right: 72px; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .r3d__notas h3 { max-width: none; }
+  .r3d__notas p { max-width: 34ch; line-height: 1.5; }
+  .r3d__cifra, .r3d__formato--cuatro .r3d__cifra { top: 8svh; right: auto; left: 50%; transform: translateX(-50%); font-size: min(68vw, 40svh); }
+  .r3d__texto, .r3d__formato--cuatro .r3d__texto { top: auto; bottom: 84px; left: var(--section-x); right: var(--section-x); width: auto; max-width: 560px; transform: none; }
+  .r3d__texto h3 { font-size: clamp(34px, 10vw, 60px); }
+  .r3d__texto p { margin-top: 12px; font-size: var(--fs-body); line-height: 1.5; }
+  .r3d__texto ul { margin-top: 16px; padding-right: 0; }
+  .r3d__texto li { padding: 9px 0; font-size: var(--fs-small); }
 }
 
 /* Teléfonos cortos: el texto baja hasta el borde y esquiva el botón de WhatsApp; la imagen, más pequeña y arriba */
 @media (orientation: portrait) and (max-height: 700px) {
-  .fmt__texto, .fmt__formato--cuatro .fmt__texto { bottom: 18px; }
-  .fmt__texto li:nth-last-child(-n + 2) { padding-right: 64px; }
-  .fmt__formato .fmt__foto { transform: translateY(-15svh) scale(0.8); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .r3d__texto, .r3d__formato--cuatro .r3d__texto { bottom: 18px; }
+  .r3d__texto li:nth-last-child(-n + 2) { padding-right: 64px; }
+  .r3d__formato .r3d__foto { transform: translateY(-15svh) scale(0.8); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 }
 
 /* Con movimiento reducido, o con el teléfono tumbado, la página no se detiene en ningún sitio */
 @media (prefers-reduced-motion: reduce), (max-height: 479px) {
-  .fmt { --descanso: 0; }
+  .r3d { --descanso: 0; }
 }
