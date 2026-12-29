@@ -10,7 +10,7 @@ import { VALORACION_PRECIO } from "../data/valoracion";
 const specs = [
   { label: "Grupo", from: 1, to: 4, before: "Máx. ", after: "", note: "personas por clase", key: true },
   { label: "Duración", from: 0, to: 50, before: "", after: " min" },
-  { label: "Precio", from: 0, to: VALORACION_PRECIO, before: "", after: "" },
+  { label: "Precio", from: 0, to: VALORACION_PRECIO, before: "", after: " €" },
 ];
 
 const RAIL_MS = 1400;

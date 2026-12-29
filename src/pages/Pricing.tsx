@@ -1,116 +1,130 @@
-import { useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
-import Reviews from '../components/Reviews';
 import FichaValoracion from '../components/FichaValoracion';
+import InstagramFeed from '../components/InstagramFeed';
 import PlanColumnas from '../components/PlanColumnas';
-import { VALORACION_WHATSAPP_URL } from '../data/valoracion';
+import Reviews from '../components/Reviews';
 import { bonoWhatsappUrl, bonosPrivados, planesGrupales, planWhatsappUrl } from '../data/planes';
-import { useNaceDelBorde } from '../hooks/useNaceDelBorde';
+import { VALORACION_WHATSAPP_URL } from '../data/valoracion';
 import { MENSAJES, whatsappUrl } from '../data/whatsapp';
+import { usePrefersReducedMotion } from '../hooks/useMediaQuery';
+import { useRecorrido } from '../hooks/useRecorrido';
 
-const WHATSAPP_URL = whatsappUrl(MENSAJES.elegirPlan);
+/* ────────────────────────────────────────────
+   Precios: portada con la valoración → grupales → privadas y dudas → reseñas → Instagram.
+   Cada sección es una carta a pantalla completa, con el mismo recorrido que Clases
+   (useRecorrido). Sin JavaScript o con movimiento reducido van una debajo de otra.
+   `data-bloque` dice a la analítica desde dónde se abre WhatsApp.
+   ──────────────────────────────────────────── */
 
-interface SeccionProps {
-  titulo: string;
-  italica: string;
-  subtitulo: string;
-  nota?: string;
-  children: ReactNode;
-}
-
-/* Cabecera centrada como en el Home, columnas de planes debajo y la nota al cierre */
-function Seccion({ titulo, italica, subtitulo, nota, children }: SeccionProps) {
-  return (
-    <section className="pr-seccion">
-      <div className="m-head">
-        <p className="m-eyebrow reveal">{subtitulo}</p>
-        <h2 className="m-title reveal reveal-delay-1">
-          {titulo} <em>{italica}.</em>
-        </h2>
-      </div>
-      {children}
-      {nota && <p className="pr-note reveal">{nota}</p>}
-    </section>
-  );
-}
+const NOTA_LEGAL = 'Todos los planes incluyen descuentos en eventos MOVE. Precios en euros, impuestos incluidos.';
 
 export default function Pricing() {
-  const fotoRef = useRef<HTMLElement>(null);
-  useNaceDelBorde(fotoRef, 'izquierda');
+  const raiz = useRef<HTMLDivElement>(null);
+  const [montada, setMontada] = useState(false);
+  const reducido = usePrefersReducedMotion();
+  const viva = montada && !reducido;
+  useRecorrido(raiz, viva);
+  useEffect(() => setMontada(true), []);
 
   return (
-    <div className="w-full">
-      <section className="m-section">
-        <div className="m-head">
-          <p className="m-eyebrow reveal">Tarifas</p>
-          <h1 className="m-title text-display reveal reveal-delay-1">
-            Encuentra <em>tu plan.</em>
-          </h1>
-        </div>
-
-        {/* Primera vez: la misma cinta que en el Home, con la foto a sangre desde el borde */}
-        <div className="m-band pv-band pr-band">
-          <figure className="pv-photo" ref={fotoRef}>
+    <div ref={raiz} className={`cartas pr ${viva ? 'cartas-viva' : ''}`}>
+      {/* La portada se queda fija mientras las grupales suben por encima */}
+      <div className="telon">
+        <section className="ap pr-ap" data-tono="marron" data-bloque="valoracion" data-cabe aria-labelledby="precios-titulo">
+          <figure className="pr-foto">
             <picture>
               <source
                 type="image/webp"
                 srcSet="/assets/move-pilates-pozuelo-tarifas-800.webp 800w, /assets/move-pilates-pozuelo-tarifas-1400.webp 1400w"
-                sizes="(min-width: 900px) 42vw, 100vw"
+                sizes="(min-width: 901px) 42vw, 100vw"
               />
               <img
                 src="/assets/move-pilates-pozuelo-tarifas-1400.jpg"
                 alt="Alumna en el Reformer de MOVE Pilates Boutique, Pozuelo de Alarcón"
-                loading="lazy"
-                decoding="async"
+                fetchPriority="high"
               />
             </picture>
           </figure>
 
-          <div className="pv-copy">
-            <span className="m-eyebrow m-eyebrow-light reveal">¿Primera vez en MOVE?</span>
-            <h2 className="pv-title reveal reveal-delay-1">
+          <div className="pr-copy">
+            <h1 id="precios-titulo">
+              <span>Encuentra</span> <em>tu plan.</em>
+            </h1>
+            <p className="m-eyebrow m-eyebrow-light">¿Primera vez en MOVE?</p>
+            <h2>
               Tu clase de <em>Valoración.</em>
             </h2>
-            <p className="pv-lead reveal reveal-delay-1">
-              Tu primera sesión guiada para conocer tu nivel, tu postura y tus objetivos.
-            </p>
+            <p className="pr-lead">Tu primera sesión guiada para conocer tu nivel, tu postura y tus objetivos.</p>
             <FichaValoracion />
-            <p className="pr-band-note reveal">Se abona al reservar y se descuenta de tu primer bono.</p>
-            <div className="pv-cta reveal">
+            <div className="pr-reserva">
               <a
                 href={VALORACION_WHATSAPP_URL}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Reservar clase de valoración por WhatsApp"
+                aria-label="Reservar mi clase de valoración por WhatsApp"
                 className="btn-inverted"
               >
                 Reservar mi clase
               </a>
+              <p>Se abona al reservar y se descuenta de tu primer bono.</p>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Tarifas: las mismas columnas que en el Home, para grupales y para privadas */}
-        <Seccion titulo="Clases" italica="grupales" subtitulo="Reformer · Máx. 4 personas · 50 min" nota="Validez de 35 días">
+        <section
+          id="grupales"
+          className="pr-carta"
+          data-tono="piedra"
+          data-bloque="tarifas-grupales"
+          data-carta
+          data-parada
+          data-cabe
+          aria-labelledby="grupales-titulo"
+        >
+          <div className="m-head">
+            <p className="m-eyebrow reveal">Reformer · Máx. 4 personas · 50 min</p>
+            <h2 id="grupales-titulo" className="m-title reveal reveal-delay-1">
+              Clases <em>grupales.</em>
+            </h2>
+          </div>
           <PlanColumnas planes={planesGrupales} periodo="mes" unidad="clase" enlace={planWhatsappUrl} />
-        </Seccion>
-        <Seccion titulo="Sesiones" italica="privadas" subtitulo="1:1 en Reformer Torre · 50 min">
-          <PlanColumnas planes={bonosPrivados} periodo="bono" unidad="sesión" enlace={bonoWhatsappUrl} />
-        </Seccion>
+          <p className="pr-legal reveal">Validez de 35 días. {NOTA_LEGAL}</p>
+        </section>
+      </div>
 
-        <p className="pr-legal reveal">
-          Todos los planes incluyen descuentos en eventos MOVE. Precios en euros, impuestos incluidos.
-        </p>
+      <section
+        id="privadas"
+        className="pr-carta"
+        data-tono="crema"
+        data-bloque="tarifas-privadas"
+        data-parada
+        data-cabe
+        aria-labelledby="privadas-titulo"
+      >
+        <div className="m-head">
+          <p className="m-eyebrow reveal">1:1 en Reformer Torre · 50 min</p>
+          <h2 id="privadas-titulo" className="m-title reveal reveal-delay-1">
+            Sesiones <em>privadas.</em>
+          </h2>
+        </div>
+        <PlanColumnas planes={bonosPrivados} periodo="bono" unidad="sesión" enlace={bonoWhatsappUrl} />
+        <p className="pr-legal reveal">{NOTA_LEGAL}</p>
         <div className="m-foot reveal">
           <p className="m-closing">¿Dudas sobre qué plan elegir?</p>
-          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-outline inline-flex items-center gap-2">
+          <a href={whatsappUrl(MENSAJES.elegirPlan)} target="_blank" rel="noreferrer" className="btn-primary pr-duda">
             <MessageCircle size={16} aria-hidden="true" />
             Escríbenos por WhatsApp
           </a>
         </div>
       </section>
 
-      <Reviews />
+      <div className="pr-sitio" data-tono="piedra" data-bloque="resenas" data-parada data-cabe>
+        <Reviews />
+      </div>
+      <div className="pr-sitio pr-instagram" data-tono="arena" data-parada data-cabe>
+        <InstagramFeed />
+      </div>
     </div>
   );
 }
