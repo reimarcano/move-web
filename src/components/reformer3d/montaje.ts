@@ -82,8 +82,8 @@ export function montar({ seccion, orden, pose, alMover }: Opciones) {
     const tl = gsap.timeline({ paused: true });
     moverEscena(tl, pose, formato, orden);
     if (formato !== "apaisado") {
-      tl.to(seccion.querySelector(".fmt__notas"), { opacity: 0, duration: 0.18, ease: "none" }, 1.06);
-      tl.to(seccion.querySelector(".fmt__formato .fmt__texto"), { opacity: 0, duration: 0.2, ease: "none" }, momentos(formato).cambia + 1.02);
+      tl.to(seccion.querySelector(".r3d__notas"), { opacity: 0, duration: 0.18, ease: "none" }, 1.06);
+      tl.to(seccion.querySelector(".r3d__formato .r3d__texto"), { opacity: 0, duration: 0.2, ease: "none" }, momentos(formato).cambia + 1.02);
     }
 
     /* La máquina pesa: persigue al scroll con inercia, sin cambios bruscos de velocidad */

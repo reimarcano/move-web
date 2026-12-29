@@ -62,7 +62,7 @@ function admite3D() {
 
 function Imagen({ nombre }: { nombre: "titulo" | "sola" | "cuatro" }) {
   return (
-    <picture className="fmt__foto">
+    <picture className="r3d__foto">
       <source media="(orientation: portrait)" srcSet={`/assets/move-reformer-${nombre}-vertical.webp`} />
       <img src={`/assets/move-reformer-${nombre}.webp`} width={1600} height={900} alt="" loading="lazy" decoding="async" />
     </picture>
@@ -127,28 +127,28 @@ export default function Formatos({ orden }: { orden: Orden }) {
   }, [orden]);
 
   return (
-    <section ref={seccion} className={`fmt${en3D ? " fmt--3d" : ""}`} aria-labelledby="formatos-titulo">
-      <div className="fmt__aire" aria-hidden="true">
-        <canvas ref={lienzo} className="fmt__lienzo" />
+    <section ref={seccion} className={`r3d${en3D ? " r3d--3d" : ""}`} aria-labelledby="formatos-titulo">
+      <div className="r3d__aire" aria-hidden="true">
+        <canvas ref={lienzo} className="r3d__lienzo" />
       </div>
 
-      <div className="fmt__titulo">
+      <div className="r3d__titulo">
         <Imagen nombre="titulo" />
         <h2 id="formatos-titulo">
           Lo que nos hace <em>diferentes.</em>
         </h2>
-        <div className="fmt__notas">
+        <div className="r3d__notas">
           <h3>Atención personalizada</h3>
           <p>{nota}</p>
         </div>
       </div>
 
       {bloques.map((f) => (
-        <div key={f.id} className={`fmt__formato fmt__formato--${f.id}`}>
-          <div className="fmt__escenario">
-            <span className="fmt__cifra" aria-hidden="true">{f.cifra}</span>
+        <div key={f.id} className={`r3d__formato r3d__formato--${f.id}`}>
+          <div className="r3d__escenario">
+            <span className="r3d__cifra" aria-hidden="true">{f.cifra}</span>
             <Imagen nombre={f.id} />
-            <div className="fmt__texto">
+            <div className="r3d__texto">
               <h3>{f.titulo}</h3>
               <p>{f.texto}</p>
               <ul>
