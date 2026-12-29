@@ -7,7 +7,7 @@ import { MENSAJES, whatsappUrl } from "../data/whatsapp";
 const horario = [
   { dias: 'Lunes y Miércoles', horas: '8:00 – 21:00' },
   { dias: 'Martes y Jueves', horas: '9:00 – 21:00' },
-  { dias: 'Viernes', horas: '8:00 – 14:00 | 17:00 – 18:00' },
+  { dias: 'Viernes', horas: '8:00 – 14:00' },
   { dias: 'Sáb · Dom', horas: 'Cerrado' },
 ];
 

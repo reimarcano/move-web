@@ -17,153 +17,131 @@ export const FORMATOS = {
   },
 };
 
-export type Tono = "marron" | "piedra" | "oliva";
-
 export interface Perfil {
   id: string;
-  /* Nombre corto, el del menú */
+  /* El que se lee en su franja */
   nombre: string;
-  /* Como en los posts: «Si eres runner…» */
-  si: string;
-  tono: Tono;
-  /* Qué aporta el Pilates y, debajo, para qué le sirve en lo suyo. *Así* va la palabra clave, en cursiva.
+  /* Lo que se añade al nombre con la franja abierta */
+  apellido?: string;
+  /* Qué aporta el Pilates, en tres frases sin explicaciones.
      Nunca un resultado prometido (rendimiento, dolor, lesiones, parto) */
-  trabajo: [que: string, cuando: string][];
+  trabajo: string[];
   alt: string;
-  /* Parte de la foto que se ve, de la cabeza hacia abajo: el resto se funde con el fondo */
-  visto: number;
-  ancho: number;
-  alto: number;
+  /* Encuadre, en fracciones de la foto: qué queda en el centro con la franja cerrada y con la
+     franja abierta, y a qué altura está la cara (franjas del móvil) */
+  foco: number;
+  focoAbierta: number;
+  cara: number;
 }
 
-/* La persona está en public/assets/clases/recorte-<id>.webp (scripts/recortes-clases.py) */
+/* La foto está en public/assets/clases/actividad-<id>-*.webp (scripts/actividades-clases.py) */
 export const PERFILES: Perfil[] = [
   {
     id: "running",
     nombre: "Running",
-    si: "Si eres runner",
-    tono: "marron",
-    trabajo: [
-      ["Fortalece tu *core*", "El centro que sostiene cada zancada."],
-      ["Gana *estabilidad*", "Cadera, rodilla y pie alineados al apoyar."],
-      ["Moviliza el *tobillo*", "Más recorrido para una pisada más cómoda."],
-    ],
+    trabajo: ["Fortalece tu core", "Estabiliza tu zancada", "Moviliza tus tobillos"],
     alt: "Mujer corriendo en plena zancada",
-    visto: 0.8,
-    ancho: 837,
-    alto: 1358,
+    foco: 0.51,
+    focoAbierta: 0.47,
+    cara: 0.24,
   },
   {
     id: "ciclo",
     nombre: "Ciclismo",
-    si: "Si montas en bici",
-    tono: "piedra",
-    trabajo: [
-      ["Abre el *pecho*", "Compensa las horas inclinado sobre el manillar."],
-      ["Libera la *cadera*", "Trabaja el recorrido que el pedaleo no usa."],
-      ["Fortalece la *espalda*", "La que sostiene tu postura en las rutas largas."],
-    ],
+    trabajo: ["Abre tu pecho", "Moviliza tus caderas", "Fortalece tu espalda"],
     alt: "Hombre con casco sobre una bicicleta de carretera",
-    visto: 0.84,
-    ancho: 626,
-    alto: 1389,
+    foco: 0.51,
+    focoAbierta: 0.5,
+    cara: 0.21,
   },
   {
     id: "padel",
     nombre: "Pádel",
-    si: "Si juegas al pádel",
-    tono: "marron",
-    trabajo: [
-      ["Fortalece las *piernas*", "Para bajar a por la bola y volver a salir."],
-      ["Gira desde el *tronco*", "Más cuerpo y menos brazo en cada golpe."],
-      ["Mejora tu *equilibrio*", "Para frenar y cambiar de dirección con control."],
-    ],
+    trabajo: ["Fortalece tus piernas", "Controla tus giros", "Mejora tu estabilidad lateral"],
     alt: "Hombre agachado en una volea baja de pádel",
-    visto: 0.86,
-    ancho: 1094,
-    alto: 1372,
+    foco: 0.42,
+    focoAbierta: 0.46,
+    cara: 0.25,
   },
   {
     id: "tenis",
     nombre: "Tenis",
-    si: "Si juegas al tenis",
-    tono: "oliva",
-    trabajo: [
-      ["Moviliza los *hombros*", "Más libertad de movimiento para sacar."],
-      ["Coordina *cadera y tronco*", "La fuerza del golpe empieza en las piernas."],
-      ["Equilibra *los dos lados*", "El tenis carga más uno. Aquí trabajas ambos."],
-    ],
+    trabajo: ["Estabiliza tus hombros", "Mejora tu rotación", "Coordina cadera y tronco"],
     alt: "Mujer golpeando un revés a dos manos",
-    visto: 0.8,
-    ancho: 982,
-    alto: 1383,
+    foco: 0.44,
+    focoAbierta: 0.6,
+    cara: 0.24,
   },
   {
     id: "golf",
     nombre: "Golf",
-    si: "Si juegas al golf",
-    tono: "marron",
-    trabajo: [
-      ["Gana *rotación*", "Una espalda más móvil para acompañar el swing."],
-      ["Separa *cadera y hombros*", "Para que cada uno gire a su tiempo."],
-      ["Mejora tu *equilibrio*", "Para terminar el golpe con los pies firmes."],
-    ],
+    trabajo: ["Amplía tu rotación", "Estabiliza tu pelvis", "Gana control en tu swing"],
     alt: "Mujer al final de un swing de golf",
-    visto: 0.78,
-    ancho: 832,
-    alto: 1369,
+    foco: 0.47,
+    focoAbierta: 0.43,
+    cara: 0.21,
+  },
+  {
+    id: "fuerza",
+    nombre: "Fuerza",
+    apellido: " / Gimnasio",
+    trabajo: ["Gana movilidad", "Mejora tu estabilidad", "Afina tu control muscular"],
+    alt: "Hombre levantando una pesa rusa con las piernas flexionadas",
+    foco: 0.5,
+    focoAbierta: 0.53,
+    cara: 0.27,
   },
   {
     id: "oficina",
     nombre: "Oficina",
-    si: "Si trabajas sentado",
-    tono: "oliva",
-    trabajo: [
-      ["Mejora tu *postura*", "Fortalece la espalda que te sostiene en la silla."],
-      ["Recupera *movilidad*", "Cuello, hombros y columna, tras horas sin moverte."],
-      ["Suelta *tensión*", "Estirar y respirar después de tanta pantalla."],
-    ],
+    trabajo: ["Mejora tu postura", "Libera tensión cervical", "Recupera movilidad"],
     alt: "Hombre trabajando con el portátil en su escritorio",
-    visto: 0.94,
-    ancho: 1024,
-    alto: 1263,
+    foco: 0.38,
+    focoAbierta: 0.5,
+    cara: 0.26,
   },
   {
     id: "senior",
     nombre: "Senior",
-    si: "Si ya pasas de los 60",
-    tono: "piedra",
-    trabajo: [
-      ["Mantén tu *fuerza*", "Para levantarte, cargar la compra o subir escaleras."],
-      ["Mejora tu *equilibrio*", "Para moverte con más confianza cada día."],
-      ["Conserva tu *movilidad*", "Agacharte, girarte, alcanzar un estante."],
-    ],
+    trabajo: ["Mantén tu fuerza", "Mejora tu equilibrio", "Preserva tu autonomía"],
     alt: "Dos mujeres y un hombre mayores de 60, abrazados y sonrientes",
-    visto: 0.62,
-    ancho: 866,
-    alto: 1296,
+    foco: 0.5,
+    focoAbierta: 0.5,
+    cara: 0.24,
   },
   {
     id: "embarazo",
     nombre: "Embarazo",
-    si: "Si estás embarazada",
-    tono: "oliva",
-    trabajo: [
-      ["Fortalece *espalda y piernas*", "Para acompañar un cuerpo que va cambiando."],
-      ["Trabaja el *suelo pélvico*", "Con ejercicios adaptados a tu trimestre."],
-      ["Respira con *calma*", "Un rato para ti y para conectar con tu cuerpo."],
-    ],
-    alt: "Mujer embarazada con las manos sobre el vientre",
-    visto: 0.62,
-    ancho: 454,
-    alto: 1368,
+    trabajo: ["Fortalece tu espalda", "Trabaja tu suelo pélvico", "Conecta con tu respiración"],
+    alt: "Mujer embarazada caminando con una mano sobre el vientre",
+    foco: 0.49,
+    focoAbierta: 0.49,
+    cara: 0.22,
+  },
+  {
+    id: "postparto",
+    nombre: "Postparto",
+    trabajo: ["Reconecta con tu abdomen", "Trabaja tu suelo pélvico", "Recupérate paso a paso"],
+    alt: "Mujer de pie con su bebé en brazos",
+    foco: 0.5,
+    focoAbierta: 0.5,
+    cara: 0.26,
+  },
+  {
+    id: "menopausia",
+    nombre: "Menopausia",
+    trabajo: ["Trabaja tu fuerza muscular", "Mejora tu equilibrio", "Moviliza tus articulaciones"],
+    alt: "Mujer de mediana edad, de pie y sonriente, con ropa de deporte",
+    foco: 0.49,
+    focoAbierta: 0.49,
+    cara: 0.23,
   },
 ];
 
-/* Una reseña por cualidad. `id` es el de resenas.ts: la cita es su frase destacada, literal */
+/* Cómo es estar en el estudio, en palabras de los alumnos. `frase` es un fragmento literal de su
+   reseña (`id`, en resenas.ts) distinto del que destaca la portada; las *cursivas* son nuestras */
 export const TESTIMONIOS = [
-  { id: "eriko", cualidad: "Grupos *pequeños*" },
-  { id: "adriana", cualidad: "Corrección *constante*" },
-  { id: "dayana", cualidad: "Contigo *en cada etapa*" },
-  { id: "elvira", cualidad: "Un espacio *cuidado*" },
+  { id: "stephanie", frase: "Es un lugar muy ameno, con una decoración y un ambiente que transmiten *una paz increíble desde que entras*." },
+  { id: "eriko", frase: "…está consiguiendo que verdaderamente me gusten y disfrute de las clases de pilates, haciendo que *se me pase la hora volando*." },
+  { id: "alejandra", frase: "…*conectando el cuerpo con la mente*, y trabajando cada músculo de manera consciente." },
 ];
