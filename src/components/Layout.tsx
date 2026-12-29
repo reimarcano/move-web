@@ -199,12 +199,12 @@ export default function Layout() {
             >
               <X size={28} aria-hidden="true" />
             </button>
-            <nav className="flex flex-col items-center gap-8" aria-label="Navegación móvil">
+            <nav className="flex flex-col items-center gap-4" aria-label="Navegación móvil">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   to={link.path}
-                  className="text-h2 font-serif text-negro-move"
+                  className="nav-link nav-link-movil"
                   aria-current={pathname === link.path ? 'page' : undefined}
                 >
                   {link.name}
@@ -321,7 +321,7 @@ export default function Layout() {
                 Martes    9:00 – 21:00<br />
                 Miércoles 8:00 – 21:00<br />
                 Jueves    9:00 – 21:00<br />
-                Vie:      8:00 – 14:00 | 17:00 – 18:00
+                Vie:      8:00 – 14:00
               </p>
             </div>
 

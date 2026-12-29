@@ -1,25 +1,23 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Pause, Play } from "lucide-react";
 import { Link } from "react-router-dom";
+import Actividades from "../components/Actividades";
 import ClipVideo from "../components/ClipVideo";
 import { GoogleLogo } from "../components/Reviews";
-import { FORMATOS, PERFILES, TESTIMONIOS } from "../data/clases";
+import { FORMATOS, TESTIMONIOS } from "../data/clases";
 import { GOOGLE_RESENAS_URL, reviewsData } from "../data/resenas";
 import { VALORACION_PRECIO, VALORACION_WHATSAPP_URL } from "../data/valoracion";
 import { usePrefersReducedMotion } from "../hooks/useMediaQuery";
 import { useRecorrido } from "../hooks/useRecorrido";
+import { conCursiva } from "../lib/conCursiva";
 
 /* ────────────────────────────────────────────
-   Clases: foto → grupo → privada → para quién → perfiles → reseñas → valoración.
-   Cada sección es una carta a pantalla completa y, con la rueda, un gesto pasa una carta
-   (useRecorrido). Solo cuatro tamaños de letra: título, bloque, texto y botón (index.css).
-   Sin JavaScript o con movimiento reducido las secciones van una debajo de otra y los
-   perfiles se pasan de lado con el dedo o el menú.
+   Clases: foto → grupo → privada → para quién → actividades → reseñas → valoración.
+   Cada sección es una carta a pantalla completa: la página sigue a la rueda y se posa siempre
+   en una entera (useRecorrido). Solo cuatro tamaños de letra: título, bloque, texto y botón
+   (index.css). Sin JavaScript o con movimiento reducido las secciones van una debajo de otra.
    `data-bloque` dice a la analítica desde dónde se abre WhatsApp o se va a precios.
    ──────────────────────────────────────────── */
-
-/* «Fortalece tu *core*» → la palabra clave, en la cursiva de los títulos */
-const conCursiva = (texto: string) => texto.split("*").map((parte, i) => (i % 2 ? <em key={i}>{parte}</em> : parte));
 
 /* El vídeo se mueve solo: hay que poder pararlo. Con movimiento reducido o ahorro de datos
    empieza parado. Hasta saberlo (`null`) no se reproduce nada. */
@@ -36,14 +34,14 @@ function Formato({
   id,
   tono,
   titulo,
-  arco = false,
+  carta = false,
   pausado,
   alPausar,
 }: {
   id: "grupo" | "privada";
   tono: "piedra" | "oliva";
   titulo: ReactNode;
-  arco?: boolean;
+  carta?: boolean;
   pausado: boolean | null;
   alPausar: () => void;
 }) {
@@ -54,7 +52,7 @@ function Formato({
       className={`fmt fmt-${id}`}
       data-tono={tono}
       data-bloque={id}
-      data-arco={arco ? "" : undefined}
+      data-carta={carta ? "" : undefined}
       data-parada
       data-cabe
       aria-labelledby={`${id}-titulo`}
@@ -91,22 +89,19 @@ function Formato({
 
 export default function Classes() {
   const raiz = useRef<HTMLDivElement>(null);
-  const menu = useRef<HTMLOListElement>(null);
   const [montada, setMontada] = useState(false);
-  const [activo, setActivo] = useState(0);
   const reducido = usePrefersReducedMotion();
   const viva = montada && !reducido;
   const [pausado, setPausado] = useVideoPausado();
   const alternar = useCallback(() => setPausado((p) => !p), [setPausado]);
-  const ir = useRecorrido(raiz, viva, setActivo);
+  const llevarA = useRecorrido(raiz, viva);
   useEffect(() => setMontada(true), []);
 
-  /* En el móvil el menú no cabe entero: el nombre activo se queda a la vista */
-  useEffect(() => {
-    const lista = menu.current;
-    const nombre = lista?.children[activo] as HTMLElement | undefined;
-    if (lista && nombre) lista.scrollTo({ left: nombre.offsetLeft - (lista.clientWidth - nombre.offsetWidth) / 2, behavior: "smooth" });
-  }, [activo]);
+  /* Sin JavaScript es un enlace normal */
+  const alEmpezar = (evento: MouseEvent) => {
+    evento.preventDefault();
+    llevarA("#valoracion");
+  };
 
   return (
     <div ref={raiz} className={`cl ${viva ? "cl-viva" : ""}`}>
@@ -125,87 +120,34 @@ export default function Classes() {
             />
           </div>
           <div className="cl-wrap">
+            {/* El mismo titular que en la portada del Home */}
             <h1 id="clases-titulo">
-              Clases de Pilates Reformer <em>en Pozuelo.</em>
+              <small>Clases de</small> <span>Pilates</span> <em>Reformer</em> <small>en Pozuelo de Alarcón</small>
             </h1>
           </div>
         </section>
 
         {/* ── Las dos formas de venir ── */}
-        <Formato id="grupo" tono="piedra" titulo={<>Clases en <em>grupo reducido.</em></>} arco pausado={pausado} alPausar={alternar} />
+        <Formato id="grupo" tono="piedra" titulo={<>Clases en <em>grupo reducido.</em></>} carta pausado={pausado} alPausar={alternar} />
       </div>
       <Formato id="privada" tono="oliva" titulo={<>Sesiones <em>privadas.</em></>} pausado={pausado} alPausar={alternar} />
 
-      {/* ── Para quién: el punto de la frase se abre y deja ver los perfiles ── */}
-      <section id="para-quien" className="idea" data-tono="crema" data-bloque="para-quien" data-parada aria-labelledby="quien-titulo">
-        <div className="idea-escenario">
-          <div className="cl-wrap">
-            <h2 id="quien-titulo" className="reveal">¿Para quién es el Pilates?</h2>
-            <p className="idea-frase reveal reveal-delay-1">
-              Cada cuerpo llega con su historia. Empezamos por la tuya<span className="punto" data-punto aria-hidden="true" />
-            </p>
-          </div>
+      {/* ── Para quién ── */}
+      <section id="para-quien" className="idea" data-tono="crema" data-bloque="para-quien" data-parada data-cabe aria-labelledby="quien-titulo">
+        <div className="cl-wrap">
+          <h2 id="quien-titulo" className="reveal">
+            <span>Cada cuerpo tiene un objetivo.</span> <span>Descubre lo que el Pilates puede hacer por ti.</span>
+          </h2>
         </div>
       </section>
 
-      <section
-        className="gente"
-        data-abre
-        data-bloque="perfiles"
-        aria-labelledby="gente-titulo"
-        style={{ "--cartas": PERFILES.length } as CSSProperties}
-      >
-        <span className="gente-ancla" data-ancla aria-hidden="true" />
-        <div className="gente-escenario" data-escenario>
-          <h2 id="gente-titulo" className="sr-only">Pilates según tu deporte, tu trabajo o tu etapa</h2>
-          <ul className="pista no-scrollbar" data-pista>
-            {PERFILES.map((perfil) => (
-              <li key={perfil.id} className={`perfil perfil-${perfil.id}`} data-tono={perfil.tono}>
-                <div className="cl-wrap">
-                  <div className="perfil-copy">
-                    <h3>{perfil.si}…</h3>
-                    <ul className="ventajas">
-                      {perfil.trabajo.map(([que, cuando]) => (
-                        <li key={que}>
-                          <strong>{conCursiva(que)}</strong>
-                          <span>{cuando}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="perfil-foto" style={{ "--visto": perfil.visto, "--prop": perfil.ancho / perfil.alto } as CSSProperties}>
-                  <img
-                    src={`/assets/clases/recorte-${perfil.id}.webp`}
-                    alt={perfil.alt}
-                    width={perfil.ancho}
-                    height={perfil.alto}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-          {/* La línea es el suelo que pisan todos; sobre ella, un punto por perfil */}
-          <nav className="suelo" data-tono={PERFILES[activo].tono} aria-label="Elige tu caso">
-            <div className="cl-wrap">
-              <ol ref={menu} className="no-scrollbar">
-                {PERFILES.map((perfil, i) => (
-                  <li key={perfil.id}>
-                    <button type="button" onClick={() => ir(i)} aria-current={i === activo ? "true" : undefined}>
-                      {perfil.nombre}
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </nav>
-        </div>
+      <section className="gente" data-bloque="perfiles" data-parada data-cabe aria-labelledby="gente-titulo">
+        <h2 id="gente-titulo" className="sr-only">Pilates según tu deporte, tu trabajo o tu etapa</h2>
+        <Actividades alEmpezar={alEmpezar} />
       </section>
 
       <div className="cierre">
-        {/* ── Reseñas: una por cualidad ── */}
+        {/* ── Reseñas: tres frases sobre cómo es estar en el estudio ── */}
         <div className="voz-sitio" data-parada>
           <section className="voz" data-cabe data-tono="crema" data-bloque="resenas" aria-labelledby="voz-titulo">
             <div className="cl-wrap">
@@ -216,25 +158,21 @@ export default function Classes() {
                   <span className="cl-enlace">Ver todas en Google</span>
                 </a>
               </div>
-              <ul className="ventajas">
-                {TESTIMONIOS.map(({ id, cualidad }, i) => {
-                  const resena = reviewsData.find((r) => r.id === id)!;
-                  return (
-                    <li key={id} className={`reveal reveal-delay-${i + 1}`}>
-                      <strong>{conCursiva(cualidad)}</strong>
-                      <blockquote cite={GOOGLE_RESENAS_URL}>«{resena.destacado}»</blockquote>
-                      <cite>{resena.name}</cite>
-                    </li>
-                  );
-                })}
+              <ul className="voces">
+                {TESTIMONIOS.map(({ id, frase }, i) => (
+                  <li key={id} className={`reveal reveal-delay-${i + 1}`}>
+                    <blockquote cite={GOOGLE_RESENAS_URL}>«{conCursiva(frase)}»</blockquote>
+                    <cite>{reviewsData.find((r) => r.id === id)!.name}</cite>
+                  </li>
+                ))}
               </ul>
             </div>
           </section>
         </div>
 
-        {/* ── Cómo empiezo: la última carta, que se queda antes de dejar paso al pie ── */}
-        <div className="val-sitio" data-tope>
-          <section id="valoracion" className="val" data-tono="piedra" data-bloque="valoracion" aria-labelledby="valoracion-titulo">
+        {/* ── Cómo empiezo: la última carta ── */}
+        <div className="val-sitio" data-parada>
+          <section id="valoracion" className="val" data-cabe data-tono="piedra" data-bloque="valoracion" aria-labelledby="valoracion-titulo">
             <div className="val-foto">
               <img
                 src="/assets/clases/valoracion-1700.webp"
@@ -273,7 +211,6 @@ export default function Classes() {
           </section>
         </div>
       </div>
-      <p className="cl-ia">Las personas de los perfiles son imágenes creadas con IA.</p>
     </div>
   );
 }

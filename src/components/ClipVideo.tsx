@@ -31,10 +31,12 @@ export default function ClipVideo({
     video.muted = true;
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) void video.play().catch(() => {});
-        else video.pause();
+        /* Arranca cuando la sección casi ha llegado: a mitad de camino daría un tirón al scroll */
+        const { intersectionRatio, intersectionRect } = entry;
+        if (intersectionRatio >= 0.6 || intersectionRect.height >= window.innerHeight * 0.6) void video.play().catch(() => {});
+        else if (intersectionRatio < 0.15) video.pause();
       },
-      { threshold: 0.15 },
+      { threshold: [0, 0.15, 0.3, 0.45, 0.6, 0.75] },
     );
     io.observe(video);
     return () => io.disconnect();
