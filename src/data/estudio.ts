@@ -4,6 +4,7 @@
    de WhatsApp), así la página solo se ocupa de la puesta en escena.
    ──────────────────────────────────────────── */
 
+import type { Columna } from "../lib/profundidad";
 import type { Foto, Momento } from "./eventos";
 import { instagramPosts } from "./instagram";
 import { MENSAJES, whatsappUrl } from "./whatsapp";
@@ -23,10 +24,9 @@ export const APERTURA_ESTUDIO = {
 };
 
 export const INTRO_ESTUDIO =
-  "Cada detalle de MOVE está pensado para que te sientas a gusto, en confianza y presente desde el momento en que entras.";
+  "Cada detalle de MOVE está pensado para que te sientas a\u00a0gusto, en confianza y presente desde el momento en que entras.";
 
-/* El recorrido por el estudio: en ordenador, hojas de tres fotos; en el móvil, una foto
-   por hoja (partida en tres franjas, como las cortinas del ventanal) */
+/* El estudio en fotos: las numeradas de la 1 a la 11 en /assets */
 const fotoEspacio = (n: number, alt: string): Foto => ({ src: espacio(n), alt });
 const SALA = fotoEspacio(1, APERTURA_ESTUDIO.descripcion);
 const REFORMERS = fotoEspacio(2, "Reformers de madera alineados en la sala de MOVE Pilates Boutique");
@@ -34,17 +34,71 @@ const PLANTAS = fotoEspacio(3, "Plantas y luz natural en la sala de MOVE Pilates
 const RINCON = fotoEspacio(4, "Rincón con aparador, plantas y hervidor bajo el logotipo de MOVE");
 const TARJETA = fotoEspacio(5, "Tarjeta de MOVE Pilates Boutique junto a una vela y eucalipto");
 const ARO = fotoEspacio(6, "Aro de Pilates colgado sobre el reformer junto a una fotografía en blanco y negro");
-const SALA_PLANTA = fotoEspacio(7, "Sala de reformers de MOVE con una planta en primer plano");
 const TOALLA = fotoEspacio(8, "Toalla y botella de agua preparadas sobre el reformer");
-const LOGO = fotoEspacio(9, "Logotipo de MOVE Pilates Boutique en la pared del estudio");
 
-export const recorridoEstudio = {
-  escritorio: [
-    [REFORMERS, SALA, PLANTAS],
-    [ARO, RINCON, TARJETA],
-    [SALA_PLANTA, LOGO, TOALLA],
-  ],
-  movil: [SALA, REFORMERS, PLANTAS, RINCON, ARO, LOGO],
+const VENTANAL = fotoEspacio(10, "Reformers de MOVE frente al ventanal, con un olivo y el jardín al otro lado");
+const EUCALIPTO = fotoEspacio(11, "Ramas de eucalipto en primer plano bajo el logotipo de MOVE");
+
+/* `forma`: ancho entre alto con que se muestra (aproximado: ver lib/profundidad.ts). `encuadre`: qué parte se ve al recortarla */
+export type FotoProfunda = Foto & { forma: number; encuadre: string };
+export type LaminaEstudio = { tono: "crema" | "piedra"; titulo: string; enfasis: string; texto: string };
+
+/* La galería de la portada */
+export const fotosProfundas: Record<string, FotoProfunda> = {
+  reformers: { ...REFORMERS, forma: 0.72, encuadre: "50% 70%" },
+  ventanal: { ...VENTANAL, forma: 0.76, encuadre: "50% 50%" },
+  plantas: { ...PLANTAS, forma: 0.68, encuadre: "20% 50%" },
+  toalla: { ...TOALLA, forma: 0.9, encuadre: "50% 75%" },
+  aro: { ...ARO, forma: 0.82, encuadre: "50% 60%" },
+  rincon: { ...RINCON, forma: 0.72, encuadre: "50% 40%" },
+  eucalipto: { ...EUCALIPTO, forma: 0.68, encuadre: "50% 50%" },
+  muelle: { src: clase(9), alt: "Detalle del muelle y la barra del reformer", forma: 0.78, encuadre: "50% 60%" },
+  tarjeta: { ...TARJETA, forma: 0.8, encuadre: "50% 60%" },
+  espalda: { src: clase(6), alt: "Alumna de espaldas frente al logotipo de MOVE", forma: 0.7, encuadre: "50% 40%" },
+  aros: { src: clase(10), alt: "Alumnas trabajando con aro de Pilates frente al ventanal", forma: 0.9, encuadre: "50% 40%" },
+  arco: { src: clase(4), alt: "Alumna en un estiramiento en arco sobre el reformer a contraluz", forma: 0.8, encuadre: "50% 80%" },
+  logotipo: { ...fotoEspacio(9, "Logotipo de MOVE Pilates Boutique en la pared del estudio"), forma: 1, encuadre: "50% 45%" },
+  punteria: { src: clase(11), alt: "Alumna trabajando con aro de Pilates en clase grupal", forma: 0.76, encuadre: "50% 40%" },
+  barra: { ...instagram(10), alt: "Manos sobre la barra acolchada del reformer", forma: 0.95, encuadre: "50% 50%" },
+  tumbada: { src: clase(14), alt: "Alumna tumbada sobre el reformer al empezar la clase", forma: 0.85, encuadre: "50% 60%" },
+  linea: { src: clase(13), alt: "Alumna con las piernas en correas junto a las cortinas del estudio", forma: 0.72, encuadre: "50% 80%" },
+  agarre: { ...instagram(8), alt: "Mano sujetando la correa del reformer", forma: 0.9, encuadre: "50% 50%" },
+  equilibrio: { src: clase(8), alt: "Dos alumnas trabajando piernas con correas en el reformer", forma: 0.68, encuadre: "50% 70%" },
+  clase: { src: clase(15), alt: "Clase en grupo de Pilates Reformer en MOVE Pozuelo", forma: 0.8, encuadre: "50% 60%" },
+  puente: { src: clase(1), alt: "Instructora acompañando un ejercicio avanzado en el reformer", forma: 0.7, encuadre: "50% 60%" },
+  companeras: { src: clase(2), alt: "Alumnas haciendo shoulder bridge a la vez en sus reformers", forma: 0.9, encuadre: "50% 70%" },
+  grupo: { ...instagram(2), alt: "Grupo de alumnas al empezar la clase en sus reformers", forma: 1, encuadre: "50% 50%" },
+  pareja: { ...instagram(11), alt: "Dos alumnos remando en el reformer", forma: 0.9, encuadre: "50% 50%" },
+  correccion: { src: clase(7), alt: "Instructora corrigiendo a una alumna en un ejercicio con correas", forma: 0.72, encuadre: "50% 50%" },
+  brazos: { src: clase(3), alt: "Alumna con los brazos en alto sujetando una correa", forma: 0.7, encuadre: "50% 40%" },
+  correa: { src: clase(12), alt: "Alumna estirando el brazo con la correa frente al logotipo de MOVE", forma: 0.85, encuadre: "50% 35%" },
+};
+
+export const laminasEstudio: Record<string, LaminaEstudio> = {
+  "lamina-grupo": {
+    tono: "crema",
+    titulo: "Un grupo",
+    enfasis: "de cuatro.",
+    texto: "Cuatro reformers para que podamos verte, escucharte y adaptar cada ejercicio a ti.",
+  },
+  "lamina-privada": {
+    tono: "piedra",
+    titulo: "Una sala",
+    enfasis: "para ti.",
+    texto: "En las sesiones privadas trabajamos contigo en el reformer con torre, a tu ritmo y en un espacio propio.",
+  },
+};
+
+/* Las columnas, de izquierda a derecha: en ordenador se ven las cuatro primeras y el resto aparece al arrastrar.
+   Van por parejas (`a` y `c`, `b` y `e`, `d` y `f`): comparten `z` y fotos, a media vuelta, para que ninguna
+   coincida consigo misma en pantalla. Las láminas van pronto, una detrás de otra: el scroll llega hasta la última */
+export const columnasEstudio: Record<string, Columna> = {
+  a: { z: 0, piezas: ["reformers", "aros", "tumbada", "tarjeta", "lamina-privada", "punteria", "espalda", "aro", "eucalipto", "muelle", "plantas", "rincon"], laminaAlta: 6 },
+  b: { z: 150, piezas: ["arco", "logotipo", "ventanal", "barra", "clase", "puente", "companeras", "grupo"] },
+  c: { z: 0, piezas: ["aro", "eucalipto", "lamina-grupo", "muelle", "plantas", "rincon", "reformers", "aros", "tumbada", "tarjeta", "punteria", "espalda"] },
+  d: { z: 90, piezas: ["linea", "toalla", "agarre", "equilibrio", "pareja", "correccion", "brazos", "correa"] },
+  e: { z: 150, piezas: ["clase", "puente", "companeras", "grupo", "arco", "logotipo", "ventanal", "barra"] },
+  f: { z: 90, piezas: ["pareja", "correccion", "brazos", "correa", "linea", "toalla", "agarre", "equilibrio"] },
 };
 
 /* El espacio en cuatro detalles (texto para buscadores) */

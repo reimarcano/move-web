@@ -59,6 +59,8 @@ function paginar(raiz: HTMLElement) {
     const secciones = [...raiz.querySelectorAll("[data-parada]")].map((el) =>
       Math.round(el.getBoundingClientRect().top + window.scrollY),
     );
+    /* Con [data-libre], hasta la primera sección manda el scroll de siempre */
+    if (raiz.querySelector("[data-libre]") && window.scrollY < secciones[0] - 2) return [];
     return [0, ...secciones, html.scrollHeight - alto];
   };
   const paginador = crearPaginador(paradas);
