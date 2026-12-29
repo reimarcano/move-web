@@ -1257,59 +1257,73 @@ html {
 .gallery-img { background-color: var(--color-soft); opacity: 0; transition: opacity 400ms ease; }
 .gallery-img.loaded { opacity: 1; }
 
-.es-guide { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; }
-.es-guide-photo { margin: 0; overflow: hidden; will-change: clip-path; }
-.es-guide-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.es-guide-copy { padding: var(--section-y) max(var(--section-x), calc((100vw - 1180px) / 2)) var(--section-y) 72px; display: flex; flex-direction: column; justify-content: center; }
+/* La página pasa de carta en carta, con la mecánica de Clases (useRecorrido) */
+.es { --carta: 32px; --es-techo: 56px; position: relative; overflow-x: clip; }
+
+/* Portada: el texto y, justo debajo, la galería (ver GaleriaProfunda) */
+.es .ap { position: relative; margin-top: calc(var(--es-techo) * -1); background: var(--color-base); }
+.es-portada { flex: none; display: flex; flex-direction: column; align-items: center; padding: calc(var(--es-techo) + 3.4svh) var(--section-x) 8px; text-align: center; }
+.es .ap h1 { margin: clamp(8px, 1.6svh, 16px) 0 0; font-family: var(--font-serif); font-size: min(10.4vw, 7svh); font-weight: 400; line-height: 1.04; letter-spacing: -0.01em; color: var(--color-dark); }
+.es-portada .m-text { max-width: 60ch; margin-top: clamp(8px, 1.6svh, 16px); line-height: 1.55; text-wrap: balance; }
+.es-portada .btn-primary { margin-top: clamp(14px, 2.4svh, 24px); }
+
+/* Columnas a distintas distancias (ver lib/profundidad.ts). De borde a borde y sobre el crema
+   de la portada. Se queda fija mientras el scroll recorre las fotos (el margen de Génesis es ese
+   recorrido, que acaba con la última lámina centrada) y mientras Génesis sube por encima */
+.hondo { position: relative; height: 100svh; overflow: hidden; background: var(--color-base); perspective: 1200px; touch-action: pan-y; user-select: none; cursor: grab; opacity: 0; transition: opacity 1.2s cubic-bezier(0.19, 1, 0.22, 1); }
+.hondo.is-agarrada { cursor: grabbing; }
+.es-viva .hondo { position: sticky; top: 0; }
+.es-viva .hondo + .es-guide { margin-top: var(--recorrido); }
+.hondo__escena { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
+.hondo.is-lista { opacity: 1; } /* aquí y no en la escena: una escena traslúcida pierde la profundidad */
+.hondo li { position: absolute; top: 50%; left: 50%; overflow: hidden; border-radius: 14px; background: var(--color-soft); will-change: transform; }
+.hondo img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; transition: transform 0.9s ease-out; }
+@media (hover: hover) { .hondo li:hover img { transform: scale(1.04); } }
+/* Como en la referencia, las piezas entran y salen desenfocándose en los bordes */
+.hondo::before, .hondo::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; height: 110px; pointer-events: none; backdrop-filter: blur(10px); }
+.hondo::before { top: 0; background: linear-gradient(var(--color-base), transparent); mask-image: linear-gradient(#000 35%, transparent); }
+.hondo::after { bottom: 0; background: linear-gradient(transparent, var(--color-base)); mask-image: linear-gradient(transparent, #000 65%); }
+/* Láminas: título arriba, texto abajo y aire en medio. La letra crece con la lámina */
+.hondo__lamina { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; }
+.hondo__lamina h2, .hondo__lamina p { color: inherit; }
+.hondo__lamina h2 { margin: 0; padding: 8.5cqi 8cqi 0; font-family: var(--font-serif); font-size: 13cqi; font-weight: 400; line-height: 1.04; letter-spacing: -0.01em; }
+.hondo__lamina h2 em { display: block; font-style: italic; }
+.hondo__lamina p { margin: 0; padding: 0 8cqi 8.5cqi; font-family: var(--font-sans); font-size: max(12.5px, 4.7cqi); line-height: 1.5; text-wrap: pretty; }
+.hondo .hondo__lamina--crema { background: #f6f3ec; color: #493523; }
+.hondo .hondo__lamina--piedra { background: #7f7763; color: #fff; }
+@media (scripting: none) {
+  .hondo { height: auto; opacity: 1; }
+  .hondo__escena { position: static; columns: 3 220px; }
+  .hondo li { position: static; margin-bottom: 16px; aspect-ratio: 4 / 5; }
+}
+
+/* Quién te guía: la carta que sube sobre la portada */
+.es-guide { position: relative; display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; }
+.es-viva .es-guide { z-index: 2; border-radius: var(--carta) var(--carta) 0 0; box-shadow: 0 -28px 60px rgb(73 53 35 / 0.14); }
+.es-guide-photo { position: relative; flex: 1 0 44svh; margin: 0; }
+.es-guide-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.es-guide-copy { display: flex; flex-direction: column; justify-content: center; padding: 40px var(--section-x) 96px; }
 .es-guide-copy .m-text { max-width: 46ch; margin-top: 20px; color: var(--color-paper-2); }
-/* Estudio · recorrido: hojas de fotos que suben en franjas (ver RecorridoEstudio) */
-/* Empieza bajo la cabecera (que se oculta al bajar) para que las fotos llenen siempre la pantalla */
-.recorrido { --hoja-h: 100svh; position: relative; margin-top: -3.5rem; height: calc((var(--hojas) + 1) * var(--hoja-h)); }
-@media (min-width: 768px) { .recorrido { margin-top: -4rem; } }
-.recorrido__stage { position: sticky; top: 0; height: var(--hoja-h); overflow: hidden; background: var(--color-soft); }
-.recorrido__hoja { position: absolute; inset: 0; display: flex; }
-.recorrido__panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--color-soft); }
-.recorrido__hoja:not(.recorrido__hoja--partida) .recorrido__panel + .recorrido__panel { box-shadow: -1px 0 0 var(--color-base); }
-.recorrido__panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(var(--alejar, 1)); -webkit-user-drag: none; user-select: none; }
-/* En el móvil las tres franjas recomponen una sola foto */
-.recorrido__panel img.recorrido__img--partida { width: 300%; max-width: none; left: calc(var(--franja) * -100%); right: auto; }
-.recorrido__velo { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to top, rgba(30, 22, 17, 0.72) 0%, rgba(30, 22, 17, 0.4) 40%, rgba(30, 22, 17, 0) 72%); }
-.recorrido__texto { position: absolute; z-index: 3; left: max(var(--section-x), calc((100vw - 1180px) / 2)); right: var(--section-x); bottom: clamp(32px, 8svh, 88px); max-width: 620px; }
-.recorrido__titulo { margin: 14px 0 0; font-family: var(--font-serif); font-size: var(--fs-display); font-weight: 400; line-height: 1.1; color: var(--color-base); text-wrap: balance; }
-.recorrido__titulo em { font-style: italic; }
-.recorrido__intro { margin: 16px 0 0; max-width: 44ch; font-size: var(--fs-body, 16px); line-height: 1.6; color: rgba(247, 242, 235, 0.86); }
-.recorrido__texto .btn-inverted { margin-top: 24px; }
-.recorrido__sombra { position: absolute; inset: 0; z-index: 4; background: #1e1611; opacity: 0; pointer-events: none; }
-/* La primera hoja se abre al entrar: las franjas suben una tras otra */
-.recorrido__hoja--primera .recorrido__panel { animation: recorrido-abre 1.5s cubic-bezier(0.65, 0, 0.35, 1) both; animation-delay: calc(0.15s + var(--franja) * 0.16s); }
-.recorrido__hoja--primera .recorrido__panel img { animation: recorrido-acerca 2.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(0.15s + var(--franja) * 0.16s); }
-.recorrido__hoja--primera .recorrido__velo { animation: recorrido-aparece 1.2s ease both 0.9s; }
-.recorrido__texto > * { animation: recorrido-sube 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.recorrido__texto > :nth-child(1) { animation-delay: 1s; }
-.recorrido__texto > :nth-child(2) { animation-delay: 1.12s; }
-.recorrido__texto > :nth-child(3) { animation-delay: 1.24s; }
-.recorrido__texto > :nth-child(4) { animation-delay: 1.36s; }
-@keyframes recorrido-abre { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes recorrido-acerca { from { scale: 1.14; } to { scale: 1; } }
-@keyframes recorrido-aparece { from { opacity: 0; } to { opacity: 1; } }
-@keyframes recorrido-sube { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-/* Telón: el capítulo siguiente sube sobre la última hoja */
-.recorrido:not(.recorrido--static) + * { position: relative; z-index: 20; margin-top: -100svh; }
-/* Movimiento reducido: fotos a sangre, una debajo de otra */
-.recorrido--static { height: auto; margin-top: 0; }
-.recorrido--static .recorrido__stage { position: relative; top: auto; height: auto; overflow: visible; }
-.recorrido--static .recorrido__hoja { position: relative; height: var(--hoja-h); }
-.recorrido--static * { animation: none !important; }
-@media (prefers-reduced-motion: reduce) { .recorrido * { animation: none !important; } }
+/* Se llega de una vez: el texto entra con la carta, sin desenfoque */
+.es-guide .reveal { filter: none; transform: translateY(12px); transition-duration: 0.5s; }
+.es-guide .reveal.visible { transform: none; }
+.es-guide .reveal-delay-1 { transition-delay: 0.06s; }
+.es-guide .reveal-delay-2 { transition-delay: 0.12s; }
+
+@media (min-width: 768px) {
+  .es { --carta: 48px; --es-techo: 64px; }
+  .es .ap h1 { font-size: min(4.6vw, 8.4svh); }
+  .es .ap h1 em { display: inline; }
+}
+@media (min-width: 901px) {
+  .es-guide { display: grid; grid-template-columns: 1fr 1fr; }
+  .es-guide-copy { padding: var(--section-y) max(var(--section-x), calc((100vw - 1180px) / 2)) var(--section-y) 72px; }
+}
+@media (prefers-reduced-motion: reduce) { .hondo, .hondo img { transition: none; } }
+
 .es-direccion { margin: 6px 0 0; font-family: var(--font-sans); font-size: var(--fs-label); color: var(--color-mid); }
 .es-direccion a { color: var(--color-dark); border-bottom: 1px solid var(--color-line-strong); text-decoration: none; transition: border-color 0.3s var(--ease-move); }
 .es-direccion a:hover { border-color: var(--color-dark); }
-
-@media (max-width: 900px) {
-  .es-guide { grid-template-columns: 1fr; min-height: 0; }
-  .es-guide-photo { height: 380px; }
-  .es-guide-copy { padding: 48px var(--section-x) var(--section-y); }
-}
 
 /* ── Contacto · ficha y mapa ── */
 .ct-card { max-width: 672px; margin: 0 auto; }
@@ -1836,6 +1850,7 @@ html {
    Fotos verticales a sangre en una escena fija: cada hoja entra por la derecha y barre a la
    anterior; el texto cambia justo en el borde (ver GaleriaBarrido) */
 .barrido { --por-hoja: 78svh; position: relative; height: calc((var(--hojas) - 1) * var(--por-hoja) + 100svh); }
+.barrido__parada { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
 .barrido__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; overflow: clip; background: var(--color-soft); }
 .barrido__hoja { position: absolute; inset: 0; display: flex; }
 .barrido__foto { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; }

@@ -10,6 +10,7 @@ import type { Foto } from "../data/eventos";
    por la derecha y barre a la anterior; como los titulares ocupan el mismo sitio, una frase
    se convierte en la siguiente justo en el borde. Nada más se mueve.
    Entre barrido y barrido cada hoja descansa un momento.
+   Cada hoja es una parada del recorrido de la página (useRecorrido).
    Con movimiento reducido son hojas una debajo de otra.
    ──────────────────────────────────────────── */
 
@@ -104,6 +105,15 @@ export default function GaleriaBarrido({ hojas }: { hojas: Hoja[] }) {
       style={{ "--hojas": hojas.length } as CSSProperties}
       aria-labelledby="galeria-titulo"
     >
+      {hojas.map((hoja, i) => (
+        <span
+          key={hoja.enfasis}
+          data-parada
+          className="barrido__parada"
+          style={{ top: `calc(${i} * var(--por-hoja))` }}
+          aria-hidden="true"
+        />
+      ))}
       <div className="barrido__stage">
         {hojas.map((hoja, i) => (
           <HojaBarrido
