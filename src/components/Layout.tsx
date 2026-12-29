@@ -11,8 +11,8 @@ import { VALORACION_WHATSAPP_URL } from '../data/valoracion';
 const WHATSAPP_GENERAL = whatsappUrl(MENSAJES.general);
 
 // Páginas clave donde se muestra la galería de Instagram antes del footer
-// (Nuestro estudio la incluye en GaleriaBarrido)
-const INSTAGRAM_FEED_PATHS = ['/', '/precios'];
+// (Precios la lleva dentro, como una carta más; Nuestro estudio, en GaleriaBarrido)
+const INSTAGRAM_FEED_PATHS = ['/'];
 
 export default function Layout() {
   const [isVisible, setIsVisible] = useState(true);

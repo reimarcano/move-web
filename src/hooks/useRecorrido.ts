@@ -2,9 +2,9 @@ import { useCallback, useEffect, useRef, type RefObject } from "react";
 import { crearPaginador } from "../lib/paginador";
 
 /* ────────────────────────────────────────────
-   Los movimientos de la página de Clases:
+   Los movimientos de las páginas por cartas (Clases y Precios):
 
-   1. La carta: las clases suben sobre la foto de apertura, que se
+   1. La carta: la segunda sección sube sobre la apertura, que se
       hunde, igual que en la portada del Home.                         data-carta
    2. Las cartas: en pantallas grandes la página sigue a la rueda y
       se posa siempre en una sección entera (lib/paginador.ts).        data-parada

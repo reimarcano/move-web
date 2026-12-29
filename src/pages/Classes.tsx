@@ -104,7 +104,7 @@ export default function Classes() {
   };
 
   return (
-    <div ref={raiz} className={`cl ${viva ? "cl-viva" : ""}`}>
+    <div ref={raiz} className={`cartas cl ${viva ? "cartas-viva" : ""}`}>
       <div className="telon">
         {/* ── Apertura ── */}
         <section className="ap" data-tono="crema" data-bloque="apertura" aria-labelledby="clases-titulo">
@@ -121,7 +121,7 @@ export default function Classes() {
           </div>
           <div className="cl-wrap">
             {/* El mismo titular que en la portada del Home */}
-            <h1 id="clases-titulo">
+            <h1 id="clases-titulo" className="ap-titular">
               <small>Clases de</small> <span>Pilates</span> <em>Reformer</em> <small>en Pozuelo de Alarcón</small>
             </h1>
           </div>

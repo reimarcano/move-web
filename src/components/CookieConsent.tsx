@@ -97,7 +97,7 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
       if (!(target instanceof Element)) return;
       const link = target.closest('a');
       const href = link?.getAttribute('href') ?? '';
-      /* Sección de la página desde la que se hace clic (hoy, solo en Clases) */
+      /* Sección de la página desde la que se hace clic (hoy, en Clases y Precios) */
       const leadBlock = link?.closest<HTMLElement>('[data-bloque]')?.dataset.bloque;
       if (leadBlock && href === '/precios') {
         window.gtag?.('event', 'precios_click', { lead_source: window.location.pathname, lead_block: leadBlock });
