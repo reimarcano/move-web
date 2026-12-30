@@ -66,10 +66,11 @@ const MEGAS = 4.6;
 const REPOSO = 180; // milisegundos sin moverse
 const MARGEN = 0.1; // lo que se dibuja de más alrededor al ampliar
 
-type Opciones = { ligero: boolean };
+/** `calma`: espera a un buen momento para trabajar (con la página quieta) */
+type Opciones = { ligero: boolean; calma: () => Promise<void> };
 const deMuelle = (nodo: string) => nodo === "muelle" || nodo.startsWith("espiral");
 
-export async function crearEscena(canvas: HTMLCanvasElement, pose: Pose, { ligero }: Opciones, archivos: Archivos) {
+export async function crearEscena(canvas: HTMLCanvasElement, pose: Pose, { ligero, calma }: Opciones, archivos: Archivos) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.debug.checkShaderErrors = import.meta.env.DEV; // en producción solo sirve para esperar a la GPU
   renderer.toneMapping = CustomToneMapping;
@@ -83,10 +84,12 @@ export async function crearEscena(canvas: HTMLCanvasElement, pose: Pose, { liger
   const escena = new Scene();
   const camara = new PerspectiveCamera(24, 1, 0.3, 70);
 
+  await calma();
   const [reflejo, gltf] = await Promise.all([
     abrirEntorno(archivos.reflejos),
     new GLTFLoader().setMeshoptDecoder(MeshoptDecoder as never).parseAsync(archivos.modelo, ""),
   ]);
+  await calma();
   const texturas = crearTexturas(archivos.imagenes, renderer.capabilities.getMaxAnisotropy());
   escena.environment = reflejo;
   gltf.scene.updateMatrixWorld(true);
@@ -311,7 +314,7 @@ export async function crearEscena(canvas: HTMLCanvasElement, pose: Pose, { liger
   medir();
   /* Todo se estrena antes de enseñarlo, cada cosa en su turno: hecho de una vez, el primer
      fotograma con la máquina se quedaba parado más de un segundo */
-  const turno = () => new Promise<void>((sigue) => setTimeout(sigue, 16));
+  const turno = () => new Promise<void>((sigue) => setTimeout(sigue, 16)).then(calma);
   const gl = renderer.getContext() as WebGL2RenderingContext;
   /* Hasta que la GPU acabe con lo pedido: sin esperarla, los estrenos se le amontonan */
   const termina = async () => {

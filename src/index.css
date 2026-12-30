@@ -706,24 +706,20 @@ html {
     :is(h1, h2):is(.reveal, .reveal *) :is(em, .italic) { opacity: 1; filter: none; transition: none; }
   }
 
-  /* WhatsApp Bubble Effects */
-  @keyframes heartbeat {
-    0%   { transform: scale(1);    }
-    8%   { transform: scale(1.06); }  /* lub */
-    16%  { transform: scale(1);    }  /* reposo */
-    24%  { transform: scale(1.04); }  /* dub */
-    32%  { transform: scale(1);    }  /* reposo */
-    100% { transform: scale(1);    }  /* pausa larga */
+  /* Botón de WhatsApp: respira tres veces al llegar, para que se sepa dónde está, y se queda quieto */
+  @keyframes burbuja-respira {
+    0%, 100% { transform: scale(1); }
+    45%      { transform: scale(1.045); }
   }
 
-  @keyframes heartbeat-ring {
-    0%   { transform: scale(1);    opacity: 0.35; }
-    30%  { transform: scale(1.5);  opacity: 0;    }
-    100% { transform: scale(1.5);  opacity: 0;    }
+  @keyframes burbuja-eco {
+    0%   { transform: scale(1);   opacity: 0; }
+    20%  { opacity: 0.22; }
+    100% { transform: scale(1.4); opacity: 0; }
   }
 
   .whatsapp-bubble {
-    animation: heartbeat 2.8s ease-in-out infinite;
+    animation: burbuja-respira 4.4s ease-in-out 2s 3;
     position: relative;
   }
 
@@ -734,8 +730,8 @@ html {
     border-radius: 50%;
     background: #493523;
     z-index: -1;
-    animation: heartbeat-ring 2.8s ease-out infinite;
-    animation-delay: 0s;
+    opacity: 0;
+    animation: burbuja-eco 4.4s ease-out 2s 3;
   }
 
   .whatsapp-bubble:hover {
@@ -756,14 +752,6 @@ html {
     .whatsapp-bubble::before {
       animation: none;
       opacity: 0;
-    }
-  }
-
-  @media (max-width: 768px) {
-    @keyframes heartbeat-ring {
-      0%   { transform: scale(1);    opacity: 0.25; }
-      30%  { transform: scale(1.4);  opacity: 0;    }
-      100% { transform: scale(1.4);  opacity: 0;    }
     }
   }
 
@@ -805,6 +793,22 @@ html {
   .masonry-item-wrapper video {
     transition: transform 0.4s ease;
   }
+}
+
+/* ── Home · entradas en calma ──
+   Los titulares conservan su firma (la cursiva se enfoca la última). Lo demás solo sube un poco y
+   aparece, sin desenfoques, como en Clases y Precios. Nadie espera un turno fijo: solo se escalona
+   lo que entra a la vez (--turno, en useScrollReveal). */
+@media (prefers-reduced-motion: no-preference) {
+  .inicio .reveal { transition-delay: calc(var(--turno, 0) * 70ms); }
+  .inicio .reveal:not(h1, h2) { filter: none; transition-property: opacity, transform; }
+  .inicio .reveal:not(h1, h2, .visible) { transform: translateY(16px); }
+  /* Los trazos salen con su pieza, no medio segundo después */
+  .inicio .fq-item.reveal::before { transition-delay: 0s; }
+  .inicio .pl-card + .pl-card.reveal::before { transition-duration: 1.1s; transition-delay: 0.1s; }
+  .inicio .pl-card.is-key.reveal::after { transition-duration: 1s; transition-delay: 0.2s; }
+  .inicio .pl-card.reveal .pl-badge { transition-delay: 0.6s; }
+  .inicio .ph-sign.reveal .ph-photo { transition-delay: 0.1s; }
 }
 
 /* ── Home · ¿Primera vez en MOVE? (clase de valoración) ── */
@@ -1006,8 +1010,8 @@ html {
 .ph-sign.reveal .ph-photo { clip-path: circle(3% at 50% 50%); transition: clip-path 1.5s var(--ease-move) 0.35s; }
 .ph-sign.reveal.visible .ph-photo { clip-path: circle(50% at 50% 50%); }
 
-/* Respiración: cada palabra se ilumina al ritmo del scroll */
-.tr-word { opacity: calc(0.2 + var(--lit, 0) * 0.8); transition: opacity 0.3s linear; }
+/* Respiración: la luz recorre las palabras al ritmo del scroll */
+.tr-word { opacity: calc(0.2 + var(--lit, 0) * 0.8); }
 .tr-text.is-read .tr-word { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1623,7 +1627,7 @@ html {
 }
 
 .hero-move__seed-ring {
-  animation: hero-move-ring 2.8s cubic-bezier(0.22, 1, 0.36, 1) 2s infinite both;
+  animation: hero-move-ring 3.2s ease-out 2s infinite both; /* a la vez que la línea de «Desliza» */
 }
 
 @keyframes hero-move-impact {
@@ -1704,12 +1708,12 @@ html {
   height: 36px;
   background: currentColor;
   transform-origin: top;
-  animation: hero-move-breath 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: hero-move-breath 3.2s ease-in-out 2s infinite both;
 }
 
 @keyframes hero-move-breath {
   0% { transform: scaleY(0); opacity: 1; }
-  60% { transform: scaleY(1); opacity: 1; }
+  55% { transform: scaleY(1); opacity: 1; }
   100% { transform: scaleY(1); opacity: 0; }
 }
 
@@ -1749,8 +1753,9 @@ html {
 
 /* Todas las reseñas en la misma celda: la altura es la de la frase más larga */
 .rv-quotes { display: grid; }
-.rv-quote { grid-area: 1 / 1; margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; visibility: hidden; transition: opacity 0.9s var(--ease-move), visibility 0s linear 0.9s; }
-.rv-quote.is-active { opacity: 1; visibility: visible; transition: opacity 1.1s var(--ease-move) 0.25s, visibility 0s; }
+.rv-quote { grid-area: 1 / 1; margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; visibility: hidden; transition: opacity 0.4s ease-in, visibility 0s linear 0.4s; }
+/* Una voz calla antes de que empiece la siguiente: cruzadas, se leían dos frases a la vez */
+.rv-quote.is-active { opacity: 1; visibility: visible; transition: opacity 1s var(--ease-move) 0.38s, visibility 0s linear 0.38s; }
 .rv-quote blockquote { margin: 0; }
 .rv-highlight { max-width: 26ch; margin: 0 auto; font-family: var(--font-serif); font-style: italic; font-size: var(--fs-h3); line-height: 1.35; color: var(--color-dark); text-wrap: balance; }
 .rv-quote figcaption { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
@@ -1769,8 +1774,8 @@ html {
 
 /* La frase llega enfocándose, como el resto de titulares */
 @media (prefers-reduced-motion: no-preference) {
-  .rv-highlight { filter: blur(6px); transform: translateY(10px); transition: filter 1.1s var(--ease-move), transform 1.2s var(--ease-move); }
-  .rv-quote.is-active .rv-highlight { filter: none; transform: none; transition-delay: 0.25s; }
+  .rv-highlight { filter: blur(6px); transform: translateY(10px); transition: filter 0s linear 0.4s, transform 0s linear 0.4s; }
+  .rv-quote.is-active .rv-highlight { filter: none; transform: none; transition: filter 1s var(--ease-move) 0.38s, transform 1.1s var(--ease-move) 0.38s; }
 }
 
 /* Raíl: un segmento de línea fina por reseña; el activo se oscurece y se ensancha */

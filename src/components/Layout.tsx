@@ -30,19 +30,23 @@ export default function Layout() {
 
   useEffect(() => {
     // Fuera del estado de React: guardarlo ahí volvía a pintar menú y pie en cada paso del scroll
+    // La cabecera responde a una intención (12 px seguidos en un sentido), no a cada temblor del dedo
+    const INTENCION = 12;
+    let giro = window.scrollY; // donde cambió de sentido por última vez
     let lastScrollY = window.scrollY;
+    let bajando = false;
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        // Scrolling down
-        setIsVisible(false);
-      } else {
-        // Scrolling up
-        setIsVisible(true);
+      if (currentScrollY === lastScrollY) return;
+
+      if (currentScrollY > lastScrollY !== bajando) {
+        bajando = !bajando;
+        giro = lastScrollY;
       }
-      
       lastScrollY = currentScrollY;
+
+      if (currentScrollY <= 100) setIsVisible(true);
+      else if (Math.abs(currentScrollY - giro) > INTENCION) setIsVisible(!bajando);
     };
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -62,7 +66,8 @@ export default function Layout() {
 
   useEffect(() => {
     setMobileMenuOpen(false);
-    window.scrollTo(0, 0);
+    // Al instante: con el scroll suave de la web, la página nueva aparecía por el final y subía sola
+    window.scrollTo({ top: 0, behavior: 'instant' });
     setIsVisible(true);
   }, [location.pathname]);
 
