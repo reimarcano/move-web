@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { VALORACION_WHATSAPP_URL } from "../../data/valoracion";
 
-/** ¿Está ya la reserva de la propia página a la vista (portada o valoración), o se ve el pie? */
+/** ¿Se ve ya el botón de reserva de la propia página (portada o valoración), o el pie? */
 export function useReservaPropia() {
   const [propia, setPropia] = useState(true);
   useEffect(() => {

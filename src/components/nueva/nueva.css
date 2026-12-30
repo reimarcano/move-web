@@ -16,6 +16,8 @@
 .nueva [id] { scroll-margin-top: 24px; }
 /* Primera carga: lo que está lejos se coloca después de pintar la portada (HomeNueva.tsx). Sin JS, al llegar a ello */
 .nueva[data-aplaza] > :nth-child(n + 3) { content-visibility: auto; contain-intrinsic-size: auto 100svh; }
+/* Mientras tanto, sin desplazamiento suave: al entrar por un ancla, el del navegador se sumaba al nuestro y se pasaba de largo */
+html:has(.nueva[data-aplaza]) { scroll-behavior: auto; }
 
 /* Sin JavaScript no hay nadie que haga aparecer las piezas: están puestas */
 @media (scripting: none) {

@@ -21,11 +21,17 @@ export default function HomeNueva() {
   useEffect(() => {
     primeraCarga = false;
     if (!aplaza) return;
-    const pendientes = [...raiz.current!.children].slice(2) as HTMLElement[];
-    const coloca = () => pendientes.shift()?.style.setProperty("content-visibility", "visible");
+    const home = raiz.current!;
+    const pendientes = [...home.children].slice(2) as HTMLElement[];
+    const coloca = () => {
+      pendientes.shift()?.style.setProperty("content-visibility", "visible");
+      if (!pendientes.length) home.removeAttribute("data-aplaza");
+    };
     const todo = () => { while (pendientes.length) coloca(); };
     const alPulsar = (e: MouseEvent) => (e.target as Element).closest?.('a[href*="#"]') && todo();
     if (window.location.hash || window.scrollY > 0) todo();
+    /* Con un ancla (/#tarifas), a su sitio ahora que todo tiene su altura */
+    if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
     let reloj = 0;
     const sigue = () => {
       if (!pendientes.length) return;

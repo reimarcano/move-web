@@ -27,7 +27,7 @@ export default function Valoracion() {
           decoding="async"
         />
       </figure>
-      <div className="vl-copy" data-reserva>
+      <div className="vl-copy">
         <span className="m-eyebrow m-eyebrow-light">Tu primera vez en MOVE</span>
         <h2 id="primera-vez-titulo" className="nv-titulo">
           Todo empieza por <em>conocerte.</em>
@@ -48,7 +48,7 @@ export default function Valoracion() {
           Los {VALORACION_PRECIO}&nbsp;€ se abonan al reservar y se descuentan de tu primer bono si decides continuar.
         </p>
         <div className="vl-accion">
-          <a href={VALORACION_WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-inverted">
+          <a href={VALORACION_WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-inverted" data-reserva>
             Reservar mi clase de valoración
           </a>
           <p>No necesitas experiencia previa.</p>
