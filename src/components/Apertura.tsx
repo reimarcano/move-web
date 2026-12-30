@@ -112,8 +112,10 @@ export default function Apertura({
       <motion.div className="cine__stage" style={isStatic ? undefined : { scale: stageScale, borderRadius: stageRadius }}>
         <h1 id="apertura-titulo" className="cine__title">
           <motion.span className="cine__promise" style={isStatic ? undefined : { opacity: promiseOpacity, y: promiseY }}>
-            <span className="m-eyebrow cine__eyebrow">{antetitulo}</span>
-            {promesa}
+            <span className="cine__entrada reveal">
+              <span className="m-eyebrow cine__eyebrow">{antetitulo}</span>
+              {promesa}
+            </span>
           </motion.span>
           <motion.em className="cine__answer" style={isStatic ? undefined : { opacity: answerOpacity, y: answerY }}>
             {respuesta}
