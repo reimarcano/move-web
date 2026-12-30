@@ -122,7 +122,7 @@ export default function Classes() {
           </div>
           <div className="cl-wrap">
             {/* El mismo titular que en la portada del Home */}
-            <h1 id="clases-titulo" className="ap-titular">
+            <h1 id="clases-titulo" className="ap-titular reveal">
               <small>Clases de</small> <span>Pilates</span> <em>Reformer</em> <small>en Pozuelo de Alarcón</small>
             </h1>
           </div>
