@@ -3,6 +3,7 @@ import { Pause, Play } from "lucide-react";
 import { Link } from "react-router-dom";
 import Actividades from "../components/Actividades";
 import ClipVideo from "../components/ClipVideo";
+import FraseObjetivo from "../components/FraseObjetivo";
 import { GoogleLogo } from "../components/Reviews";
 import { FORMATOS, TESTIMONIOS } from "../data/clases";
 import { GOOGLE_RESENAS_URL, reviewsData } from "../data/resenas";
@@ -135,9 +136,7 @@ export default function Classes() {
       {/* ── Para quién ── */}
       <section id="para-quien" className="idea" data-tono="crema" data-bloque="para-quien" data-parada data-cabe aria-labelledby="quien-titulo">
         <div className="cl-wrap">
-          <h2 id="quien-titulo" className="reveal">
-            <span>Cada cuerpo tiene un objetivo.</span> <span>Descubre lo que el Pilates puede hacer por ti.</span>
-          </h2>
+          <FraseObjetivo id="quien-titulo" className="reveal" />
         </div>
       </section>
 
