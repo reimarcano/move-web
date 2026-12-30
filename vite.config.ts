@@ -11,9 +11,13 @@ export default defineConfig(({mode}) => {
       'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
     },
     resolve: {
-      alias: {
-        '@': path.resolve(__dirname, '.'),
-      },
+      alias: [
+        { find: '@', replacement: path.resolve(__dirname, '.') },
+        // PROPUESTA sin publicar: VITE_HOME=nueva compila la nueva home (ver src/variante.ts)
+        ...(env.VITE_HOME === 'nueva'
+          ? [{ find: /^\.\/variante$/, replacement: path.resolve(__dirname, 'src/variante.nueva.ts') }]
+          : []),
+      ],
     },
     ssr: {
       // Su build ESM no se puede importar tal cual desde Node: va dentro del bundle de prerender

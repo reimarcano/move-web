@@ -12,6 +12,7 @@
   import { pedirArchivos } from "/src/components/reformer3d/archivos.ts";
   import { crearEscena } from "/src/components/reformer3d/escena.ts";
   import { moverEscena } from "/src/components/reformer3d/montaje.ts";
+  import { moverAtencion } from "/src/components/nueva/atencion.ts";
   import { crearPose } from "/src/components/reformer3d/pose.ts";
   const pose = crearPose();
   window.escena = await crearEscena(document.querySelector("canvas"), pose, { ligero: false }, await pedirArchivos(false));
@@ -25,6 +26,13 @@
   window.momento = (s, formato, cambios, orden) => {
     const tl = gsap.timeline({ paused: true });
     moverEscena(tl, pose, formato, orden);
+    tl.time(s + 1);
+    return pinta(cambios);
+  };
+  /* Lo mismo con el recorrido corto de la nueva home */
+  window.atencion = (s, formato, cambios) => {
+    const tl = gsap.timeline({ paused: true });
+    moverAtencion(tl, pose, formato);
     tl.time(s + 1);
     return pinta(cambios);
   };
