@@ -269,6 +269,7 @@ html {
    Regla: nada supera al H1 de la página; mínimo 12px (11px solo en mayúsculas con tracking).
    Móvil por defecto, escritorio a partir de 768px. */
 :root {
+  --fs-portada: 12.3vw; /* H1 de las portadas grandes: Clases, Precios y Nuestro estudio, como el del Home */
   --fs-display: 32px; /* H1, uno por página */
   --fs-h2: 28px;      /* Títulos de sección, precios destacados */
   --fs-h3: 22px;      /* Títulos de bloque, nombres de plan, datos de ficha */
@@ -289,6 +290,7 @@ html {
 
 @media (min-width: 900px) {
   :root {
+    --fs-portada: min(5.25vw, 10.5svh);
     --section-y: 112px;
     --section-x: 24px;
     --head-gap: 56px;
@@ -1059,7 +1061,7 @@ html {
 .ap-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 12% 100%; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%); mask-image: linear-gradient(to bottom, transparent, #000 22%); }
 .ap .cl-wrap { z-index: 1; padding-top: 104px; }
 /* El titular de la portada del Home, ya en su tamaño de reposo */
-.cl .ap-titular { width: max-content; margin-inline: auto; font-size: 12.3vw; line-height: 0.92; text-align: center; white-space: nowrap; }
+.cl .ap-titular { width: max-content; margin-inline: auto; font-size: var(--fs-portada); line-height: 0.92; text-align: center; white-space: nowrap; }
 .ap-titular > * { display: block; }
 .ap-titular em { font-style: italic; }
 .ap-titular small { font-family: var(--font-sans); font-size: max(12px, 0.25em); line-height: 1.3; letter-spacing: 0.32em; text-transform: uppercase; }
@@ -1178,7 +1180,7 @@ html {
   .ap-foto img { object-position: 50% 56%; -webkit-mask-image: none; mask-image: none; }
   .ap .cl-wrap { max-width: none; margin: 0; padding: calc(64px + 3svh) 0 0; }
   /* En el hueco claro que deja la espalda al bajar */
-  .cl .ap-titular { margin-left: 62%; font-size: min(5.25vw, 10.5svh); transform: translateX(-50%); }
+  .cl .ap-titular { margin-left: 62%; transform: translateX(-50%); }
 
   /* Vídeo a un lado y a otro, fundido en el color del fondo. La mitad de la pantalla: así no se amplía */
   .fmt { justify-content: center; }
@@ -1272,10 +1274,11 @@ html {
 .es { --carta: 32px; --es-techo: 56px; position: relative; overflow-x: clip; }
 
 /* Portada: el texto y, justo debajo, la galería (ver GaleriaProfunda) */
-.es .ap { position: relative; margin-top: calc(var(--es-techo) * -1); background: var(--color-base); }
+.es .ap { position: relative; z-index: 1; margin-top: calc(var(--es-techo) * -1); background: var(--color-base); }
 .es-portada { flex: none; display: flex; flex-direction: column; align-items: center; padding: calc(var(--es-techo) + 3.4svh) var(--section-x) 8px; text-align: center; }
-.es .ap h1 { margin: clamp(8px, 1.6svh, 16px) 0 0; font-family: var(--font-serif); font-size: min(10.4vw, 7svh); font-weight: 400; line-height: 1.04; letter-spacing: -0.01em; color: var(--color-dark); }
-.es-portada .m-text { max-width: 60ch; margin-top: clamp(8px, 1.6svh, 16px); line-height: 1.55; text-wrap: balance; }
+.es .ap h1 { margin: clamp(8px, 1.6svh, 16px) 0 0; font-family: var(--font-serif); font-size: min(var(--fs-portada), 10.5svh); font-weight: 400; line-height: 0.96; letter-spacing: -0.01em; color: var(--color-dark); text-wrap: balance; }
+.es .ap h1 em { white-space: nowrap; }
+.es-portada .m-text { max-width: 60ch; margin-top: clamp(14px, 2.4svh, 24px); line-height: 1.55; text-wrap: balance; }
 .es-portada .btn-primary { margin-top: clamp(14px, 2.4svh, 24px); }
 
 /* Columnas a distintas distancias (ver lib/profundidad.ts). De borde a borde y sobre el crema
@@ -1303,6 +1306,7 @@ html {
 .hondo .hondo__lamina--crema { background: #f6f3ec; color: #493523; }
 .hondo .hondo__lamina--piedra { background: #7f7763; color: #fff; }
 @media (scripting: none) {
+  .es-portada .reveal, .es-portada h1.reveal em { opacity: 1; transform: none; filter: none; }
   .hondo { height: auto; opacity: 1; }
   .hondo__escena { position: static; columns: 3 220px; }
   .hondo li { position: static; margin-bottom: 16px; aspect-ratio: 4 / 5; }
@@ -1323,8 +1327,6 @@ html {
 
 @media (min-width: 768px) {
   .es { --carta: 48px; --es-techo: 64px; }
-  .es .ap h1 { font-size: min(4.6vw, 8.4svh); }
-  .es .ap h1 em { display: inline; }
 }
 @media (min-width: 901px) {
   .es-guide { display: grid; grid-template-columns: 1fr 1fr; }
@@ -1784,7 +1786,7 @@ html {
 .pr-foto { position: relative; flex: 1 1 0; min-height: calc(var(--pr-techo) + 90px); margin: 0 0 -7svh; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
 .pr-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%; }
 .pr-copy { position: relative; padding: 0 calc(var(--section-x) + 4px) 28px; }
-.pr-copy h1 { margin: 0; font-size: 12.3vw; line-height: 0.92; letter-spacing: -0.01em; color: var(--tinta); }
+.pr-copy h1 { margin: 0; font-size: var(--fs-portada); line-height: 0.92; letter-spacing: -0.01em; color: var(--tinta); }
 .pr-copy h1 > * { display: block; }
 .pr-copy .m-eyebrow { margin-top: clamp(18px, 3.6svh, 40px); }
 .pr-copy h2 { margin: 8px 0 0; font-size: var(--fs-h3); line-height: 1.15; color: var(--tinta); }
@@ -1821,7 +1823,6 @@ html {
   .pr-ap { display: grid; grid-template-columns: 42% minmax(0, 1fr); }
   .pr-foto { min-height: 0; margin: 0; -webkit-mask-image: none; mask-image: none; }
   .pr-copy { display: flex; flex-direction: column; justify-content: center; padding: calc(var(--pr-techo) + 3svh) max(var(--section-x), calc((100vw - 1180px) / 2)) 4svh 72px; }
-  .pr-copy h1 { font-size: min(5.25vw, 10.5svh); }
   .pr-reserva { flex-direction: row; align-items: center; gap: 24px; }
   .pr-reserva p { max-width: 26ch; }
   .pr .pl-card { padding-top: clamp(24px, 5svh, 44px); }

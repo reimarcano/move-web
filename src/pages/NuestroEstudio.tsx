@@ -42,14 +42,16 @@ export default function NuestroEstudio() {
       <div>
         <section className="ap" data-bloque="apertura" aria-labelledby="estudio-titulo">
           <div className="es-portada">
-            <span className="m-eyebrow">{APERTURA_ESTUDIO.antetitulo}</span>
-            <h1 id="estudio-titulo">
+            <span className="m-eyebrow reveal">{APERTURA_ESTUDIO.antetitulo}</span>
+            <h1 id="estudio-titulo" className="reveal reveal-delay-1">
               Un espacio pensado <em>con intención.</em>
             </h1>
-            <p className="m-text">{INTRO_ESTUDIO}</p>
-            <a className="btn-primary" href={VALORACION_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-              Reserva tu clase de valoración
-            </a>
+            <p className="m-text reveal reveal-delay-2">{INTRO_ESTUDIO}</p>
+            <div className="reveal reveal-delay-3">
+              <a className="btn-primary" href={VALORACION_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                Reserva tu clase de valoración
+              </a>
+            </div>
           </div>
         </section>
 
