@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import Portada from "../components/nueva/Portada";
 import Diferencias from "../components/nueva/Diferencias";
 import Valoracion from "../components/nueva/Valoracion";
@@ -7,11 +8,40 @@ import Preguntas from "../components/nueva/Preguntas";
 import Ubicacion from "../components/nueva/Ubicacion";
 import "../components/nueva/nueva.css";
 
+let primeraCarga = true;
+
 /* PROPUESTA de nueva home, sin publicar. Solo se compila con VITE_HOME=nueva (ver App.tsx y Layout.tsx).
    Qué es → por qué es distinto → cómo se empieza → quién lo cuenta → cuánto cuesta → dudas → dónde. */
 export default function HomeNueva() {
+  const raiz = useRef<HTMLDivElement>(null);
+  const [aplaza] = useState(() => primeraCarga);
+
+  /* En la primera carga el navegador pinta la portada sin colocar antes lo que está lejos (nueva.css).
+     Después se coloca el resto por tramos, en sus ratos libres; de golpe si alguien ya va hacia abajo */
+  useEffect(() => {
+    primeraCarga = false;
+    if (!aplaza) return;
+    const pendientes = [...raiz.current!.children].slice(2) as HTMLElement[];
+    const coloca = () => pendientes.shift()?.style.setProperty("content-visibility", "visible");
+    const todo = () => { while (pendientes.length) coloca(); };
+    const alPulsar = (e: MouseEvent) => (e.target as Element).closest?.('a[href*="#"]') && todo();
+    if (window.location.hash || window.scrollY > 0) todo();
+    let reloj = 0;
+    const sigue = () => {
+      if (!pendientes.length) return;
+      coloca();
+      reloj = window.setTimeout(sigue, 120);
+    };
+    reloj = window.setTimeout(sigue, 600);
+    document.addEventListener("click", alPulsar, true);
+    return () => {
+      clearTimeout(reloj);
+      document.removeEventListener("click", alPulsar, true);
+    };
+  }, [aplaza]);
+
   return (
-    <div className="w-full inicio nueva">
+    <div ref={raiz} className="w-full inicio nueva" data-aplaza={aplaza || undefined}>
       <Portada />
       <Diferencias />
       <Valoracion />

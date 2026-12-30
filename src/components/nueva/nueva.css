@@ -14,6 +14,8 @@
 @media (hover: hover) { .nv-enlace:hover { background-size: 0 1px; } }
 .nueva :is(a, button, summary):focus-visible, .pi :is(a, button):focus-visible, .rf:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .nueva [id] { scroll-margin-top: 24px; }
+/* Primera carga: lo que está lejos se coloca después de pintar la portada (HomeNueva.tsx). Sin JS, al llegar a ello */
+.nueva[data-aplaza] > :nth-child(n + 3) { content-visibility: auto; contain-intrinsic-size: auto 100svh; }
 
 /* Sin JavaScript no hay nadie que haga aparecer las piezas: están puestas */
 @media (scripting: none) {
