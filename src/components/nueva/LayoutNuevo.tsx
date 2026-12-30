@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { VALORACION_WHATSAPP_URL } from "../../data/valoracion";
@@ -36,6 +36,7 @@ function Logo({ alto }: { alto: string }) {
 function MarcoHome() {
   const [cabecera, setCabecera] = useState(true);
   const [menu, setMenu] = useState(false);
+  const abrir = useRef<HTMLButtonElement>(null);
   const propia = useReservaPropia();
   useScrollReveal();
   useScrollSereno();
@@ -74,7 +75,7 @@ function MarcoHome() {
     else window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
-  /* Con el menú abierto: Escape lo cierra y la página no se mueve detrás */
+  /* Con el menú abierto: Escape lo cierra, la página no se mueve detrás y al cerrar el foco vuelve a su botón */
   useEffect(() => {
     if (!menu) return;
     const alTeclear = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
@@ -83,6 +84,7 @@ function MarcoHome() {
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", alTeclear);
+      abrir.current?.focus({ preventScroll: true });
     };
   }, [menu]);
 
@@ -107,16 +109,16 @@ function MarcoHome() {
         }`}
         onFocus={() => setCabecera(true)}
       >
-        <div className="max-w-7xl mx-auto px-4 md:px-12 w-full h-full">
-          <div className="hidden md:grid grid-cols-3 xl:grid-cols-[1fr_auto_1fr] xl:gap-x-12 items-center h-full">
-            <nav className="flex justify-end gap-8" aria-label="Navegación principal izquierda">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12 w-full h-full">
+          <div className="hidden md:grid grid-cols-[1fr_auto_1fr] gap-x-4 lg:gap-x-8 xl:gap-x-12 items-center h-full">
+            <nav className="flex justify-end gap-4 lg:gap-8 whitespace-nowrap" aria-label="Navegación principal izquierda">
               {IZQUIERDA.map((l) => (
                 <Link key={l.path} to={l.path} className="nav-link">{l.name}</Link>
               ))}
             </nav>
             <div className="flex justify-center"><Logo alto="h-6" /></div>
             <div className="flex items-center gap-6">
-              <nav className="flex justify-start gap-8 whitespace-nowrap" aria-label="Navegación principal derecha">
+              <nav className="flex justify-start gap-4 lg:gap-8 whitespace-nowrap" aria-label="Navegación principal derecha">
                 {DERECHA.map((l) => (
                   <Link key={l.path} to={l.path} className="nav-link">{l.name}</Link>
                 ))}
@@ -129,7 +131,7 @@ function MarcoHome() {
             <Logo alto="h-[21px]" />
             <div className="flex items-center gap-1">
               {reserva("Reserva tu clase")}
-              <button className="text-negro-move w-11 h-11 -mr-2.5 grid place-items-center" onClick={() => setMenu(true)} aria-expanded={menu} aria-controls="mobile-menu" aria-label="Abrir menú">
+              <button ref={abrir} className="text-negro-move w-11 h-11 -mr-2.5 grid place-items-center" onClick={() => setMenu(true)} aria-expanded={menu} aria-controls="mobile-menu" aria-label="Abrir menú">
                 <Menu size={24} aria-hidden="true" />
               </button>
             </div>

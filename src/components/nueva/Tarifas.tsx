@@ -17,7 +17,7 @@ export default function Tarifas() {
               Encuentra <em>tu ritmo.</em>
             </h2>
           </div>
-          <p>Tres formas de hacer del Reformer parte de tu semana. Siempre en grupos de máximo 4 personas.</p>
+          <p>Tres formas de hacer del Reformer parte de tu semana. Siempre en grupos reducidos, de máximo 4 personas.</p>
         </div>
 
         <ul className="tf-planes">

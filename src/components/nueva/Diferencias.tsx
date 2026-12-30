@@ -98,7 +98,7 @@ export default function Diferencias() {
             </p>
             {/* Firma con su retrato: así nadie confunde a Génesis con la instructora de la foto */}
             <div className="df-firma">
-              <img src="/assets/foto-genesis.webp" alt="Génesis Romero, fundadora de MOVE Pilates Boutique" width={64} height={64} loading="lazy" decoding="async" />
+              <img src="/assets/genesis-firma.webp" alt="Génesis Romero, fundadora de MOVE Pilates Boutique" width={64} height={64} loading="lazy" decoding="async" />
               <p>
                 <strong>Génesis Romero</strong>
                 Fundadora de MOVE Pilates Boutique.

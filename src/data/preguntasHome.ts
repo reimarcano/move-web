@@ -24,7 +24,7 @@ const extra = {
   primera: {
     question: "¿Cómo es la primera clase?",
     answer:
-      "Primero te conocemos: tu nivel, tu postura, tus objetivos y cualquier molestia o lesión. Después descubres el método, con una sesión guiada y adaptada a tu ritmo para sentir cómo trabaja tu cuerpo. Y al terminar te recomendamos el plan que mejor encaja contigo.",
+      "Primero te conocemos: tu nivel, tu postura, tus objetivos y cualquier molestia o lesión. Después descubres el método, con una sesión guiada de principio a fin y adaptada a tu ritmo, para sentir cómo trabaja tu cuerpo. Y al terminar te recomendamos el plan que mejor encaja contigo.",
   },
   reservar: {
     question: "¿Cómo puedo reservar una clase de Pilates Reformer?",

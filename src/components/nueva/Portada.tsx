@@ -20,7 +20,7 @@ export default function Portada() {
           <source
             type="image/webp"
             srcSet="/assets/move-portada-reformer-arco-900.webp 900w, /assets/move-portada-reformer-arco-1333.webp 1333w"
-            sizes="(min-width: 768px) 58vw, 145vw"
+            sizes="(min-width: 768px) 58vw, 100vw"
           />
           <img
             src="/assets/move-portada-reformer-arco.jpg"
