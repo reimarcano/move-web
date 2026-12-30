@@ -1087,11 +1087,20 @@ html {
 .clip video { opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
 .clip video.is-listo { opacity: 1; }
 
-/* Para quién: una frase */
-.idea { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; text-align: center; }
-.cl .idea h2 { max-width: 20em; margin-inline: auto; font-size: var(--fs-display); letter-spacing: -0.01em; line-height: 1.2; color: var(--tinta); }
-.idea h2 span { display: block; text-wrap: balance; }
-.idea h2 span + span { margin-top: 0.35em; }
+/* Para quién: una frase con la palabra que cambia (FraseObjetivo). Dos tamaños y dos colores: las dos líneas, iguales y en oliva, y la palabra, en marrón, que es la que manda */
+.idea { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; }
+@media (max-height: 480px) { .idea { padding-block: 84px 40px; } }
+.obj, .obj-linea { display: block; }
+.obj-linea { line-height: 1.15; text-wrap: balance; color: var(--color-mid); }
+.obj-palabra { display: block; min-height: 1.24em; margin-block: -0.02em 0.1em; font-size: min(21vw, 42svh, 296px); font-style: italic; line-height: 1.24; letter-spacing: -0.035em; white-space: nowrap; }
+.obj-cursor { display: none; width: max(2px, 0.02em); height: 0.86em; margin-left: 0.07em; vertical-align: -0.12em; background: currentColor; }
+.en-marcha .obj-cursor { display: inline-block; }
+/* El cursor solo parpadea con la palabra entera, y se va con la segunda línea */
+.entera .obj-cursor { animation: obj-parpadeo 0.9s steps(1) infinite; }
+.acabada .obj-cursor { animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes obj-parpadeo { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.en-marcha .obj-cierre { opacity: 0; }
+.en-marcha.acabada .obj-cierre { opacity: 1; transition: opacity 0.9s var(--ease-move) 0.5s; }
 
 /* Las actividades: un acordeón a pantalla completa.
    Las fotos no cambian de tamaño: solo se corre el borde de cada franja.
@@ -1109,10 +1118,12 @@ html {
   transform: translate(-50%, calc(var(--cara) * -100% + var(--tapa, 0px) + var(--fila) / 2)); transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
 /* Abierta: la foto sube lo justo para que la cara quede por encima del texto, sin enseñar su borde de abajo */
 .actividad[data-abierta="true"] img { --alto: calc(var(--ancho) * 1.1515); transform: translate(-50%, max(var(--fila-abierta) + var(--tapa, 0px) - var(--alto), min(0px, 88px + var(--tapa, 0px) - var(--cara) * var(--alto)))); }
-.actividad::after { content: ""; position: absolute; inset: auto 0 0; height: 236px; background: linear-gradient(to top, rgb(73 53 35 / 0.94) 25%, rgb(73 53 35 / 0.8) 78%, transparent); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+/* El velo de la portada de Retiros (.cine__veil): sube sin borde. --letra es lo que ocupa el texto; --humo, lo que tarda en irse */
+.actividad { --letra: 200px; --humo: 110px; }
+.actividad::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(73 53 35 / 0.84), rgb(73 53 35 / 0.76) calc(var(--letra) * 0.5), rgb(73 53 35 / 0.6) var(--letra), rgb(73 53 35 / 0.36) calc(var(--letra) + var(--humo) * 0.3), rgb(73 53 35 / 0.15) calc(var(--letra) + var(--humo) * 0.6), rgb(73 53 35 / 0.04) calc(var(--letra) + var(--humo) * 0.83), transparent calc(var(--letra) + var(--humo))); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
 .actividad[data-abierta="true"]::after { opacity: 1; }
 
-@media (min-width: 600px) and (max-width: 899px) { .actividad::after { height: 264px; } }
+@media (min-width: 600px) and (max-width: 899px) { .actividad { --letra: 230px; --humo: 180px; } }
 
 /* Franjas del móvil: detrás del nombre, solo fondo */
 @media (max-width: 899px) {
@@ -1134,7 +1145,7 @@ html {
 
 .actividad-copy { position: absolute; z-index: 3; left: 0; bottom: 0; width: 100cqw; padding: 0 20px 10px; color: var(--color-base); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.12s, visibility 0s 0.12s; }
 .actividad[data-abierta="true"] .actividad-copy { opacity: 1; visibility: visible; transition: opacity 0.3s 0.1s, visibility 0s; }
-.actividad-copy ul { margin: 0; padding: 0; list-style: none; font-family: var(--font-serif); font-size: var(--fs-h3); line-height: 1.45; }
+.actividad-copy ul { margin: 0; padding: 0; list-style: none; font-family: var(--font-serif); font-size: var(--fs-h3); line-height: 1.45; text-shadow: 0 0 6px rgb(73 53 35 / 0.35), 0 0 22px rgb(73 53 35 / 0.6); }
 .actividad-pie { margin-top: 6px; }
 .actividad-pie a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-sans); font-size: var(--fs-body); pointer-events: auto; }
 .cl .actividad-pie p { font-size: var(--fs-label); line-height: 1.4; color: inherit; }
@@ -1187,7 +1198,7 @@ html {
   .actividad img { --mitad: calc(var(--crece) / (var(--crece) + var(--cerradas)) * 50cqw); --ancho: max(94cqh, var(--mitad) * 2.1);
     transform: translateX(calc(var(--foco) * -1 * var(--ancho))); }
   .actividad[data-abierta="true"] img { transform: translateX(clamp(var(--mitad) - var(--ancho), var(--foco-abierta) * -1 * var(--ancho), var(--mitad) * -1)); }
-  .actividad::after { height: 272px; }
+  .actividad { --letra: 225px; --humo: 45cqh; }
   .actividad button { padding: min(76px, 9.5cqh) 6px 0; }
   .actividad[data-abierta="true"] button { padding-right: 20px; }
   .actividad-copy { width: calc(var(--crece) / (var(--crece) + var(--cerradas)) * 100cqw); padding: 0 24px 16px; }
@@ -1221,12 +1232,10 @@ html {
 }
 
 @media (min-width: 1200px) and (min-height: 600px) {
-  /* Con sitio de sobra, el oscuro sale de la esquina del texto y deja ver a la persona */
-  .actividad::after { height: 335px; background: radial-gradient(ellipse max(105%, 700px) 105% at 0 100%, rgb(73 53 35 / 0.94) 30%, rgb(73 53 35 / 0.82) 68%, transparent); }
   .actividad-copy { padding: 0 32px 24px; }
 }
 /* Aquí algún beneficio ocupa dos líneas */
-@media (min-width: 900px) and (max-width: 1023px) { .actividad::after { height: 316px; } }
+@media (min-width: 900px) and (max-width: 1023px) { .actividad { --letra: 265px; } }
 /* Donde el nombre no cabe a lo ancho de su franja, se lee de arriba abajo, a la altura de las piernas */
 @media (min-width: 900px) and (max-width: 1339px) {
   .actividad[data-abierta="false"] button { justify-content: center; align-items: flex-end; padding: 0 0 104px; }
