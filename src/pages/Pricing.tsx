@@ -48,7 +48,7 @@ export default function Pricing() {
           </figure>
 
           <div className="pr-copy">
-            <h1 id="precios-titulo">
+            <h1 id="precios-titulo" className="reveal">
               <span>Encuentra</span> <em>tu plan.</em>
             </h1>
             <p className="m-eyebrow m-eyebrow-light">¿Primera vez en MOVE?</p>

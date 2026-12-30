@@ -269,7 +269,7 @@ html {
    Regla: nada supera al H1 de la página; mínimo 12px (11px solo en mayúsculas con tracking).
    Móvil por defecto, escritorio a partir de 768px. */
 :root {
-  --fs-portada: 12.3vw; /* H1 de las portadas grandes: Clases, Precios y Nuestro estudio, como el del Home */
+  --fs-portada: 12.3vw; /* H1 de las portadas grandes: Clases, Precios, Nuestro estudio y Eventos, como el del Home */
   --fs-display: 32px; /* H1, uno por página */
   --fs-h2: 28px;      /* Títulos de sección, precios destacados */
   --fs-h3: 22px;      /* Títulos de bloque, nombres de plan, datos de ficha */
@@ -1067,13 +1067,13 @@ html {
 .ap-titular small { font-family: var(--font-sans); font-size: max(12px, 0.25em); line-height: 1.3; letter-spacing: 0.32em; text-transform: uppercase; }
 .ap-titular small:first-child { margin-bottom: 0.6em; }
 .ap-titular small:last-child { margin-top: 0.9em; letter-spacing: 0.22em; }
-/* Entra como los títulos del resto de la web (.reveal sin el recorte de .cartas): sube, se enfoca y la cursiva llega la última */
-.cartas .ap-titular.reveal { transition-duration: var(--dur-reveal); }
-.cartas .ap-titular.reveal:not(.visible) { transform: translateY(24px); filter: blur(8px); }
-.cartas .ap-titular.reveal em { transition: opacity 1.1s var(--ease-move) 0.35s, filter 1.2s var(--ease-move) 0.35s; }
-.cartas .ap-titular.reveal:not(.visible) em { filter: blur(14px); }
-@media (scripting: none) { .cartas .ap-titular.reveal, .cartas .ap-titular.reveal em { opacity: 1; transform: none; filter: none; } }
-@media (prefers-reduced-motion: reduce) { .cartas .ap-titular.reveal, .cartas .ap-titular.reveal em { opacity: 1; transform: none; filter: none; transition: none; } }
+/* Clases y Precios: el título entra como en el resto de la web (.reveal sin el recorte de .cartas): sube, se enfoca y la cursiva llega la última */
+.cartas .ap h1.reveal { transition-duration: var(--dur-reveal); }
+.cartas .ap h1.reveal:not(.visible) { transform: translateY(24px); filter: blur(8px); }
+.cartas .ap h1.reveal em { transition: opacity 1.1s var(--ease-move) 0.35s, filter 1.2s var(--ease-move) 0.35s; }
+.cartas .ap h1.reveal:not(.visible) em { filter: blur(14px); }
+@media (scripting: none) { .cartas .ap h1.reveal, .cartas .ap h1.reveal em { opacity: 1; transform: none; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .cartas .ap h1.reveal, .cartas .ap h1.reveal em { opacity: 1; transform: none; filter: none; transition: none; } }
 
 /* Los dos formatos. El primero sube sobre la foto como una carta */
 .fmt { display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; }
@@ -1871,10 +1871,12 @@ html {
 .cine { position: relative; height: 320svh; margin-top: -3.5rem; background: var(--color-base); }
 .cine__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; transform-origin: 50% 35%; }
 .cine__title { position: absolute; inset: 0; z-index: 3; margin: 0; font-weight: 400; pointer-events: none; }
-.cine__promise { position: absolute; left: 0; right: 0; top: calc(3.5rem + 7svh); padding: 0 var(--section-x); display: block; text-align: center; font-family: var(--font-serif); font-size: min(8.6vw, var(--fs-display)); line-height: 1.12; color: var(--color-dark); text-wrap: balance; }
+.cine__promise { position: absolute; left: 0; right: 0; top: calc(3.5rem + 7svh); padding: 0 var(--section-x); display: block; text-align: center; font-family: var(--font-serif); font-size: min(var(--fs-portada), 10.5svh); line-height: 0.96; letter-spacing: -0.01em; color: var(--color-dark); text-wrap: balance; }
+.cine__entrada { display: block; }
+@media (scripting: none) { .cine__entrada { opacity: 1; transform: none; filter: none; } }
 .cine__eyebrow { margin-bottom: 14px; }
 /* Respeta la escala: "Se viven." es parte del H1 y nunca lo supera */
-.cine__answer { position: absolute; left: 0; right: 0; bottom: 30svh; padding: 0 var(--section-x); text-align: center; font-family: var(--font-serif); font-style: italic; font-size: var(--fs-display); line-height: 1.1; color: var(--color-base); }
+.cine__answer { position: absolute; left: 0; right: 0; bottom: 30svh; padding: 0 var(--section-x); text-align: center; font-family: var(--font-serif); font-style: italic; font-size: min(var(--fs-portada), 10.5svh); line-height: 0.96; letter-spacing: -0.01em; color: var(--color-base); }
 
 .cine__space { position: absolute; inset: 0; display: grid; place-items: center; perspective: 1400px; }
 .cine__frame { position: relative; width: 100vw; height: 100svh; overflow: hidden; background: var(--color-dark); will-change: clip-path; }
