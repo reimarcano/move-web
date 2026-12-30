@@ -16,8 +16,30 @@ export function useReservaPropia() {
   return propia;
 }
 
+/** ¿Pasa ahora mismo otro botón o enlace por el rincón donde flota la reserva? Entonces se aparta */
+function useEstorba() {
+  const [estorba, setEstorba] = useState(false);
+  useEffect(() => {
+    const debajo = new Set<Element>();
+    const io = new IntersectionObserver(
+      (entradas) => {
+        for (const e of entradas) {
+          const enElRincon = e.isIntersecting && e.boundingClientRect.right > window.innerWidth - 220;
+          debajo[enElRincon ? "add" : "delete"](e.target);
+        }
+        setEstorba(debajo.size > 0);
+      },
+      { rootMargin: "-86% 0px 0px 0px" },
+    );
+    document.querySelectorAll(".nueva :is(.btn-outline, .nv-enlace)").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return estorba;
+}
+
 /* Una sola reserva a la vista: la de la página, la de la cabecera o esta. Nunca dos a la vez en el móvil */
-export default function ReservaFlotante({ visible }: { visible: boolean }) {
+export default function ReservaFlotante({ visible: toca }: { visible: boolean }) {
+  const visible = !useEstorba() && toca;
   return (
     <a
       href={VALORACION_WHATSAPP_URL}
