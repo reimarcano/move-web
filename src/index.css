@@ -1067,6 +1067,13 @@ html {
 .ap-titular small { font-family: var(--font-sans); font-size: max(12px, 0.25em); line-height: 1.3; letter-spacing: 0.32em; text-transform: uppercase; }
 .ap-titular small:first-child { margin-bottom: 0.6em; }
 .ap-titular small:last-child { margin-top: 0.9em; letter-spacing: 0.22em; }
+/* Entra como los títulos del resto de la web (.reveal sin el recorte de .cartas): sube, se enfoca y la cursiva llega la última */
+.cartas .ap-titular.reveal { transition-duration: var(--dur-reveal); }
+.cartas .ap-titular.reveal:not(.visible) { transform: translateY(24px); filter: blur(8px); }
+.cartas .ap-titular.reveal em { transition: opacity 1.1s var(--ease-move) 0.35s, filter 1.2s var(--ease-move) 0.35s; }
+.cartas .ap-titular.reveal:not(.visible) em { filter: blur(14px); }
+@media (scripting: none) { .cartas .ap-titular.reveal, .cartas .ap-titular.reveal em { opacity: 1; transform: none; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .cartas .ap-titular.reveal, .cartas .ap-titular.reveal em { opacity: 1; transform: none; filter: none; transition: none; } }
 
 /* Los dos formatos. El primero sube sobre la foto como una carta */
 .fmt { display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; }
@@ -1177,10 +1184,8 @@ html {
 
 @media (min-width: 900px) {
   .ap-foto { inset: 0; height: auto; }
-  .ap-foto img { object-position: 50% 56%; -webkit-mask-image: none; mask-image: none; }
+  .ap-foto img { object-position: 50% 48%; -webkit-mask-image: none; mask-image: none; }
   .ap .cl-wrap { max-width: none; margin: 0; padding: calc(64px + 3svh) 0 0; }
-  /* En el hueco claro que deja la espalda al bajar */
-  .cl .ap-titular { margin-left: 62%; transform: translateX(-50%); }
 
   /* Vídeo a un lado y a otro, fundido en el color del fondo. La mitad de la pantalla: así no se amplía */
   .fmt { justify-content: center; }
