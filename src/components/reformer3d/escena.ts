@@ -66,11 +66,11 @@ const MEGAS = 4.6;
 const REPOSO = 180; // milisegundos sin moverse
 const MARGEN = 0.1; // lo que se dibuja de más alrededor al ampliar
 
-/** `calma`: espera a un buen momento para trabajar (con la página quieta) */
-type Opciones = { ligero: boolean; calma: () => Promise<void> };
+/** `calma`: espera a un buen momento para trabajar (con la página quieta). Los scripts de fotos no la necesitan */
+type Opciones = { ligero: boolean; calma?: () => Promise<void> };
 const deMuelle = (nodo: string) => nodo === "muelle" || nodo.startsWith("espiral");
 
-export async function crearEscena(canvas: HTMLCanvasElement, pose: Pose, { ligero, calma }: Opciones, archivos: Archivos) {
+export async function crearEscena(canvas: HTMLCanvasElement, pose: Pose, { ligero, calma = async () => {} }: Opciones, archivos: Archivos) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.debug.checkShaderErrors = import.meta.env.DEV; // en producción solo sirve para esperar a la GPU
   renderer.toneMapping = CustomToneMapping;
