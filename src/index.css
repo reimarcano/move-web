@@ -1893,7 +1893,7 @@ html {
 .cine__sound { padding: 0 0 3px; border: 0; border-bottom: 1px solid var(--color-paper-3); background: none; font-family: var(--font-sans); font-size: var(--fs-label); letter-spacing: 0.08em; color: var(--color-base); cursor: pointer; transition: border-color 0.3s var(--ease-move); }
 .cine__sound:hover { border-color: var(--color-base); }
 .cine__sound:focus-visible { outline: 1px solid var(--color-base); outline-offset: 4px; }
-.cine__cue { position: absolute; z-index: 3; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 2.5svh); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--color-dark); }
+.cine__cue { pointer-events: none; position: absolute; z-index: 3; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 2.5svh); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--color-dark); }
 
 @media (min-width: 768px) {
   .cine { margin-top: -4rem; }
