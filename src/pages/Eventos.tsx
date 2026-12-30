@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import Apertura from '../components/Apertura';
 import Ritual from '../components/Ritual';
-import GaleriaHorizontal from '../components/GaleriaHorizontal';
+import FilaFotos from '../components/FilaFotos';
 import VisorFotos from '../components/VisorFotos';
 import FaqItem from '../components/FaqItem';
 import {
@@ -17,7 +17,7 @@ import {
    Eventos MOVE · el recorrido
    1. Cine: la promesa y un punto del que nace el vídeo del retiro ("Se viven.").
    2. Telón: cada experiencia sube y se cuenta como un ritual de momentos.
-   3. Sus recuerdos en una galería horizontal a sangre y una salida directa a WhatsApp.
+   3. Sus recuerdos en la misma fila de fotos que Instagram en la home (cada una se amplía) y una salida directa a WhatsApp.
    4. Preguntas frecuentes y lista de espera.
    ──────────────────────────────────────────── */
 
@@ -51,12 +51,20 @@ function CapituloExperiencia({ experiencia, primero }: { experiencia: Experienci
 
       <p className="m-closing ev-frase reveal">{experiencia.frase}</p>
 
-      <div className="ev-gallery">
-        <GaleriaHorizontal
-          fotos={experiencia.galeria}
-          etiqueta={`Recuerdos de ${experiencia.titulo} ${experiencia.cursiva}`}
-          onOpen={setVisor}
-        />
+      <div className="ev-gallery" role="group" aria-label={`Recuerdos de ${experiencia.titulo} ${experiencia.cursiva}`}>
+        <FilaFotos fotos={experiencia.galeria}>
+          {(foto, i, copia) => (
+            <button
+              type="button"
+              className="ig-tile"
+              onClick={() => setVisor(i)}
+              tabIndex={copia ? -1 : undefined}
+              aria-label={`Ampliar foto: ${foto.alt}`}
+            >
+              <img src={foto.src} alt="" loading="lazy" decoding="async" draggable={false} />
+            </button>
+          )}
+        </FilaFotos>
       </div>
 
       <div className="m-foot reveal">
