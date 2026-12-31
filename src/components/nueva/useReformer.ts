@@ -4,7 +4,7 @@ import { crearPose } from "../reformer3d/pose";
 
 /* Enciende el Reformer en 3D cuando merece la pena. Mientras no, queda la imagen.
    - Se descarga con el primer gesto (mover el ratón, tocar o bajar): no compite con la portada.
-   - No se dibuja fuera de pantalla; si el teléfono retira la GPU, vuelve la imagen. */
+   - No se dibuja fuera de pantalla; si el teléfono retira la GPU, vuelven la imagen y la foto. */
 
 type Navegador = Navigator & { connection?: { saveData?: boolean; effectiveType?: string }; deviceMemory?: number };
 
@@ -23,7 +23,9 @@ function admite3D() {
 /* `imagen`: no hay 3D (o aún no se sabe). `espera`: viene de camino. `3d`: ya está */
 export type Fase = "imagen" | "espera" | "3d";
 
-export function useReformer(seccion: RefObject<HTMLElement | null>, lienzo: RefObject<HTMLCanvasElement | null>) {
+type Refs = Record<"seccion" | "marco" | "escenario", RefObject<HTMLElement | null>> & { lienzo: RefObject<HTMLCanvasElement | null> };
+
+export function useReformer({ seccion, lienzo, marco, escenario }: Refs) {
   const [fase, setFase] = useState<Fase>("imagen");
 
   useEffect(() => {
@@ -48,7 +50,8 @@ export function useReformer(seccion: RefObject<HTMLElement | null>, lienzo: RefO
       if (!vivo) return;
       const pose = crearPose();
       let mueve = () => {};
-      const desmonta = montarAtencion(seccion.current!, pose, () => mueve());
+      const piezas = { seccion: seccion.current!, lienzo: lienzo.current!, marco: marco.current!, escenario: escenario.current! };
+      const { enciende: enciendeCapas, desmonta } = montarAtencion(piezas, pose, () => mueve());
       apaga.push(desmonta);
       const escena = await crearEscena(lienzo.current!, pose, { ligero }, archivos);
       if (!vivo) return escena.destruye();
@@ -69,6 +72,7 @@ export function useReformer(seccion: RefObject<HTMLElement | null>, lienzo: RefO
         desmonta();
         if (vivo) setFase("imagen");
       }, { once: true });
+      enciendeCapas();
       setFase("3d");
       if (new URLSearchParams(window.location.search).has("reformer")) Object.assign(window, { __reformer3d: { escena, pose } });
     };
@@ -79,7 +83,7 @@ export function useReformer(seccion: RefObject<HTMLElement | null>, lienzo: RefO
       descarga.abort();
       apaga.reverse().forEach((f) => f());
     };
-  }, [seccion, lienzo]);
+  }, [seccion, lienzo, marco, escenario]);
 
   return fase;
 }

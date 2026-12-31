@@ -6,12 +6,13 @@ import Resenas from "../components/nueva/Resenas";
 import Tarifas from "../components/nueva/Tarifas";
 import Preguntas from "../components/nueva/Preguntas";
 import Ubicacion from "../components/nueva/Ubicacion";
+import Filosofia from "../components/nueva/Filosofia";
 import "../components/nueva/nueva.css";
 
 let primeraCarga = true;
 
 /* PROPUESTA de nueva home, sin publicar. Solo se compila con VITE_HOME=nueva (ver App.tsx y Layout.tsx).
-   Qué es → por qué es distinto → cómo se empieza → quién lo cuenta → cuánto cuesta → dudas → dónde. */
+   Qué es → por qué es distinto → cómo se empieza → quién lo cuenta → cuánto cuesta → dudas → dónde → por qué. */
 export default function HomeNueva() {
   const raiz = useRef<HTMLDivElement>(null);
   const [aplaza] = useState(() => primeraCarga);
@@ -55,6 +56,7 @@ export default function HomeNueva() {
       <Tarifas />
       <Preguntas />
       <Ubicacion />
+      <Filosofia />
     </div>
   );
 }

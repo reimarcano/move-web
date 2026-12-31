@@ -13,14 +13,6 @@ export default function Ubicacion() {
         <h2 id="ubicacion-titulo" className="nv-titulo reveal">
           Nos vemos <em>en MOVE.</em>
         </h2>
-        {/* La frase de Génesis, la misma que ya firma en la web */}
-        <blockquote className="ub-frase">
-          <p>
-            “Move no es solo un estudio de Pilates Reformer, es un refugio en Pozuelo de Alarcón diseñado con intención, sensibilidad y propósito. Un
-            espacio donde cada detalle está pensado para invitarte a reconectar contigo.”
-          </p>
-          <footer>Génesis Romero</footer>
-        </blockquote>
         <div className="ub-datos">
           <address>
             {DIRECCION.calle}
@@ -39,8 +31,8 @@ export default function Ubicacion() {
           </dl>
         </div>
         <div className="ub-acciones">
-          <a href={GOOGLE_RESENAS_URL} target="_blank" rel="noreferrer" className="btn-outline" data-mapa>Cómo llegar <span aria-hidden="true">→</span></a>
-          <a href={whatsappUrl(MENSAJES.general)} target="_blank" rel="noreferrer" className="nv-enlace">Consultar disponibilidad <span aria-hidden="true">→</span></a>
+          <a href={GOOGLE_RESENAS_URL} target="_blank" rel="noreferrer" className="btn-outline" data-mapa>Cómo llegar</a>
+          <a href={whatsappUrl(MENSAJES.general)} target="_blank" rel="noreferrer" className="nv-enlace">Consultar disponibilidad</a>
         </div>
       </div>
       <figure ref={foto} className="ub-foto">

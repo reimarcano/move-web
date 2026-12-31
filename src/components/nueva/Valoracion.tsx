@@ -2,27 +2,21 @@ import { useRef } from "react";
 import { VALORACION_PRECIO, VALORACION_WHATSAPP_URL } from "../../data/valoracion";
 import { useNaceDelBorde } from "../../hooks/useNaceDelBorde";
 
-const DATOS = [
-  { etiqueta: "Duración", valor: "50 minutos" },
-  { etiqueta: "Grupo", valor: "Máximo 4 personas" },
-  { etiqueta: "Precio", valor: `${VALORACION_PRECIO}\u00a0€` },
-];
-
-/* Clase de valoración: una sola presentación, los datos y el botón. Nada depende de una animación.
+/* Clase de valoración: qué es, cuánto cuesta y el botón. Nada depende de una animación.
    Conserva el id de siempre (#primera-vez), por si algún anuncio o enlace apunta a él. */
 export default function Valoracion() {
   const foto = useRef<HTMLElement>(null);
-  useNaceDelBorde(foto, "izquierda");
+  useNaceDelBorde(foto, "derecha");
   return (
     <section className="vl m-band" id="primera-vez" data-bloque="valoracion" aria-labelledby="primera-vez-titulo">
       <figure ref={foto} className="vl-foto">
         <img
-          src="/assets/clases/valoracion-900.webp"
-          srcSet="/assets/clases/valoracion-900.webp 900w, /assets/clases/valoracion-1700.webp 1700w"
+          src="/assets/move-acompana-aro-900.webp"
+          srcSet="/assets/move-acompana-aro-900.webp 900w, /assets/move-acompana-aro.webp 1333w"
           sizes="(min-width: 900px) 48vw, 100vw"
-          alt="Cuatro alumnas conversan y sonríen sobre sus Reformers antes de empezar la clase"
-          width={1700}
-          height={1785}
+          alt="Una instructora de MOVE sonríe mientras acompaña un ejercicio con el aro de Pilates"
+          width={1333}
+          height={2000}
           loading="lazy"
           decoding="async"
         />
@@ -33,25 +27,16 @@ export default function Valoracion() {
           Todo empieza por <em>conocerte.</em>
         </h2>
         <p className="vl-texto">
-          Una primera clase para descubrir el Reformer, conocer tu punto de partida y encontrar la forma de entrenar que mejor encaja contigo.
+          Una primera clase para descubrir el Reformer, conocer tu punto de partida y encontrar la forma de entrenar que mejor encaja contigo. No necesitas experiencia previa.
         </p>
-        <h3 className="vl-ficha">Clase de valoración</h3>
-        <dl className="vl-datos">
-          {DATOS.map(({ etiqueta, valor }) => (
-            <div key={etiqueta}>
-              <dt>{etiqueta}</dt>
-              <dd>{valor}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="vl-nota">
-          Los {VALORACION_PRECIO}&nbsp;€ se abonan al reservar y se descuentan de tu primer bono si decides continuar.
+        <p className="vl-datos">
+          <b>{VALORACION_PRECIO}&nbsp;€</b> 50 minutos, en un grupo de máximo 4 personas.
         </p>
+        <p className="vl-nota">Se abonan al reservar y se descuentan de tu primer bono si decides continuar.</p>
         <div className="vl-accion">
           <a href={VALORACION_WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-inverted" data-reserva>
             Reservar mi clase de valoración
           </a>
-          <p>No necesitas experiencia previa.</p>
         </div>
       </div>
     </section>

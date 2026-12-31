@@ -5,13 +5,6 @@ import { VALORACION_PRECIO, VALORACION_WHATSAPP_URL } from "../../data/valoracio
    foto nace de un punto y se abre en círculo, como hasta ahora, pero sola: en segundo y medio, sin
    esperar al scroll ni al JavaScript (es una animación de CSS). */
 
-const INDICE = [
-  { a: "#resenas", texto: "Reseñas" },
-  { a: "#tarifas", texto: "Tarifas" },
-  { a: "#preguntas", texto: "Preguntas" },
-  { a: "#ubicacion", texto: "Horario y ubicación" },
-];
-
 export default function Portada() {
   return (
     <section className="pt" data-bloque="portada" aria-label="Portada">
@@ -43,16 +36,10 @@ export default function Portada() {
         <p className="pt-lead">Grupos de máximo cuatro personas. Una atención que se nota desde la primera clase.</p>
         <div className="pt-acciones">
           <a href={VALORACION_WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-primary" data-reserva>
-            Reserva tu valoración · {VALORACION_PRECIO}&nbsp;€
+            Reserva tu valoración por {VALORACION_PRECIO}&nbsp;€
           </a>
-          <a href="#primera-vez" className="nv-enlace">Descubre cómo es tu primera clase <span aria-hidden="true">↓</span></a>
+          <a href="#primera-vez" className="nv-enlace">Descubre cómo es tu primera clase</a>
         </div>
-        {/* Atajos para quien viene a comparar: no le obligan a recorrer la página entera */}
-        <nav className="pt-indice" aria-label="En esta página">
-          {INDICE.map(({ a, texto }) => (
-            <a key={a} href={a}>{texto}</a>
-          ))}
-        </nav>
       </div>
     </section>
   );

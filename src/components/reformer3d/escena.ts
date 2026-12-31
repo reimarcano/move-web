@@ -36,13 +36,12 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "../../lib/vendor/meshopt-decoder.js";
 import type { Archivos } from "./archivos";
 import { abrirEntorno } from "./entorno";
-import { FILA, TAN } from "./guion";
+import { FILA, TAN, aperturaDe } from "./guion";
 import { PLATO, crearTexturas, vestir } from "./materiales";
 import { AROS, geometriaMuelle, materialMuelle } from "./muelle";
 import { TOTAL, type Pose } from "./pose";
 
 const MUELLES = [-0.15, -0.075, 0, 0.075, 0.15];
-const ANCHO_IDEAL = 16 / 9;
 const DETALLE = 3; // más cerca de esto, los muelles se dibujan con su alambre
 const EJE = new Vector3(0, 0.36, 0); // punto alrededor del que se inclina la máquina
 
@@ -192,7 +191,7 @@ export async function crearEscena(canvas: HTMLCanvasElement, pose: Pose, { liger
       .multiplyScalar(pose.lejos)
       .add(mirada);
     camara.lookAt(mirada);
-    camara.fov = MathUtils.radToDeg(2 * Math.atan(TAN * abre));
+    camara.fov = MathUtils.radToDeg(2 * Math.atan(TAN * abre * pose.campo));
     camara.updateProjectionMatrix();
     camara.projectionMatrix.elements[8] -= pose.aLado;
     camara.projectionMatrix.elements[9] -= pose.arriba;
@@ -207,7 +206,7 @@ export async function crearEscena(canvas: HTMLCanvasElement, pose: Pose, { liger
     medida.set(ancho, alto);
     camara.aspect = ancho / alto;
     /* En pantallas poco anchas se abre un poco más, para que la máquina no pise el texto */
-    abre = camara.aspect < 1 ? 1 / Math.min(camara.aspect, 0.5) : Math.max(1, ANCHO_IDEAL / camara.aspect) ** 1.5;
+    abre = aperturaDe(camara.aspect);
     pide();
   }
 

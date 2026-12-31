@@ -17,6 +17,9 @@ import type { Pose } from "./pose";
 export const CAMPO = 24; // grados que abarca la cámara por el lado corto de la pantalla
 export const TAN = Math.tan(((CAMPO / 2) * Math.PI) / 180);
 
+/** Cuánto se abre el encuadre según la forma de la pantalla (ancho entre alto) */
+export const aperturaDe = (forma: number) => (forma < 1 ? 1 / Math.min(forma, 0.5) : Math.max(1, 16 / 9 / forma) ** 1.5);
+
 /** `corto`: teléfonos pequeños de pie, donde el texto llega más arriba */
 export type Formato = "apaisado" | "vertical" | "corto";
 type Plano = Partial<Omit<Pose, "sale" | "carro">>;

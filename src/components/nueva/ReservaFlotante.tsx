@@ -31,7 +31,7 @@ function useEstorba() {
       },
       { rootMargin: "-86% 0px 0px 0px" },
     );
-    document.querySelectorAll(".nueva :is(.btn-outline, .nv-enlace)").forEach((el) => io.observe(el));
+    document.querySelectorAll(".nueva :is(.btn-primary, .btn-outline, .nv-enlace, .fq-link, .rv-full summary)").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
   return estorba;

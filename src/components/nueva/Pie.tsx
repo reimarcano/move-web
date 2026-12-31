@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { DIRECCION, TELEFONO } from "../../data/horario";
-import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "../../data/instagram";
+import { INSTAGRAM_URL } from "../../data/instagram";
 import { CookieSettingsButton } from "../CookieConsent";
 
 const PAGINAS = [
@@ -36,8 +36,8 @@ export default function Pie() {
           <span>{DIRECCION.calle}</span>
           <span>{DIRECCION.localidad}</span>
           <a href={TELEFONO.href}>{TELEFONO.texto}</a>
-          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram · @{INSTAGRAM_HANDLE}</a>
-          <a href="https://tiktok.com/@movepilatesboutique" target="_blank" rel="noreferrer">TikTok · @movepilatesboutique</a>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a>
+          <a href="https://tiktok.com/@movepilatesboutique" target="_blank" rel="noreferrer">TikTok</a>
         </address>
       </div>
       <div className="nv-ancho pi-legal">

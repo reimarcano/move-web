@@ -5,6 +5,9 @@ import {defineConfig, loadEnv} from 'vite';
 
 export default defineConfig(({mode}) => {
   const env = loadEnv(mode, '.', '');
+  /* La nueva home (src/variante.ts). En producción, solo con VITE_HOME=nueva. En las vistas previas
+     de Vercel va encendida, para poder revisarla; VITE_HOME=actual la apaga. */
+  const homeNueva = (env.VITE_HOME || (env.VERCEL_ENV === 'preview' ? 'nueva' : '')) === 'nueva';
   return {
     plugins: [react(), tailwindcss()],
     define: {
@@ -13,8 +16,7 @@ export default defineConfig(({mode}) => {
     resolve: {
       alias: [
         { find: '@', replacement: path.resolve(__dirname, '.') },
-        // PROPUESTA sin publicar: VITE_HOME=nueva compila la nueva home (ver src/variante.ts)
-        ...(env.VITE_HOME === 'nueva'
+        ...(homeNueva
           ? [{ find: /^\.\/variante$/, replacement: path.resolve(__dirname, 'src/variante.nueva.ts') }]
           : []),
       ],
