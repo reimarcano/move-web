@@ -6,8 +6,12 @@ El final de cada extracto se funde con su principio, así el bucle no salta.
 Uso:  python scripts/clips-clases.py "<carpeta con los .MP4 originales>" [nombre…]
 Necesita ffmpeg en el PATH o `pip install imageio-ffmpeg`.
 
-«llegada» (bloque de valoración de la home) no sale de aquí: es un reel ya montado, de 1080 × 1920
-y 25 fps, sin recortar y con el mismo fundido de 0,5 s entre el final y el principio.
+«llegada» (bloque de valoración de la home) no sale de aquí: es el reel «Llegar a MOVE», vuelto a montar
+desde estos mismos originales con su orden, su color y su zoom lento (un 0,1 % por fotograma a 25 fps).
+Cada plano entra con un fundido de 0,48 s y el último se funde con el primero. Clip y fotograma de entrada (a 50 fps):
+  C0628 142 · C0621 28 · C0610 106 · C0670 69 · C0662 151 · C0677 61 · C0624 169 · C0638 0 · C0655 198 · C0647 238
+C0624 no puede empezar antes del 169: hasta ahí la instructora le coloca la camiseta a la alumna.
+Pesa 3,6 Mb/s a 1080 de ancho y 2,2 Mb/s a 900 (móvil); con menos, las paredes lisas salen a cuadros.
 """
 import os
 import shutil
