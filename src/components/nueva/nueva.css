@@ -103,7 +103,7 @@ html:has(.nueva[data-aplaza]) { scroll-behavior: auto; }
 .df-metodo { position: relative; height: 100svh; display: flex; align-items: center; }
 .df-metodo .df-copy { width: min(40vw, 520px); margin-left: var(--lado); }
 .df-marco { position: absolute; inset: 0; pointer-events: none; }
-.df-marco .df-foto { position: sticky; top: 0; width: 46vw; height: 100svh; margin-left: 54vw; }
+.df-marco .df-foto { position: sticky; top: 0; width: 46%; height: 100svh; margin-left: 54%; }
 .df-marco img { object-position: 40% 100%; }
 .df-escena[data-fase="3d"] .df-marco { top: -100svh; z-index: 1; }
 .df-escena[data-fase="3d"] .df-metodo .df-copy { z-index: 1; }
@@ -113,7 +113,7 @@ html:has(.nueva[data-aplaza]) { scroll-behavior: auto; }
 .df-acompana .df-copy { padding: 30px var(--section-x) 60px; }
 .df-acompana .nv-enlace { margin-top: 10px; }
 @media (min-width: 900px) {
-  .df-acompana { display: grid; grid-template-columns: 54vw minmax(0, 1fr); align-items: center; }
+  .df-acompana { display: grid; grid-template-columns: 54% minmax(0, 1fr); align-items: center; }
   .df-acompana .df-foto { height: 92svh; min-height: 520px; }
   .df-acompana img { object-position: 50% 45%; }
   .df-acompana .df-copy { padding: 0 var(--lado) 0 clamp(40px, 5vw, 92px); }
