@@ -1,13 +1,11 @@
 import { Link } from "react-router-dom";
-import { bonosPrivados, planesGrupales, ventajasGrupales } from "../../data/planes";
+import { bonosPrivados, planesGrupales } from "../../data/planes";
 
 /* «1 clase / semana» → «1 clase semanal» */
 const semanal = (frecuencia: string) => frecuencia.replace(/ (clases?) \/ semana/, (_, c) => ` ${c} ${c === "clase" ? "semanal" : "semanales"}`);
 
-const incluye = ventajasGrupales.map((v) => v.charAt(0).toLowerCase() + v.slice(1));
-
 /* Tarifas con la lectura de siempre (frecuencia, nombre, lema, precio y precio por clase), sin un
-   botón por plan: en la home se comparan; se eligen en Precios. En el móvil, una fila por plan.
+   botón por plan ni condiciones: en la home se comparan; los detalles, en Precios. En el móvil, una fila por plan.
    En ordenador el apartado entero cabe en una pantalla. */
 export default function Tarifas() {
   return (
@@ -36,9 +34,6 @@ export default function Tarifas() {
         </ul>
 
         <div className="tf-pie">
-          <p>
-            Todos los planes incluyen {incluye.slice(0, -1).join(", ")} y {incluye.at(-1)}.
-          </p>
           <Link to="/precios" className="btn-primary">Consultar todas las tarifas</Link>
         </div>
 
