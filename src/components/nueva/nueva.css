@@ -12,6 +12,8 @@
 @media (hover: hover) { .nv-enlace:hover { background-size: 0 1px; } }
 .nueva :is(a, button, summary):focus-visible, .pi :is(a, button):focus-visible, .wa-fijo a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .nueva [id] { scroll-margin-top: 24px; }
+/* La valoración empieza en la propia cinta marrón: con margen asomaría la sección anterior */
+.nueva #primera-vez { scroll-margin-top: 0; }
 /* Primera carga: lo que está lejos se coloca después de pintar la portada (HomeNueva.tsx). Sin JS, al llegar a ello */
 .nueva[data-aplaza] > :nth-child(n + 3) { content-visibility: auto; contain-intrinsic-size: auto 100svh; }
 /* Mientras tanto, sin desplazamiento suave: al entrar por un ancla, el del navegador se sumaba al nuestro y se pasaba de largo */
@@ -35,7 +37,7 @@ html:has(.nueva[data-aplaza]) { scroll-behavior: auto; }
   .nueva .tf h3 { --espera: calc(0.1s + var(--n, 0) * 0.12s); }
   .tf-planes li:nth-child(2) { --n: 1; }
   .tf-planes li:nth-child(3) { --n: 2; }
-  /* «Valoración.» subía detrás de una máscara, que cortaría el desenfoque */
+  /* «pensada para ti.» subía detrás de una máscara, que cortaría el desenfoque */
   .nueva .pv-mask:has(em) { overflow: visible; }
   .nueva .pv-mask:has(em) > span { transform: none; }
 }
@@ -179,35 +181,31 @@ html:has(.nueva[data-aplaza]) { scroll-behavior: auto; }
 
 /* ── Tarifas ── */
 .tf { background: var(--color-base); color: var(--color-dark); }
-.tf p { margin: 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: 1.6; color: var(--color-ink-2); }
-.tf h3 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-style: italic; font-size: clamp(27px, 2.8vw, 42px); line-height: 1.1; }
-.tf-planes { margin: 34px 0 0; padding: 0; list-style: none; display: grid; gap: 34px; }
+.tf p { margin: 0; font-family: var(--font-sans); font-size: var(--fs-small); line-height: 1.6; color: var(--color-ink-2); }
+.tf h3 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-style: italic; font-size: clamp(19px, 5.4vw, 21px); line-height: 1.2; }
+.tf-precio b { font-family: var(--font-serif); font-weight: 400; font-size: clamp(38px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.01em; color: var(--color-dark); }
+/* En el móvil, una fila por frecuencia: a la izquierda cuántas clases y a la derecha cuánto cuesta */
+.tf-planes { margin: 30px 0 0; padding: 0; list-style: none; display: grid; gap: 24px; }
 .tf-planes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: baseline; }
-.tf .tf-frecuencia { grid-column: 1 / -1; margin-bottom: 4px; font-size: var(--fs-small); color: var(--color-dark); }
-.tf-planes h3 { grid-area: 2 / 1; }
-.tf .tf-lema { grid-area: 3 / 1; font-size: var(--fs-small); }
-.tf .tf-precio { grid-area: 2 / 2; font-size: var(--fs-small); text-align: right; white-space: nowrap; }
-.tf-precio b { font-family: var(--font-serif); font-weight: 400; font-size: clamp(29px, 3vw, 46px); line-height: 1.1; color: var(--color-dark); }
-.tf .tf-clase { grid-area: 3 / 2; font-size: var(--fs-small); text-align: right; }
-.tf-pie { margin-top: 30px; display: grid; }
-.tf-privadas { margin-top: 44px; }
-.tf-privadas p { margin-top: 10px; }
+.tf .tf-precio { white-space: nowrap; }
+.tf .tf-clase { grid-column: 1; }
+.tf-pie { margin-top: 32px; display: grid; gap: 12px; justify-items: center; }
+.tf-pie .btn-primary { width: 100%; }
+.tf .tf-privadas { font-size: clamp(15px, 4.4vw, 18px); white-space: nowrap; }
+/* La cursiva de la marca no trae el punto medio: dibuja una cedilla */
+.tf-privadas i { font-family: var(--font-sans); font-style: normal; }
 @media (max-width: 480px) { .tf-pie .btn-primary { padding-inline: 12px; letter-spacing: 0.08em; } }
 @media (min-width: 768px) {
-  /* El apartado entero en una pantalla: los huecos crecen y encogen con su alto */
-  @media (orientation: landscape) { .tf { min-height: 100svh; padding-block: clamp(24px, 4svh, 80px); display: grid; align-items: center; } }
-  .tf > .nv-ancho { width: 100%; }
-  .tf-planes { margin-top: clamp(22px, 5svh, 56px); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
-  .tf-planes li { display: block; padding-left: clamp(20px, 3vw, 48px); padding-right: 24px; }
+  .tf-planes { margin-top: 44px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .tf-planes li { display: block; padding-left: clamp(20px, 3vw, 48px); padding-right: 16px; }
   .tf-planes li:first-child { padding-left: 0; }
+  .tf h3 { font-size: clamp(21px, 1.9vw, 27px); }
   .tf-planes li + li { border-left: 1px solid var(--color-line); }
-  @media (max-width: 899px) { .tf .tf-frecuencia { min-height: 3.2em; } }
-  .tf .tf-lema { margin-top: 6px; font-size: var(--fs-body); }
-  .tf .tf-precio { margin-top: clamp(10px, 2.4svh, 24px); text-align: left; }
-  .tf .tf-clase { text-align: left; }
-  .tf-pie { margin-top: clamp(22px, 5svh, 52px); justify-items: start; }
-  .tf-privadas { margin-top: clamp(28px, 7svh, 76px); }
-  .tf-privadas p { margin-top: clamp(6px, 1.2svh, 12px); }
+  .tf .tf-precio { margin-top: 14px; }
+  .tf .tf-clase { margin-top: 8px; }
+  .tf-pie { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; }
+  .tf-pie .btn-primary { width: auto; }
+  .tf .tf-privadas { padding-top: 4px; font-size: 18px; }
 }
 
 /* ── Preguntas: el formato de siempre (index.css), en dos grupos ── */

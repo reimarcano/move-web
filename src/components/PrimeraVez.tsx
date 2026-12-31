@@ -115,13 +115,6 @@ export default function PrimeraVez() {
 
   return (
     <section className="m-section primera-vez" id="primera-vez" aria-labelledby="primera-vez-titulo">
-      <div className="m-head">
-        <span className="m-eyebrow reveal">¿Primera vez en MOVE?</span>
-        <p className="m-title-sm mt-3.5 reveal reveal-delay-1">
-          Empieza con una clase <em>pensada para ti.</em>
-        </p>
-      </div>
-
       <div className="m-band pv-band" ref={bandRef}>
         <figure className="pv-photo" ref={photoRef}>
           <img
@@ -138,14 +131,14 @@ export default function PrimeraVez() {
         </figure>
 
         <div className="pv-copy">
-          <span className="m-eyebrow m-eyebrow-light reveal">Empieza aquí</span>
+          <span className="m-eyebrow m-eyebrow-light reveal">¿Primera vez en MOVE?</span>
           <h2 id="primera-vez-titulo" className="pv-title" ref={titleRef}>
-            <span className="pv-mask"><span>Tu clase de</span></span>
-            <span className="pv-mask"><span><em>Valoración.</em></span></span>
+            <span className="pv-mask"><span>Empieza con una clase</span></span>
+            <span className="pv-mask"><span><em>pensada para ti.</em></span></span>
           </h2>
           <p className="pv-lead reveal reveal-delay-1">
-            Tu primera sesión de Pilates Reformer, guiada de principio a fin, para conocerte y
-            encontrar el plan que mejor encaja contigo.
+            Tu clase de valoración es una primera sesión de Pilates Reformer, guiada de principio a fin,
+            para conocerte y encontrar el plan que mejor encaja contigo.
           </p>
 
           <ol className="pv-steps" ref={stepsRef}>

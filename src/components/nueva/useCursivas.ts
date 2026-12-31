@@ -5,8 +5,9 @@ import { useEffect, type RefObject } from "react";
    bajando, así que la cursiva espera a estar dentro de la pantalla: si empieza en el borde de abajo,
    cuando la miras ya ha terminado. El efecto está en nueva.css. */
 const PALABRAS = ":is(h2, h3, .m-title-sm) em";
-/* Los títulos enteros en cursiva entran antes: si no, se leería su texto sin título */
-const TITULOS = ".tf h3";
+/* Los títulos enteros en cursiva entran antes: si no, se leería su texto sin título. Y «pensada para ti.»,
+   que en un móvil bajo queda al pie de la pantalla al llegar desde la portada y dejaba la frase a medias */
+const TITULOS = ".tf h3, .pv-title em";
 
 export function useCursivas(raiz: RefObject<HTMLElement | null>) {
   useEffect(() => {

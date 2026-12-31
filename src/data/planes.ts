@@ -23,9 +23,12 @@ export const planesGrupales: PlanGrupal[] = [
 
 export const ventajasGrupales = ["Grupos de máx. 4 personas", "Validez de 35 días", "Descuentos en eventos MOVE"];
 
+/* «1 clase / semana» → «1 clase a la semana» */
+export const cadaSemana = (plan: PlanGrupal) => plan.frecuencia.replace(" / ", " a la ");
+
 export const planWhatsappUrl = (plan: PlanGrupal) =>
   whatsappUrl(
-    `me interesa el plan ${plan.nombre}, de ${plan.frecuencia.replace(" / ", " a la ")}. Me gustaría saber cómo podría empezar.`
+    `me interesa el plan ${plan.nombre}, de ${cadaSemana(plan)}. Me gustaría saber cómo podría empezar.`
   );
 
 /* Sesiones privadas 1:1: el precio es por bono, no al mes */
