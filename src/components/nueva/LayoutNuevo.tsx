@@ -5,11 +5,11 @@ import { VALORACION_WHATSAPP_URL } from "../../data/valoracion";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import { useScrollSereno } from "../../hooks/useScrollSereno";
 import Layout from "../Layout";
-import Pie from "./Pie";
+import Pie from "../Pie";
 import ReservaFlotante, { useReservaPropia } from "./ReservaFlotante";
 
 /* El marco de la nueva home. Las demás páginas siguen con el suyo (Layout), sin cambios.
-   Diferencias: pie compacto, sin galería de Instagram, y una sola reserva a la vista. */
+   Diferencias: sin galería de Instagram y una sola reserva a la vista. El pie es el mismo. */
 export default function LayoutNuevo() {
   const { pathname } = useLocation();
   return pathname === "/" ? <MarcoHome /> : <Layout />;
@@ -157,7 +157,7 @@ function MarcoHome() {
       </main>
 
       <ReservaFlotante visible={!propia && !cabecera && !menu} />
-      <Pie />
+      <div className="pi" data-bloque="pie"><Pie /></div>
     </div>
   );
 }

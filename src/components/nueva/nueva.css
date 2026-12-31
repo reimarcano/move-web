@@ -233,26 +233,6 @@ html:has(.nueva[data-aplaza]) { scroll-behavior: auto; }
 .fl .m-quote, .fl .ph-name { color: var(--color-dark); }
 .fl .ph-photo { border: 0; }
 
-/* ── Pie ── */
-.pi { padding: 44px 0 28px; background: var(--color-dark); color: var(--color-base); font-family: var(--font-sans); font-size: var(--fs-small); }
-.pi a, .pi-cookies { color: var(--color-paper-2); text-decoration: none; }
-.pi a:hover, .pi-cookies:hover { color: var(--color-base); text-decoration: underline; text-underline-offset: 4px; }
-.pi-rejilla { display: grid; gap: 28px 48px; }
-.pi-rejilla img { height: 34px; width: auto; filter: brightness(0) invert(1); }
-.pi-lema { margin: 12px 0 0; font-family: var(--font-serif); font-style: italic; color: var(--color-paper-2); }
-.pi-rejilla nav { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 0 40px; }
-.pi-rejilla nav a, .pi-rejilla address a { padding: 11px 0; }
-.pi-rejilla address { display: grid; justify-items: start; font-style: normal; line-height: 1.6; color: var(--color-paper-2); }
-.pi-legal { margin-top: 32px; display: grid; gap: 10px; color: var(--color-paper-3); font-size: var(--fs-label); }
-.pi-legal p { margin: 0; font-size: inherit; color: inherit; }
-.pi-legal nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
-.pi-legal nav > * { padding: 13px 0; }
-@media (min-width: 900px) {
-  .pi { padding: 56px 0 32px; }
-  .pi-rejilla { grid-template-columns: 1fr auto auto; gap: 48px clamp(56px, 8vw, 120px); }
-  .pi-legal { grid-template-columns: 1fr auto; align-items: center; }
-}
-
 /* ── La reserva que acompaña ── */
 .rf { position: fixed; z-index: 45; right: var(--section-x); bottom: calc(env(safe-area-inset-bottom) + 16px); padding: 14px 18px; font-size: var(--fs-label); letter-spacing: 0.05em; line-height: 1.2; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 0.35s var(--ease-move), transform 0.35s var(--ease-move), visibility 0s 0.35s; }
 .rf.is-visible { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
