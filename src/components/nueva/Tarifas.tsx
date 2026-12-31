@@ -7,7 +7,8 @@ const semanal = (frecuencia: string) => frecuencia.replace(/ (clases?) \/ semana
 const incluye = ventajasGrupales.map((v) => v.charAt(0).toLowerCase() + v.slice(1));
 
 /* Tarifas con la lectura de siempre (frecuencia, nombre, lema, precio y precio por clase), sin un
-   botón por plan: en la home se comparan; se eligen en Precios. En el móvil, una fila por plan. */
+   botón por plan: en la home se comparan; se eligen en Precios. En el móvil, una fila por plan.
+   En ordenador el apartado entero cabe en una pantalla. */
 export default function Tarifas() {
   return (
     <section id="tarifas" className="tf nv-seccion" data-bloque="tarifas" aria-labelledby="planes-titulo">
@@ -43,12 +44,10 @@ export default function Tarifas() {
 
         <div className="tf-privadas">
           <h3>Sesiones privadas</h3>
-          <div>
-            <p>
-              Atención personalizada, adaptada a tu ritmo, tus objetivos y tu momento vital. Bonos desde {bonosPrivados[0].precio}&nbsp;€.
-            </p>
-            <Link to="/clases" className="nv-enlace">Descubre nuestras sesiones privadas</Link>
-          </div>
+          <p>
+            Atención personalizada, adaptada a tu ritmo, tus objetivos y tu momento vital. Bonos desde {bonosPrivados[0].precio}&nbsp;€.
+          </p>
+          <Link to="/clases" className="nv-enlace">Descubre nuestras sesiones privadas</Link>
         </div>
       </div>
     </section>

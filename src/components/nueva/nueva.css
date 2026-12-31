@@ -1,4 +1,4 @@
-/* ── PROPUESTA de nueva home ──
+/* ── Home ──
    Página normal: solo se para un momento el apartado del Reformer. Todo lo demás baja con el dedo.
    Reutiliza la escala, los colores, los botones y las entradas de index.css. */
 
@@ -10,7 +10,7 @@
 .nueva .m-eyebrow:not(.m-eyebrow-light) { color: var(--color-ink-2); }
 .nv-enlace { display: inline-block; padding: 14px 0 4px; font-family: var(--font-serif); font-style: italic; font-size: var(--fs-sub); line-height: 1.3; color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) left calc(100% - 2px) / 100% 1px no-repeat; transition: background-size 0.6s var(--ease-move); }
 @media (hover: hover) { .nv-enlace:hover { background-size: 0 1px; } }
-.nueva :is(a, button, summary):focus-visible, .pi :is(a, button):focus-visible, .rf:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.nueva :is(a, button, summary):focus-visible, .pi :is(a, button):focus-visible, .wa-fijo a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .nueva [id] { scroll-margin-top: 24px; }
 /* Primera carga: lo que está lejos se coloca después de pintar la portada (HomeNueva.tsx). Sin JS, al llegar a ello */
 .nueva[data-aplaza] > :nth-child(n + 3) { content-visibility: auto; contain-intrinsic-size: auto 100svh; }
@@ -19,7 +19,25 @@ html:has(.nueva[data-aplaza]) { scroll-behavior: auto; }
 
 /* Sin JavaScript no hay nadie que haga aparecer las piezas: están puestas */
 @media (scripting: none) {
-  .nueva .reveal, .nueva .reveal em { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .nueva .reveal, .nueva :is(h2, h3, .m-title-sm) em, .nueva .tf h3 { opacity: 1 !important; transform: none !important; filter: none !important; }
+}
+
+/* ── La firma de los títulos ──
+   La cursiva llega la última, saliendo de un desenfoque: lo mismo que en la entrada de Clases, Precios
+   y Nuestro estudio. Vale para la palabra de énfasis y para los títulos que van enteros en cursiva.
+   Cuándo le toca a cada una lo decide useCursivas.ts. */
+@media (prefers-reduced-motion: no-preference) {
+  .nueva :is(h2, h3, .m-title-sm) em, .nueva .tf h3 {
+    opacity: 0; filter: blur(14px);
+    transition: opacity 1.1s var(--ease-move) var(--espera, 0.35s), filter 1.2s var(--ease-move) var(--espera, 0.35s);
+  }
+  .nueva :is(h2, h3, .m-title-sm) em.enfocada, .nueva .tf h3.enfocada { opacity: 1; filter: none; }
+  .nueva .tf h3 { --espera: calc(0.1s + var(--n, 0) * 0.12s); }
+  .tf-planes li:nth-child(2) { --n: 1; }
+  .tf-planes li:nth-child(3) { --n: 2; }
+  /* «Valoración.» subía detrás de una máscara, que cortaría el desenfoque */
+  .nueva .pv-mask:has(em) { overflow: visible; }
+  .nueva .pv-mask:has(em) > span { transform: none; }
 }
 
 /* ── Portada ── */
@@ -57,6 +75,14 @@ html:has(.nueva[data-aplaza]) { scroll-behavior: auto; }
 
 /* El punto respira, se abre como una lente y llena la foto. Sin esperar a nada ni a nadie */
 @media (prefers-reduced-motion: no-preference) {
+  /* El texto, por turnos: Pilates, Reformer (con la firma de las cursivas), las líneas pequeñas y el resto */
+  .pt-palabra { animation: pt-sube 0.9s var(--ease-move) 0.1s both; }
+  .pt-palabra--it { animation: pt-enfoca 1.2s var(--ease-move) 0.45s both; }
+  .pt-linea { animation: pt-sube 0.9s var(--ease-move) 1.15s both; }
+  .pt-lead { animation: pt-sube 0.9s var(--ease-move) 1.6s both; }
+  .pt-acciones { animation: pt-sube 0.9s var(--ease-move) 1.75s both; }
+  @keyframes pt-sube { from { opacity: 0; transform: translateY(24px); filter: blur(8px); } }
+  @keyframes pt-enfoca { from { opacity: 0; filter: blur(14px); } }
   .pt-foto { --x: 58%; --y: 62%; animation: pt-abre 1.7s both; }
   @media (min-width: 768px) { .pt-foto { --x: 54%; --y: 55%; } }
   @keyframes pt-abre {
@@ -90,7 +116,8 @@ html:has(.nueva[data-aplaza]) { scroll-behavior: auto; }
 .df-escenario { position: sticky; top: 0; height: 100svh; padding: 8svh var(--lado) 9svh; display: flex; flex-direction: column; justify-content: space-between; }
 .df-titulo { position: relative; margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: min(7vw, 15svh); line-height: 0.94; letter-spacing: -0.03em; }
 .df-titulo em { display: block; }
-.df-atencion .df-copy { position: relative; z-index: 1; width: min(36vw, 470px); }
+.df-atencion .df-copy { position: relative; z-index: 1; width: max-content; max-width: 100%; }
+.df-atencion .df-h3 em { white-space: nowrap; }
 .df-imagen { position: absolute; inset: 0; pointer-events: none; transition: opacity 0.4s linear; }
 .df-imagen img { width: 100%; height: 100%; object-fit: cover; }
 /* Mientras el 3D viene de camino, la imagen espera un momento por si llega a tiempo */
@@ -162,24 +189,26 @@ html:has(.nueva[data-aplaza]) { scroll-behavior: auto; }
 .tf .tf-precio { grid-area: 2 / 2; font-size: var(--fs-small); text-align: right; white-space: nowrap; }
 .tf-precio b { font-family: var(--font-serif); font-weight: 400; font-size: clamp(29px, 3vw, 46px); line-height: 1.1; color: var(--color-dark); }
 .tf .tf-clase { grid-area: 3 / 2; font-size: var(--fs-small); text-align: right; }
-.tf-pie { margin-top: 40px; display: grid; gap: 22px; }
-.tf-pie p { max-width: 60ch; font-size: var(--fs-small); }
-.tf-privadas { margin-top: 64px; }
-.tf-privadas p { max-width: 56ch; margin-top: 10px; }
+.tf-pie { margin-top: 30px; display: grid; gap: 18px; }
+.tf-pie p { font-size: var(--fs-small); }
+.tf-privadas { margin-top: 44px; }
+.tf-privadas p { margin-top: 10px; }
 @media (max-width: 480px) { .tf-pie .btn-primary { padding-inline: 12px; letter-spacing: 0.08em; } }
 @media (min-width: 768px) {
-  .tf-planes { margin-top: 56px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  /* El apartado entero en una pantalla: los huecos crecen y encogen con su alto */
+  @media (orientation: landscape) { .tf { min-height: 100svh; padding-block: clamp(24px, 4svh, 80px); display: grid; align-items: center; } }
+  .tf > .nv-ancho { width: 100%; }
+  .tf-planes { margin-top: clamp(22px, 5svh, 56px); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
   .tf-planes li { display: block; padding-left: clamp(20px, 3vw, 48px); padding-right: 24px; }
   .tf-planes li:first-child { padding-left: 0; }
   .tf-planes li + li { border-left: 1px solid var(--color-line); }
   @media (max-width: 899px) { .tf .tf-frecuencia { min-height: 3.2em; } }
   .tf .tf-lema { margin-top: 6px; font-size: var(--fs-body); }
-  .tf .tf-precio { margin-top: 24px; text-align: left; }
+  .tf .tf-precio { margin-top: clamp(10px, 2.4svh, 24px); text-align: left; }
   .tf .tf-clase { text-align: left; }
-  .tf-pie { margin-top: 52px; grid-template-columns: 1fr auto; align-items: center; gap: 40px; }
-  .tf-privadas { margin-top: clamp(72px, 12svh, 112px); display: grid; grid-template-columns: 1fr minmax(0, 2fr); }
-  .tf-privadas > div { padding-left: clamp(20px, 3vw, 48px); }
-  .tf-privadas p { margin: 0; }
+  .tf-pie { margin-top: clamp(22px, 5svh, 52px); justify-items: start; gap: clamp(12px, 2.2svh, 22px); }
+  .tf-privadas { margin-top: clamp(28px, 7svh, 76px); }
+  .tf-privadas p { margin-top: clamp(6px, 1.2svh, 12px); }
 }
 
 /* ── Preguntas: el formato de siempre (index.css), en dos grupos ── */
@@ -210,17 +239,12 @@ html:has(.nueva[data-aplaza]) { scroll-behavior: auto; }
   .ub-copy { align-self: center; padding: 8svh clamp(40px, 5vw, 80px) 8svh var(--lado); }
 }
 
-/* ── La reserva que acompaña ── */
-.rf { position: fixed; z-index: 45; right: var(--section-x); bottom: calc(env(safe-area-inset-bottom) + 16px); padding: 14px 18px; font-size: var(--fs-label); letter-spacing: 0.05em; line-height: 1.2; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 0.35s var(--ease-move), transform 0.35s var(--ease-move), visibility 0s 0.35s; }
-.rf.is-visible { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-/* El fino borde claro la separa de la banda marrón */
-.rf { border-color: rgb(246 243 236 / 0.4); }
-/* Primera visita: se pone por encima del aviso de cookies, no debajo */
-body:has([aria-label="Preferencias de cookies"]) .rf { bottom: 128px; }
+/* ── La reserva de la cabecera y el WhatsApp ── */
+/* Primera visita, en el móvil: el WhatsApp se pone por encima del aviso de cookies, no debajo */
+@media (max-width: 899px) { body:has(.nueva):has([aria-label="Preferencias de cookies"]) .wa-fijo { bottom: 132px; } }
 .cabecera-sin-reserva .header-cta { opacity: 0; visibility: hidden; }
 .header-cta { transition: opacity 0.3s, visibility 0.3s; }
 @media (min-width: 1280px) { .cabecera-sin-reserva .header-cta { opacity: 1; visibility: visible; } }
-@media (prefers-reduced-motion: reduce) { .rf { transform: none; transition: none; } }
 
 /* Móvil tumbado: la portada entera bajo la cabecera y el titular con aire */
 @media (min-width: 768px) and (max-height: 479px) {

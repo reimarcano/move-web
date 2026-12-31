@@ -95,7 +95,7 @@ export default function Diferencias() {
           <p className="df-texto">
             Nos gusta saber qué te cuesta, qué disfrutas y celebrar contigo cuando aquello que parecía difícil empieza a salir con naturalidad.
           </p>
-          <Link to="/estudio" className="nv-enlace">Conoce al equipo</Link>
+          <Link to="/estudio" className="nv-enlace">Conoce nuestro estudio</Link>
         </div>
       </div>
     </section>
