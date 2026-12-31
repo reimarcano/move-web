@@ -826,9 +826,14 @@ html {
   grid-template-columns: 42% minmax(0, 1fr);
 }
 
-/* La foto ocupa todo el alto de la cinta y nace desde el borde de la pantalla */
-.pv-photo { position: relative; height: 100%; min-height: 620px; margin: 0; overflow: hidden; will-change: clip-path; }
-.pv-photo img { position: absolute; inset: -12% 0; width: 100%; height: 124%; object-fit: cover; object-position: center 35%; will-change: transform; }
+/* El vídeo ocupa todo el alto de la cinta y nace desde el borde de la pantalla */
+.pv-photo { order: -1; position: relative; height: 100%; min-height: 620px; margin: 0; overflow: hidden; will-change: clip-path; }
+/* El rótulo de MOVE de la última escena se ve entero o no se ve: en pantallas anchas el encuadre empieza justo debajo */
+.pv-photo .clip img, .pv-photo .clip video { object-position: 50% 30%; }
+@media (min-width: 1600px) {
+  .pv-photo .clip img, .pv-photo .clip video { object-position: 50% -15.4vw; }
+}
+.pv-pausa { position: absolute; left: 14px; bottom: 14px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgb(73 53 35 / 0.72); color: var(--color-base); cursor: pointer; }
 
 .pv-copy { padding: 96px max(var(--section-x), calc((100vw - 1180px) / 2)) 80px 72px; display: flex; flex-direction: column; justify-content: center; }
 .pv-title { margin: 20px 0 22px; font-family: var(--font-serif); font-weight: 400; color: var(--color-base); font-size: var(--fs-h2); line-height: 1.08; }
@@ -898,10 +903,16 @@ html {
 .pv-card-note { margin: 0 0 26px; font-family: var(--font-sans); font-size: var(--fs-label); font-style: italic; color: var(--color-paper-3); }
 
 @media (max-width: 900px) {
-  .pv-band { grid-template-columns: 1fr; padding: 0 0 16px; }
-  .pv-photo { min-height: 0; height: 62vh; }
-  .pv-copy { padding: 48px var(--section-x) 32px; }
+  .pv-band { grid-template-columns: 1fr; }
+  /* Primero la información y el botón; el vídeo, entero en su formato vertical, cierra la cinta */
+  .pv-photo { order: 0; width: 100%; min-height: 0; height: auto; aspect-ratio: 9 / 16; max-height: 88svh; }
+  .pv-copy { padding: 56px var(--section-x) 48px; }
+  .pv-steps { margin: 26px 0 28px; }
+  .pv-cta { padding-top: 24px; }
   .pv-card { padding: 36px 16px 32px; }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  .pv-photo .clip img, .pv-photo .clip video { object-position: 50% 72%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

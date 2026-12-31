@@ -13,9 +13,9 @@ export default function Diferencias() {
   const escenario = useRef<HTMLDivElement>(null);
   const lienzo = useRef<HTMLCanvasElement>(null);
   const marco = useRef<HTMLElement>(null);
-  const alumnas = useRef<HTMLElement>(null);
+  const acompanada = useRef<HTMLElement>(null);
   const fase = useReformer({ seccion: escena, lienzo, marco, escenario });
-  useNaceDelBorde(alumnas, "izquierda");
+  useNaceDelBorde(acompanada, "izquierda");
 
   return (
     <section className="df" data-bloque="diferencias" aria-labelledby="diferencias-titulo">
@@ -76,14 +76,14 @@ export default function Diferencias() {
 
       {/* ── Acompañamiento ── */}
       <div className="df-acompana" data-bloque="acompanamiento">
-        <figure ref={alumnas} className="df-foto">
+        <figure ref={acompanada} className="df-foto">
           <img
-            src="/assets/clases/valoracion-900.webp"
-            srcSet="/assets/clases/valoracion-900.webp 900w, /assets/clases/valoracion-1700.webp 1700w"
+            src="/assets/move-aro-acompanada-900.webp"
+            srcSet="/assets/move-aro-acompanada-900.webp 900w, /assets/move-aro-acompanada.webp 1333w"
             sizes="(min-width: 900px) 54vw, 100vw"
-            alt="Cuatro alumnas conversan y sonríen sobre sus Reformers antes de empezar la clase"
-            width={1700}
-            height={1785}
+            alt="Alumna de MOVE con el aro de Pilates mientras su instructora la acompaña frente al espejo"
+            width={1333}
+            height={2000}
             loading="lazy"
             decoding="async"
           />
@@ -93,7 +93,7 @@ export default function Diferencias() {
             Nos importa cómo llegas. <em>Y&nbsp;cómo evolucionas.</em>
           </h3>
           <p className="df-texto">
-            Nos gusta saber qué te cuesta, qué disfrutas y celebrar contigo cuando aquello que parecía difícil empieza a salir con naturalidad.
+            Conocemos tus retos, compartimos tus avances y celebramos contigo esos pequeños logros que, clase a clase, marcan la diferencia.
           </p>
           <Link to="/estudio" className="nv-enlace">Conoce nuestro estudio</Link>
         </div>

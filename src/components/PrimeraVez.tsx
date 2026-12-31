@@ -1,5 +1,8 @@
 import { useEffect, useRef } from "react";
+import { Pause, Play } from "lucide-react";
 import { VALORACION_PRECIO, VALORACION_WHATSAPP_URL } from "../data/valoracion";
+import { useVideoPausado } from "../hooks/useVideoPausado";
+import ClipVideo from "./ClipVideo";
 
 /* Cada paso lleva su dato, siempre con la misma anatomía (etiqueta ··· valor).
    El grupo reducido primero (es lo que nos permite conocerte), la duración después
@@ -26,22 +29,19 @@ const pasos = [
 ];
 
 /* Bloque "¿Primera vez en MOVE?" del Home: clase de valoración en cinta marrón a sangre.
-   La foto va a sangre y nace desde el borde de la pantalla, como el carro del reformer
-   al deslizarse; después hace parallax y la línea de los pasos avanza con el scroll. */
+   El vídeo va a sangre y nace desde el borde de la pantalla, como el carro del reformer
+   al deslizarse; la línea de los pasos avanza con el scroll. */
 export default function PrimeraVez() {
-  const bandRef = useRef<HTMLDivElement>(null);
   const photoRef = useRef<HTMLElement>(null);
-  const imgRef = useRef<HTMLImageElement>(null);
   const stepsRef = useRef<HTMLOListElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const [pausado, setPausado] = useVideoPausado();
 
   useEffect(() => {
-    const band = bandRef.current;
     const photo = photoRef.current;
-    const img = imgRef.current;
     const steps = stepsRef.current;
     const title = titleRef.current;
-    if (!band || !photo || !img || !steps || !title) return;
+    if (!photo || !steps || !title) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const items = Array.from(steps.children) as HTMLElement[];
@@ -76,13 +76,10 @@ export default function PrimeraVez() {
       raf = 0;
       /* Primero se mide todo y después se escribe: alternarlo obligaba a recolocar la página en cada paso */
       const vh = window.innerHeight;
-      const b = band.getBoundingClientRect();
       const p = photo.getBoundingClientRect();
       const s = steps.getBoundingClientRect();
 
       if (!reduce) {
-        const k = clamp((vh - b.top) / (vh + b.height));
-        img.style.transform = `translateY(${((k - 0.5) * -14).toFixed(2)}%)`;
         const r = desliza(clamp((vh - p.top) / (vh * 0.85)));
         photo.style.clipPath = `inset(0 ${((1 - r) * 100).toFixed(2)}% 0 0)`;
       }
@@ -115,21 +112,7 @@ export default function PrimeraVez() {
 
   return (
     <section className="m-section primera-vez" id="primera-vez" aria-labelledby="primera-vez-titulo">
-      <div className="m-band pv-band" ref={bandRef}>
-        <figure className="pv-photo" ref={photoRef}>
-          <img
-            ref={imgRef}
-            src="/assets/move-pilates-madrid-03.webp"
-            srcSet="/assets/move-pilates-madrid-03-900.webp 900w, /assets/move-pilates-madrid-03.webp 1707w"
-            sizes="(max-width: 900px) 100vw, 50vw"
-            alt="Clase de Pilates Reformer guiada en MOVE Pilates Boutique, Pozuelo de Alarcón"
-            width={1707}
-            height={2560}
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
-
+      <div className="m-band pv-band">
         <div className="pv-copy">
           <span className="m-eyebrow m-eyebrow-light reveal">¿Primera vez en MOVE?</span>
           <h2 id="primera-vez-titulo" className="pv-title" ref={titleRef}>
@@ -171,6 +154,27 @@ export default function PrimeraVez() {
             </a>
           </div>
         </div>
+
+        {/* De la llegada al estudio a la salida, en bucle. En móvil va detrás: primero, cómo reservar */}
+        <figure className="pv-photo" ref={photoRef}>
+          <ClipVideo
+            nombre="llegada"
+            alt="Un grupo de alumnas llega a MOVE Pilates Boutique, en Pozuelo de Alarcón, para su clase de Pilates Reformer"
+            alto={1920}
+            enReposo
+            pausado={pausado !== false}
+          />
+          {pausado !== null && (
+            <button
+              type="button"
+              className="pv-pausa"
+              onClick={() => setPausado((p) => !p)}
+              aria-label={pausado ? "Reproducir vídeo" : "Pausar vídeo"}
+            >
+              {pausado ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+            </button>
+          )}
+        </figure>
       </div>
     </section>
   );

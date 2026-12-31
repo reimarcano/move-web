@@ -10,6 +10,7 @@ import { GOOGLE_RESENAS_URL, reviewsData } from "../data/resenas";
 import { VALORACION_PRECIO, VALORACION_WHATSAPP_URL } from "../data/valoracion";
 import { usePrefersReducedMotion } from "../hooks/useMediaQuery";
 import { useRecorrido } from "../hooks/useRecorrido";
+import { useVideoPausado } from "../hooks/useVideoPausado";
 import { conCursiva } from "../lib/conCursiva";
 
 /* ────────────────────────────────────────────
@@ -19,17 +20,6 @@ import { conCursiva } from "../lib/conCursiva";
    (index.css). Sin JavaScript o con movimiento reducido las secciones van una debajo de otra.
    `data-bloque` dice a la analítica desde dónde se abre WhatsApp o se va a precios.
    ──────────────────────────────────────────── */
-
-/* El vídeo se mueve solo: hay que poder pararlo. Con movimiento reducido o ahorro de datos
-   empieza parado. Hasta saberlo (`null`) no se reproduce nada. */
-function useVideoPausado() {
-  const [pausado, setPausado] = useState<boolean | null>(null);
-  useEffect(() => {
-    const conexion = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    setPausado(window.matchMedia("(prefers-reduced-motion: reduce)").matches || conexion?.saveData === true);
-  }, []);
-  return [pausado, setPausado] as const;
-}
 
 function Formato({
   id,

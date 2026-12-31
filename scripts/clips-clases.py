@@ -5,6 +5,9 @@ El final de cada extracto se funde con su principio, así el bucle no salta.
 
 Uso:  python scripts/clips-clases.py "<carpeta con los .MP4 originales>" [nombre…]
 Necesita ffmpeg en el PATH o `pip install imageio-ffmpeg`.
+
+«llegada» (bloque de valoración de la home) no sale de aquí: es un reel ya montado, de 1080 × 1920
+y 25 fps, sin recortar y con el mismo fundido de 0,5 s entre el final y el principio.
 """
 import os
 import shutil
