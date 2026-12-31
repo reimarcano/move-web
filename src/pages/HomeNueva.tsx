@@ -7,6 +7,7 @@ import Tarifas from "../components/nueva/Tarifas";
 import Preguntas from "../components/nueva/Preguntas";
 import Ubicacion from "../components/nueva/Ubicacion";
 import Filosofia from "../components/nueva/Filosofia";
+import { useAnclas } from "../components/nueva/useAnclas";
 import "../components/nueva/nueva.css";
 
 let primeraCarga = true;
@@ -16,6 +17,7 @@ let primeraCarga = true;
 export default function HomeNueva() {
   const raiz = useRef<HTMLDivElement>(null);
   const [aplaza] = useState(() => primeraCarga);
+  useAnclas();
 
   /* En la primera carga el navegador pinta la portada sin colocar antes lo que está lejos (nueva.css).
      Después se coloca el resto por tramos, en sus ratos libres; de golpe si alguien ya va hacia abajo */
