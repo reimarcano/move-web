@@ -40,13 +40,13 @@ const formatos = {
   },
 } as const;
 
-/* Con el grupo delante, el título dice en qué nos diferenciamos y el grupo cuenta cómo se nota */
+/* El título va solo, con la máquina. Lo que nos diferencia se cuenta una vez, en el primer texto */
 const guiones = {
-  privadas: { nota: "Técnica, cuidado y sensibilidad en cada sesión de Pilates Reformer.", bloques: [formatos.sola, formatos.cuatro] },
-  grupo: {
-    nota: "Grupos reducidos reales, de máximo 4 personas.",
-    bloques: [{ ...formatos.cuatro, texto: "Un acompañamiento cercano y consciente, con técnica, cuidado y sensibilidad en cada sesión." }, formatos.sola],
-  },
+  privadas: [formatos.sola, formatos.cuatro],
+  grupo: [
+    { ...formatos.cuatro, texto: "Grupos reducidos reales para un acompañamiento cercano y consciente, con técnica, cuidado y sensibilidad en cada sesión." },
+    formatos.sola,
+  ],
 };
 
 type Conexion = { saveData?: boolean; effectiveType?: string };
@@ -105,7 +105,7 @@ function Imagen({ nombre }: { nombre: "titulo" | "sola" | "cuatro" }) {
 }
 
 export default function Formatos({ orden }: { orden: Orden }) {
-  const { nota, bloques } = guiones[orden];
+  const bloques = guiones[orden];
   const seccion = useRef<HTMLElement>(null);
   const lienzo = useRef<HTMLCanvasElement>(null);
   const [en3D, setEn3D] = useState(false);
@@ -177,10 +177,6 @@ export default function Formatos({ orden }: { orden: Orden }) {
         <h2 id="formatos-titulo">
           Lo que nos hace <em>diferentes.</em>
         </h2>
-        <div className="r3d__notas">
-          <h3>Atención personalizada</h3>
-          <p>{nota}</p>
-        </div>
       </div>
 
       {bloques.map((f) => (

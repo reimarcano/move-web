@@ -21,7 +21,7 @@ const pasos = [
     titulo: "Te recomendamos tu plan",
     texto: "El que mejor encaja contigo. Si decides continuar, se descuenta de tu primer bono.",
     etiqueta: "Precio",
-    dato: String(VALORACION_PRECIO),
+    dato: `${VALORACION_PRECIO}\u00a0€`,
   },
 ];
 
