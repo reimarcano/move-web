@@ -1,12 +1,9 @@
 import { Link } from "react-router-dom";
-import { bonosPrivados, planesGrupales } from "../../data/planes";
+import { bonosPrivados, cadaSemana, planesGrupales } from "../../data/planes";
 
-/* «1 clase / semana» → «1 clase semanal» */
-const semanal = (frecuencia: string) => frecuencia.replace(/ (clases?) \/ semana/, (_, c) => ` ${c} ${c === "clase" ? "semanal" : "semanales"}`);
-
-/* Tarifas con la lectura de siempre (frecuencia, nombre, lema, precio y precio por clase), sin un
-   botón por plan ni condiciones: en la home se comparan; los detalles, en Precios. En el móvil, una fila por plan.
-   En ordenador el apartado entero cabe en una pantalla. */
+/* Tarifas para comparar de un vistazo: cuántas clases y cuánto cuestan. Los nombres de los planes,
+   sus lemas y las condiciones están en Precios. El precio del plan va sin «€» a la vista, como en
+   Precios; quien usa lector de pantalla oye «115 euros al mes». */
 export default function Tarifas() {
   return (
     <section id="tarifas" className="tf nv-seccion" data-bloque="tarifas" aria-labelledby="planes-titulo">
@@ -16,33 +13,26 @@ export default function Tarifas() {
           Encuentra <em>tu ritmo.</em>
         </h2>
 
-        <ul className="tf-planes">
+        <ul className="tf-planes" aria-label="Precios de las clases grupales de Pilates Reformer">
           {planesGrupales.map((plan) => (
             <li key={plan.nombre}>
-              <p className="tf-frecuencia">
-                {semanal(plan.frecuencia)}
-                {plan.masElegido && ", el más elegido"}
-              </p>
-              <h3>{plan.nombre}</h3>
-              <p className="tf-lema">{plan.lema}</p>
+              <h3>{cadaSemana(plan)}</h3>
               <p className="tf-precio">
-                <b>{plan.precio}&nbsp;€</b>/mes
+                <b>{plan.precio}</b>
+                <span className="sr-only"> euros al mes</span>
+                <span aria-hidden="true"> /mes</span>
               </p>
-              <p className="tf-clase">{plan.porClase} por clase</p>
+              <p className="tf-clase">{plan.porClase.replace(" ", "\u00a0")} por clase</p>
             </li>
           ))}
         </ul>
 
         <div className="tf-pie">
           <Link to="/precios" className="btn-primary">Consultar todas las tarifas</Link>
-        </div>
-
-        <div className="tf-privadas">
-          <h3>Sesiones privadas</h3>
-          <p>
-            Atención personalizada, adaptada a tu ritmo, tus objetivos y tu momento vital. Bonos desde {bonosPrivados[0].precio}&nbsp;€.
-          </p>
-          <Link to="/clases" className="nv-enlace">Descubre nuestras sesiones privadas</Link>
+          {/* El ancla es el id de ese apartado en Precios (Pricing.tsx) */}
+          <Link to="/precios#privadas" className="nv-enlace tf-privadas">
+            Sesiones privadas 1:1 <i>·</i> Bonos desde {bonosPrivados[0].precio}&nbsp;€<span aria-hidden="true">&nbsp;→</span>
+          </Link>
         </div>
       </div>
     </section>

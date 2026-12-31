@@ -816,8 +816,8 @@ html {
 }
 
 /* ── Home · ¿Primera vez en MOVE? (clase de valoración) ── */
-/* Sin aire inferior: lo pone la sección siguiente, así queda centrada entre las dos bandas */
-.primera-vez { padding-bottom: 0; }
+/* La sección es la propia cinta: el aire de alrededor lo ponen sus vecinas */
+.primera-vez { padding-block: 0; }
 
 /* La cinta sale del margen lateral de la sección para ir a sangre; el contenido queda en 1180px */
 .pv-band {

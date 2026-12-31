@@ -65,7 +65,10 @@ export default function Layout() {
   useEffect(() => {
     setMobileMenuOpen(false);
     // Al instante: con el scroll suave de la web, la página nueva aparecía por el final y subía sola
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    // Con un ancla (/precios#privadas), a su apartado
+    const destino = window.location.hash && document.getElementById(window.location.hash.slice(1));
+    if (destino) destino.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
     setIsVisible(true);
   }, [location.pathname]);
 
