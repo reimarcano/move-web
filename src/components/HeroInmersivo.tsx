@@ -23,16 +23,25 @@ import { useIsDesktop, usePrefersReducedMotion } from "../hooks/useMediaQuery";
 
 const lerp = (from: number, to: number, t: number) => from + (to - from) * t;
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
+/* Un solo gesto para todo lo que mueve el scroll: arranca y se posa sin golpes, como una respiración */
+const suave = (t: number) => 0.5 - 0.5 * Math.cos(Math.PI * clamp01(t));
 
 /* Núcleo de la alumna (en % de la ventana) y radios de clip-path circle (en %):
-   punto inicial, lente de la respiración, reposo y escena completa.
+   punto inicial, lente de la respiración y reposo. El de la escena completa se mide (radioQueCubre).
    En escritorio la ventana es el panel derecho (58vw): la foto vertical no se recorta. */
 const SEED = {
-  mobile: { x: 73, y: 57, dot: 0.7, breath: 14, rest: 1.6, end: 118 },
-  desktop: { x: 54, y: 55, dot: 0.55, breath: 11, rest: 1.2, end: 112 },
+  mobile: { x: 73, y: 57, dot: 0.7, breath: 14, rest: 1.6 },
+  desktop: { x: 54, y: 55, dot: 0.55, breath: 11, rest: 1.2 },
 };
 
-const OPEN_END = 0.62;
+/* El círculo termina justo al tocar la esquina más lejana: si sigue creciendo fuera de la
+   pantalla, lo que se ve es que llega de golpe */
+const radioQueCubre = (ancho: number, alto: number, { x, y }: { x: number; y: number }) => {
+  const lejos = Math.hypot((ancho * Math.max(x, 100 - x)) / 100, (alto * Math.max(y, 100 - y)) / 100);
+  return (lejos / (Math.hypot(ancho, alto) / Math.SQRT2)) * 100 + 1;
+};
+
+const OPEN_END = 0.82;
 
 /* El relato ocupa la primera parte del scroll de la sección; el resto es el telón:
    el capítulo siguiente sube sobre la portada mientras esta se hunde.
@@ -50,20 +59,20 @@ export default function HeroInmersivo() {
   const isDesktop = useIsDesktop();
   const seed = isDesktop ? SEED.desktop : SEED.mobile;
   const isStatic = prefersReducedMotion === true;
-  const seedRef = useRef(seed);
-  seedRef.current = seed;
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
 
-  /* Un muelle suave sobre el scroll: el movimiento llega con calma, sin tirones */
-  const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.5 });
+  /* Un muelle corto sobre el scroll: redondea los tirones del dedo y se para con él. Los límites
+     de reposo son finos porque aquí 0 a 1 es toda la sección: con los de serie, acababa con un salto */
+  const smooth = useSpring(scrollYProgress, { stiffness: 324, damping: 36, restDelta: 0.0001, restSpeed: 0.001 });
   const storyEndRef = useRef(STORY_END.mobile);
   storyEndRef.current = isDesktop ? STORY_END.desktop : STORY_END.mobile;
   const progress = useTransform(smooth, (value) => clamp01(value / storyEndRef.current));
-  const sink = useTransform(smooth, (value) =>
+  /* La portada se hunde con el scroll tal cual: el telón que la cubre es página y va con el dedo */
+  const sink = useTransform(scrollYProgress, (value) =>
     clamp01((value - storyEndRef.current) / (1 - storyEndRef.current)),
   );
   const stageScale = useTransform(sink, [0, 1], [1, 0.92]);
@@ -77,30 +86,28 @@ export default function HeroInmersivo() {
   const pictureX = useMotionValue(0);
   const pictureY = useMotionValue(0);
 
+  /* La apertura, de 0 a 1: el punto tarda un poco en despertar, se abre y se posa */
+  const opening = useTransform(progress, (value) => suave(Math.pow(clamp01(value / OPEN_END), 1.15)));
+  const fullRadius = useMotionValue(90);
   const clipPath = useTransform(
-    [progress, baseRadius, originX, originY],
-    ([value, base, x, y]: number[]) => {
-      /* Arranca despacio (el punto respira) y se abre con decisión al final */
-      const eased = Math.pow(clamp01(value / OPEN_END), 2.2);
-      return `circle(${lerp(base, seedRef.current.end, eased)}% at ${x}% ${y}%)`;
-    },
+    [opening, baseRadius, originX, originY, fullRadius],
+    ([open, base, x, y, full]: number[]) => `circle(${lerp(base, full, open)}% at ${x}% ${y}%)`,
   );
   const seedLeft = useTransform(originX, (x) => `${x}%`);
   const seedTop = useTransform(originY, (y) => `${y}%`);
 
-  const imageScale = useTransform(progress, [0, 0.7], [1.15, 1]);
-  const veilOpacity = useTransform(progress, [0.3, OPEN_END], [0, 1]);
+  /* La foto se asienta con el mismo gesto con que se abre */
+  const imageScale = useTransform(opening, [0, 1], [1.15, 1]);
+  const veilOpacity = useTransform(progress, [0.34, 0.64], [0, 1], { ease: suave });
 
   /* El titular llega a su sitio antes de que la foto lo alcance */
-  const titleY = useTransform(progress, [0, 0.3], isDesktop ? ["22svh", "16svh"] : ["17svh", "0svh"]);
-  const titleScale = useTransform(progress, [0, 0.3], isDesktop ? [0.62, 0.42] : [1, 0.56]);
-  const pilatesX = useTransform(progress, [0, 0.15, 0.3], ["0%", "-6%", "0%"]);
-  const reformerX = useTransform(progress, [0, 0.15, 0.3], ["0%", "6%", "0%"]);
-  const eyebrowOpacity = useTransform(progress, [0.18, 0.32], [0, 1]);
+  const titleY = useTransform(progress, [0, 0.44], isDesktop ? ["22svh", "16svh"] : ["17svh", "0svh"], { ease: suave });
+  const titleScale = useTransform(progress, [0, 0.44], isDesktop ? [0.62, 0.42] : [1, 0.56], { ease: suave });
+  const eyebrowOpacity = useTransform(progress, [0.26, 0.48], [0, 1], { ease: suave });
 
-  const cueOpacity = useTransform(progress, [0, 0.08], [1, 0]);
-  const ctaOpacity = useTransform(progress, [0.55, 0.72], [0, 1]);
-  const ctaY = useTransform(progress, [0.55, 0.72], [24, 0]);
+  const cueOpacity = useTransform(progress, [0, 0.1], [1, 0], { ease: suave });
+  const ctaOpacity = useTransform(progress, [0.7, 0.9], [0, 1], { ease: suave });
+  const ctaY = useTransform(progress, [0.7, 0.9], [14, 0], { ease: suave });
   const ctaPointer = useTransform(ctaOpacity, (value) => (value > 0.5 ? "auto" : "none"));
 
   /* Nacimiento: espera al clic del muelle (o nace sola si no hay loader) */
@@ -152,6 +159,17 @@ export default function HeroInmersivo() {
       window.clearTimeout(fallback);
     };
   }, [isStatic, originX, originY, baseRadius, pictureX, pictureY]);
+
+  /* El radio que cubre la escena depende de la forma de la pantalla */
+  useEffect(() => {
+    const element = windowRef.current;
+    if (!element || isStatic) return;
+    const measure = () => fullRadius.set(radioQueCubre(element.offsetWidth, element.offsetHeight, seed));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [seed, isStatic, fullRadius]);
 
   /* Si cambia el formato (móvil ↔ escritorio) después de nacer, el punto se recoloca */
   useEffect(() => {
@@ -229,26 +247,26 @@ export default function HeroInmersivo() {
           <motion.span className="hero-move__eyebrow" style={isStatic ? undefined : { opacity: eyebrowOpacity }}>
             Tu centro de
           </motion.span>
-          <motion.span className="hero-move__word" style={isStatic ? undefined : { x: pilatesX }}>
+          <span className="hero-move__word">
             <motion.span
               className="hero-move__word-inner"
-              initial={isStatic ? false : { opacity: 0, x: "-12%" }}
-              animate={revealed ? { opacity: 1, x: "0%" } : undefined}
-              transition={{ duration: 1.6, delay: 0.7, ease: EASE_MOVE }}
+              initial={isStatic ? false : { opacity: 0, y: "14%" }}
+              animate={revealed ? { opacity: 1, y: "0%" } : undefined}
+              transition={{ duration: 1.4, delay: 0.7, ease: EASE_MOVE }}
             >
               Pilates
             </motion.span>
-          </motion.span>
-          <motion.span className="hero-move__word hero-move__word--italic" style={isStatic ? undefined : { x: reformerX }}>
+          </span>
+          <span className="hero-move__word hero-move__word--italic">
             <motion.span
               className="hero-move__word-inner"
-              initial={isStatic ? false : { opacity: 0, x: "12%" }}
-              animate={revealed ? { opacity: 1, x: "0%" } : undefined}
-              transition={{ duration: 1.6, delay: 0.85, ease: EASE_MOVE }}
+              initial={isStatic ? false : { opacity: 0, y: "14%" }}
+              animate={revealed ? { opacity: 1, y: "0%" } : undefined}
+              transition={{ duration: 1.4, delay: 0.85, ease: EASE_MOVE }}
             >
               Reformer
             </motion.span>
-          </motion.span>
+          </span>
           <motion.span className="hero-move__place" style={isStatic ? undefined : { opacity: eyebrowOpacity }}>
             en Pozuelo de Alarcón
           </motion.span>

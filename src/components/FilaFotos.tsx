@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 const RITMO = 24; // px/s: avance muy calmado hacia la izquierda
-const EMPUJE_SCROLL = 0.5; // px de fila por px de scroll de la página
+const EMPUJE_SCROLL = 0.2; // px de fila por px de scroll de la página: la acompaña, no la lanza
 const FOTOS_A_LA_VISTA = 9; // las que caben, como mucho, en una pantalla muy ancha
 
 /* Fila de fotos verticales grandes (Instagram en la home y Precios, y los recuerdos de Eventos).

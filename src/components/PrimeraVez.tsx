@@ -21,7 +21,7 @@ const pasos = [
     titulo: "Te recomendamos tu plan",
     texto: "El que mejor encaja contigo. Si decides continuar, se descuenta de tu primer bono.",
     etiqueta: "Precio",
-    dato: String(VALORACION_PRECIO),
+    dato: `${VALORACION_PRECIO}\u00a0€`,
   },
 ];
 
@@ -46,6 +46,8 @@ export default function PrimeraVez() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const items = Array.from(steps.children) as HTMLElement[];
     const clamp = (v: number) => Math.max(0, Math.min(1, v));
+    /* Como el carro del reformer: coge impulso, se desliza y se posa */
+    const desliza = (v: number) => 0.5 - 0.5 * Math.cos(Math.PI * v);
     let raf = 0;
 
     const io = new IntersectionObserver(
@@ -59,28 +61,35 @@ export default function PrimeraVez() {
     );
     io.observe(title);
 
-    const frame = () => {
-      raf = 0;
-      const vh = window.innerHeight;
-      if (!reduce) {
-        const b = band.getBoundingClientRect();
-        const k = clamp((vh - b.top) / (vh + b.height));
-        img.style.transform = `translateY(${((k - 0.5) * -14).toFixed(2)}%)`;
-        const p = photo.getBoundingClientRect();
-        const r = clamp((vh - p.top) / (vh * 0.8));
-        const eased = 1 - Math.pow(1 - r, 3);
-        photo.style.clipPath = `inset(0 ${((1 - eased) * 100).toFixed(2)}% 0 0)`;
-      }
+    /* La línea va del centro del 01 al centro del 03, ni un píxel más. Solo cambia si cambia el texto */
+    const medirLinea = () => {
       const s = steps.getBoundingClientRect();
-      /* La línea va del centro del 01 al centro del 03, ni un píxel más */
       const first = items[0].querySelector(".pv-n")?.getBoundingClientRect();
       const last = items[items.length - 1].querySelector(".pv-n")?.getBoundingClientRect();
-      if (first && last) {
-        steps.style.setProperty("--line-top", `${(first.top + first.height / 2 - s.top).toFixed(1)}px`);
-        steps.style.setProperty("--line-bottom", `${(s.bottom - (last.top + last.height / 2)).toFixed(1)}px`);
+      if (!first || !last) return;
+      steps.style.setProperty("--line-top", `${(first.top + first.height / 2 - s.top).toFixed(1)}px`);
+      steps.style.setProperty("--line-bottom", `${(s.bottom - (last.top + last.height / 2)).toFixed(1)}px`);
+    };
+
+    let avance = "";
+    const frame = () => {
+      raf = 0;
+      /* Primero se mide todo y después se escribe: alternarlo obligaba a recolocar la página en cada paso */
+      const vh = window.innerHeight;
+      const b = band.getBoundingClientRect();
+      const p = photo.getBoundingClientRect();
+      const s = steps.getBoundingClientRect();
+
+      if (!reduce) {
+        const k = clamp((vh - b.top) / (vh + b.height));
+        img.style.transform = `translateY(${((k - 0.5) * -14).toFixed(2)}%)`;
+        const r = desliza(clamp((vh - p.top) / (vh * 0.85)));
+        photo.style.clipPath = `inset(0 ${((1 - r) * 100).toFixed(2)}% 0 0)`;
       }
       const sp = clamp((vh * 0.7 - s.top) / s.height);
-      steps.style.setProperty("--s", sp.toFixed(3));
+      if (sp.toFixed(3) === avance) return;
+      avance = sp.toFixed(3);
+      steps.style.setProperty("--s", avance);
       items.forEach((li, i) =>
         li.classList.toggle("is-on", sp > (i + 0.15) / items.length || (i === 0 && sp > 0)),
       );
@@ -88,6 +97,8 @@ export default function PrimeraVez() {
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(frame);
     };
+    const tamano = new ResizeObserver(medirLinea);
+    tamano.observe(steps);
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -98,6 +109,7 @@ export default function PrimeraVez() {
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(raf);
       io.disconnect();
+      tamano.disconnect();
     };
   }, []);
 

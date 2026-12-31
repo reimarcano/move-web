@@ -1,11 +1,12 @@
 import { useEffect } from "react";
+import { perseguir } from "../lib/inercia";
 
 /* Scroll sereno: con rueda o trackpad cada gesto avanza algo menos y llega con inercia
    suave, para recorrer la web sin prisa. No toca el táctil (el dedo manda), ni el
    teclado, ni la barra de desplazamiento; con movimiento reducido no hace nada. */
 
 const STEP = 0.72; // fracción del desplazamiento de cada gesto de rueda
-const EASE = 0.085; // cuánto se acerca al destino en cada fotograma (más bajo = más calma)
+const PESO = 0.19; // segundos que tarda, más o menos, en llegar al destino (más alto = más calma)
 const MAX_AHEAD = 1.5; // el destino nunca se aleja más de 1,5 pantallas de donde estás
 
 /* ¿La rueda actúa sobre algo con scroll propio (menú, panel, modal) que aún puede moverse? */
@@ -26,9 +27,11 @@ export function useScrollSereno() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!window.matchMedia("(pointer: fine)").matches) return;
 
+    const pagina = { va: 0, veloz: 0 };
     let target = 0;
-    let current = 0;
     let last = 0; // última posición que fijamos nosotros
+    let antes = 0;
+    let paso = 0; // milisegundos que avanza cada fotograma
     let raf = 0;
 
     const stop = () => {
@@ -36,17 +39,22 @@ export function useScrollSereno() {
       raf = 0;
     };
 
-    const frame = () => {
+    const frame = (ahora: number) => {
       // Si algo ajeno ha movido la página (teclado, barra, enlace), cedemos
       if (Math.abs(window.scrollY - last) > 2) {
         stop();
         return;
       }
-      current += (target - current) * EASE;
-      if (Math.abs(target - current) < 0.5) current = target;
-      window.scrollTo({ top: current, behavior: "instant" });
+      // Si el navegador se atasca un instante, se retoma el paso que llevaba en vez de
+      // recuperar el tiempo perdido con un salto
+      paso = Math.min(Math.max(ahora - antes, 4), paso * 1.5);
+      perseguir(pagina, target, PESO, paso);
+      antes = ahora;
+      const quieta = Math.abs(target - pagina.va) < 0.5 && Math.abs(pagina.veloz) < 12;
+      if (quieta) pagina.va = target;
+      window.scrollTo({ top: pagina.va, behavior: "instant" });
       last = window.scrollY;
-      raf = current === target ? 0 : requestAnimationFrame(frame);
+      raf = quieta ? 0 : requestAnimationFrame(frame);
     };
 
     const onWheel = (event: WheelEvent) => {
@@ -58,7 +66,15 @@ export function useScrollSereno() {
 
       event.preventDefault();
       const y = window.scrollY;
-      if (!raf) target = current = last = y; // un gesto nuevo parte de donde estás
+      if (!raf) {
+        // un gesto nuevo parte de donde estás, y de cero
+        target = pagina.va = last = y;
+        pagina.veloz = 0;
+        antes = performance.now();
+        paso = 16;
+      }
+      // Al cambiar de sentido se olvida lo que quedaba por recorrer: frena y vuelve
+      if ((target - pagina.va) * event.deltaY < 0) target = pagina.va;
 
       const unit = event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? window.innerHeight : 1;
       const max = document.documentElement.scrollHeight - window.innerHeight;

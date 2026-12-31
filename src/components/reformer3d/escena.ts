@@ -36,13 +36,12 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "../../lib/vendor/meshopt-decoder.js";
 import type { Archivos } from "./archivos";
 import { abrirEntorno } from "./entorno";
-import { FILA, TAN } from "./guion";
+import { FILA, TAN, aperturaDe } from "./guion";
 import { PLATO, crearTexturas, vestir } from "./materiales";
 import { AROS, geometriaMuelle, materialMuelle } from "./muelle";
 import { TOTAL, type Pose } from "./pose";
 
 const MUELLES = [-0.15, -0.075, 0, 0.075, 0.15];
-const ANCHO_IDEAL = 16 / 9;
 const DETALLE = 3; // más cerca de esto, los muelles se dibujan con su alambre
 const EJE = new Vector3(0, 0.36, 0); // punto alrededor del que se inclina la máquina
 
@@ -66,10 +65,11 @@ const MEGAS = 4.6;
 const REPOSO = 180; // milisegundos sin moverse
 const MARGEN = 0.1; // lo que se dibuja de más alrededor al ampliar
 
-type Opciones = { ligero: boolean };
+/** `calma`: espera a un buen momento para trabajar (con la página quieta). Los scripts de fotos no la necesitan */
+type Opciones = { ligero: boolean; calma?: () => Promise<void> };
 const deMuelle = (nodo: string) => nodo === "muelle" || nodo.startsWith("espiral");
 
-export async function crearEscena(canvas: HTMLCanvasElement, pose: Pose, { ligero }: Opciones, archivos: Archivos) {
+export async function crearEscena(canvas: HTMLCanvasElement, pose: Pose, { ligero, calma = async () => {} }: Opciones, archivos: Archivos) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.debug.checkShaderErrors = import.meta.env.DEV; // en producción solo sirve para esperar a la GPU
   renderer.toneMapping = CustomToneMapping;
@@ -83,10 +83,12 @@ export async function crearEscena(canvas: HTMLCanvasElement, pose: Pose, { liger
   const escena = new Scene();
   const camara = new PerspectiveCamera(24, 1, 0.3, 70);
 
+  await calma();
   const [reflejo, gltf] = await Promise.all([
     abrirEntorno(archivos.reflejos),
     new GLTFLoader().setMeshoptDecoder(MeshoptDecoder as never).parseAsync(archivos.modelo, ""),
   ]);
+  await calma();
   const texturas = crearTexturas(archivos.imagenes, renderer.capabilities.getMaxAnisotropy());
   escena.environment = reflejo;
   gltf.scene.updateMatrixWorld(true);
@@ -189,7 +191,7 @@ export async function crearEscena(canvas: HTMLCanvasElement, pose: Pose, { liger
       .multiplyScalar(pose.lejos)
       .add(mirada);
     camara.lookAt(mirada);
-    camara.fov = MathUtils.radToDeg(2 * Math.atan(TAN * abre));
+    camara.fov = MathUtils.radToDeg(2 * Math.atan(TAN * abre * pose.campo));
     camara.updateProjectionMatrix();
     camara.projectionMatrix.elements[8] -= pose.aLado;
     camara.projectionMatrix.elements[9] -= pose.arriba;
@@ -204,7 +206,7 @@ export async function crearEscena(canvas: HTMLCanvasElement, pose: Pose, { liger
     medida.set(ancho, alto);
     camara.aspect = ancho / alto;
     /* En pantallas poco anchas se abre un poco más, para que la máquina no pise el texto */
-    abre = camara.aspect < 1 ? 1 / Math.min(camara.aspect, 0.5) : Math.max(1, ANCHO_IDEAL / camara.aspect) ** 1.5;
+    abre = aperturaDe(camara.aspect);
     pide();
   }
 
@@ -311,7 +313,7 @@ export async function crearEscena(canvas: HTMLCanvasElement, pose: Pose, { liger
   medir();
   /* Todo se estrena antes de enseñarlo, cada cosa en su turno: hecho de una vez, el primer
      fotograma con la máquina se quedaba parado más de un segundo */
-  const turno = () => new Promise<void>((sigue) => setTimeout(sigue, 16));
+  const turno = () => new Promise<void>((sigue) => setTimeout(sigue, 16)).then(calma);
   const gl = renderer.getContext() as WebGL2RenderingContext;
   /* Hasta que la GPU acabe con lo pedido: sin esperarla, los estrenos se le amontonan */
   const termina = async () => {

@@ -1,7 +1,9 @@
 import { useEffect, useRef, type ElementType } from "react";
 
-/* Texto que se lee "respirando": cada palabra pasa de tenue a plena
-   al ritmo del scroll, como una lectura en voz baja. */
+/* Texto que se lee "respirando": la luz recorre la frase al ritmo del scroll, como una lectura
+   en voz baja. Pasa por varias palabras a la vez: de una en una se veía ir a saltos. */
+const OLA = 7; // palabras que se están encendiendo a la vez
+
 export default function TextoRespira({
   as: Tag = "p",
   text,
@@ -24,6 +26,7 @@ export default function TextoRespira({
 
     const spans = Array.from(element.querySelectorAll<HTMLElement>(".tr-word"));
     const total = spans.length;
+    const puesta = new Array<string>(total).fill("");
     let raf = 0;
 
     const frame = () => {
@@ -32,10 +35,13 @@ export default function TextoRespira({
       const rect = element.getBoundingClientRect();
       /* Empieza cuando el texto entra por abajo y termina con él a media pantalla */
       const progress = Math.max(0, Math.min(1, (vh * 0.9 - rect.top) / (rect.height + vh * 0.4)));
-      const reading = progress * (total + 2);
+      const reading = progress * (total + OLA);
       spans.forEach((span, index) => {
-        const lit = Math.max(0, Math.min(1, reading - index));
-        span.style.setProperty("--lit", lit.toFixed(3));
+        const t = Math.max(0, Math.min(1, (reading - index) / OLA));
+        const lit = (t * t * (3 - 2 * t)).toFixed(3);
+        if (lit === puesta[index]) return;
+        puesta[index] = lit;
+        span.style.setProperty("--lit", lit);
       });
     };
     const onScroll = () => {

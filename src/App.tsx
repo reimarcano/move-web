@@ -12,9 +12,7 @@ import {
 import { Helmet } from 'react-helmet-async';
 import { LazyMotion, domAnimation } from 'motion/react';
 
-import Layout from './components/Layout';
-import SpringLoader from './components/SpringLoader';
-import Home from './pages/Home';
+import { Carga, Home, Marco } from './variante';
 import NotFound from './pages/NotFound';
 import { canonicalForPath, NOT_FOUND_SEO, OG_IMAGE, seoByPath } from './seo';
 
@@ -117,7 +115,7 @@ export default function App() {
 
   return (
     <>
-      <SpringLoader active={normalizedPath === '/'} />
+      <Carga active={normalizedPath === '/'} />
       {/* Al compilar, las etiquetas del <head> las escribe scripts/prerender.ts */}
       {typeof window !== 'undefined' && <SeoManager />}
 
@@ -125,7 +123,7 @@ export default function App() {
       <LazyMotion features={domAnimation}>
         <Suspense fallback={null}>
           <Routes>
-            <Route path="/" element={<Layout />}>
+            <Route path="/" element={<Marco />}>
               <Route index element={<Home />} />
               <Route path="clases" element={<Classes />} />
               <Route path="precios" element={<Pricing />} />

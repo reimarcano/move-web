@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Orden } from "../../data/reformer3d";
+import { onIntro } from "../../lib/intro";
 import { pedirArchivos } from "./archivos";
 import { crearPose } from "./pose";
 import "./formatos.css";
@@ -16,7 +17,9 @@ import "./formatos.css";
    1. imágenes: cada texto con la suya. Es lo que va en el HTML y lo que ve quien pide menos
       movimiento, ahorra datos o tiene un teléfono que no puede con el 3D.
    2. escena: la máquina en 3D sustituye a las imágenes sin que nada cambie de sitio. Se
-      descarga al empezar a bajar: quien solo abre la página no gasta nada.
+      descarga con el primer gesto (mover el ratón o bajar): quien solo abre la página no gasta
+      nada. Y se construye con la página quieta, si se puede: hacerlo mientras se abría la portada la
+      frenaba.
    ──────────────────────────────────────────── */
 
 /* Los beneficios son los que ya cuenta la página de Clases */
@@ -37,13 +40,13 @@ const formatos = {
   },
 } as const;
 
-/* Con el grupo delante, el título dice en qué nos diferenciamos y el grupo cuenta cómo se nota */
+/* El título va solo, con la máquina. Lo que nos diferencia se cuenta una vez, en el primer texto */
 const guiones = {
-  privadas: { nota: "Técnica, cuidado y sensibilidad en cada sesión de Pilates Reformer.", bloques: [formatos.sola, formatos.cuatro] },
-  grupo: {
-    nota: "Grupos reducidos reales, de máximo 4 personas.",
-    bloques: [{ ...formatos.cuatro, texto: "Un acompañamiento cercano y consciente, con técnica, cuidado y sensibilidad en cada sesión." }, formatos.sola],
-  },
+  privadas: [formatos.sola, formatos.cuatro],
+  grupo: [
+    { ...formatos.cuatro, texto: "Grupos reducidos reales para un acompañamiento cercano y consciente, con técnica, cuidado y sensibilidad en cada sesión." },
+    formatos.sola,
+  ],
 };
 
 type Conexion = { saveData?: boolean; effectiveType?: string };
@@ -60,6 +63,38 @@ function admite3D() {
   return Boolean(prueba);
 }
 
+const espera = (ms: number) => new Promise<void>((sigue) => setTimeout(sigue, ms));
+
+const NACE = 2600; // lo que tarda la portada en nacer (HeroInmersivo)
+const QUIETA = 140; // milisegundos sin scroll para dar la página por quieta
+const PACIENCIA = 600; // lo más que se espera, en total, a que se quede quieta
+
+/* Los trabajos pesados piden turno para no frenar lo que se está viendo.
+   `nace`: espera a que la portada haya nacido, salvo que ya se esté bajando.
+   `calma`: espera a que la página esté quieta, con un tope: a quien baja sin parar, o ya está
+   cerca del apartado, la máquina tiene que llegarle a tiempo */
+function crearCalma(seccion: HTMLElement, signal: AbortSignal) {
+  let ultimo = -Infinity;
+  let nacida = Infinity;
+  let queda = PACIENCIA;
+  const baja = onIntro(() => (nacida = performance.now() + NACE));
+  signal.addEventListener("abort", baja);
+  window.addEventListener("scroll", () => (ultimo = performance.now()), { passive: true, signal });
+  const cerca = () => seccion.getBoundingClientRect().top < window.innerHeight * 1.6;
+  const nace = async () => {
+    while (!signal.aborted && ultimo < 0 && performance.now() < nacida) await espera(40);
+  };
+  const calma = async () => {
+    await nace();
+    while (!signal.aborted && queda > 0 && performance.now() - ultimo < QUIETA && !cerca()) {
+      const desde = performance.now();
+      await espera(40);
+      queda -= performance.now() - desde;
+    }
+  };
+  return { nace, calma };
+}
+
 function Imagen({ nombre }: { nombre: "titulo" | "sola" | "cuatro" }) {
   return (
     <picture className="r3d__foto">
@@ -70,7 +105,7 @@ function Imagen({ nombre }: { nombre: "titulo" | "sola" | "cuatro" }) {
 }
 
 export default function Formatos({ orden }: { orden: Orden }) {
-  const { nota, bloques } = guiones[orden];
+  const bloques = guiones[orden];
   const seccion = useRef<HTMLElement>(null);
   const lienzo = useRef<HTMLCanvasElement>(null);
   const [en3D, setEn3D] = useState(false);
@@ -81,19 +116,24 @@ export default function Formatos({ orden }: { orden: Orden }) {
     const descarga = new AbortController();
 
     const enciende = async () => {
-      if (!admite3D()) return;
+      const { nace, calma } = crearCalma(seccion.current!, descarga.signal);
       await new Promise<void>((sigue) => {
         if (window.scrollY > 8) return sigue();
-        window.addEventListener("scroll", () => sigue(), { passive: true, once: true, signal: descarga.signal });
+        const alGesto = { passive: true, once: true, signal: descarga.signal };
+        window.addEventListener("scroll", () => sigue(), alGesto);
+        window.addEventListener("pointermove", () => sigue(), alGesto);
       });
+      await nace();
+      if (!vivo || !admite3D()) return;
       const ligero = ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
       const [{ crearEscena }, { montar }, archivos] = await Promise.all([import("./escena"), import("./montaje"), pedirArchivos(ligero, descarga.signal)]);
+      await calma();
       if (!vivo) return;
       const pose = crearPose();
       let mueve = () => {};
       const desmonta = montar({ seccion: seccion.current!, orden, pose, alMover: () => mueve() });
       apaga.push(desmonta);
-      const escena = await crearEscena(lienzo.current!, pose, { ligero }, archivos);
+      const escena = await crearEscena(lienzo.current!, pose, { ligero, calma }, archivos);
       if (!vivo) return escena.destruye();
       mueve = escena.mueve;
 
@@ -137,10 +177,6 @@ export default function Formatos({ orden }: { orden: Orden }) {
         <h2 id="formatos-titulo">
           Lo que nos hace <em>diferentes.</em>
         </h2>
-        <div className="r3d__notas">
-          <h3>Atención personalizada</h3>
-          <p>{nota}</p>
-        </div>
       </div>
 
       {bloques.map((f) => (

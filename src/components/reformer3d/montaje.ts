@@ -1,9 +1,10 @@
 /* Une el scroll de la página (ScrollTrigger) con el guion: solo mueve la pose de la máquina.
-   Los textos son página normal; en móvil, al subir, se apagan antes de cruzarse con ella. */
+   Los textos son página normal; en móvil, el primero se apaga al subir antes de cruzarse con ella. */
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Orden } from "../../data/reformer3d";
+import { perseguir } from "../../lib/inercia";
 import { trazar } from "./curva";
 import { FILA, PLANOS, momentos, type Formato } from "./guion";
 import { crearPose, type Pose } from "./pose";
@@ -82,25 +83,21 @@ export function montar({ seccion, orden, pose, alMover }: Opciones) {
     const tl = gsap.timeline({ paused: true });
     moverEscena(tl, pose, formato, orden);
     if (formato !== "apaisado") {
-      tl.to(seccion.querySelector(".r3d__notas"), { opacity: 0, duration: 0.18, ease: "none" }, 1.06);
       tl.to(seccion.querySelector(".r3d__formato .r3d__texto"), { opacity: 0, duration: 0.2, ease: "none" }, momentos(formato).cambia + 1.02);
     }
 
     /* La máquina pesa: persigue al scroll con inercia, sin cambios bruscos de velocidad */
-    let [meta, va, veloz, enMarcha] = [0, 0, 0, false];
+    const maquina = { va: 0, veloz: 0 };
+    let [meta, enMarcha] = [0, false];
     const persigue = (_: number, ms: number) => {
-      const dt = Math.min(ms, 50) / 1000;
-      const w = 2 / PESO;
-      const falta = va - meta;
-      const freno = Math.exp(-w * dt);
-      const empuje = (veloz + w * falta) * dt;
-      veloz = (veloz - w * empuje) * freno;
-      va = meta + (falta + empuje) * freno;
-      if (Math.abs(va - meta) < 0.0004 && Math.abs(veloz) < 0.004) {
-        [va, veloz, enMarcha] = [meta, 0, false];
+      perseguir(maquina, meta, PESO, ms);
+      if (Math.abs(maquina.va - meta) < 0.0004 && Math.abs(maquina.veloz) < 0.004) {
+        maquina.va = meta;
+        maquina.veloz = 0;
+        enMarcha = false;
         gsap.ticker.remove(persigue);
       }
-      tl.time(va);
+      tl.time(maquina.va);
       alMover();
     };
     const mira = (st: ScrollTrigger) => {

@@ -17,6 +17,9 @@ import type { Pose } from "./pose";
 export const CAMPO = 24; // grados que abarca la cámara por el lado corto de la pantalla
 export const TAN = Math.tan(((CAMPO / 2) * Math.PI) / 180);
 
+/** Cuánto se abre el encuadre según la forma de la pantalla (ancho entre alto) */
+export const aperturaDe = (forma: number) => (forma < 1 ? 1 / Math.min(forma, 0.5) : Math.max(1, 16 / 9 / forma) ** 1.5);
+
 /** `corto`: teléfonos pequeños de pie, donde el texto llega más arriba */
 export type Formato = "apaisado" | "vertical" | "corto";
 type Plano = Partial<Omit<Pose, "sale" | "carro">>;
@@ -44,14 +47,14 @@ const apaisado: Planos = {
 
 const vertical: Planos = {
   asoma: { giro: -64, alto: 11, lejos: 6.4, x: 0, y: 0.7, z: 0, aLado: 0, arriba: 0.5, vuela: 0.34, cabecea: 48, ladea: -4, vira: 32 },
-  titulo: { giro: -56, alto: 18, lejos: 6.1, x: 0, y: 0.7, z: 0, aLado: 0, arriba: -0.22, vuela: 0.34, cabecea: 32, ladea: -12, vira: 12 },
+  titulo: { giro: -56, alto: 18, lejos: 6.1, x: 0, y: 0.7, z: 0, aLado: 0, arriba: -0.06, vuela: 0.34, cabecea: 32, ladea: -12, vira: 12 },
   sola: { giro: -50, alto: 16, lejos: 7, x: 0, y: 0.4, z: 0, aLado: 0, arriba: 0.3, vuela: 0, cabecea: 0, ladea: 0, vira: 0 },
   cuatro: { giro: -74, alto: 32, lejos: 11, x: 0, y: 0.3, z: 0.62, aLado: 0, arriba: 0.3, vuela: 0, cabecea: 0, ladea: 0, vira: 0 },
 };
 
 const corto: Planos = {
   ...vertical,
-  titulo: { ...vertical.titulo, lejos: 6.8, arriba: -0.26 },
+  titulo: { ...vertical.titulo, lejos: 6.8, arriba: -0.04 },
   sola: { ...vertical.sola, lejos: 7.6, arriba: 0.5 },
   cuatro: { ...vertical.cuatro, lejos: 13.6, arriba: 0.54 },
 };

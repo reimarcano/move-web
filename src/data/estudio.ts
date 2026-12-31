@@ -187,6 +187,9 @@ export const GENESIS = {
   rol: "Fundadora e instructora",
   texto:
     "Instructora y fundadora de MOVE Pilates Boutique en Pozuelo de Alarcón. Cada clase que diseña parte de una convicción: que moverse bien cambia cómo te sientes, cómo te mueves y cómo te habitas.",
+  /* La misma frase que la home de siempre. Con la nueva home se lee aquí, y no allí */
+  filosofia:
+    "“Move no es solo un estudio de Pilates Reformer, es un refugio en Pozuelo de Alarcón diseñado con intención, sensibilidad y propósito. Un espacio donde cada detalle está pensado para invitarte a reconectar contigo.”",
 };
 
 export const WHATSAPP_VISITA = whatsappUrl(MENSAJES.visita);
