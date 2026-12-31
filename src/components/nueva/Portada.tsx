@@ -1,9 +1,9 @@
 import { VALORACION_PRECIO, VALORACION_WHATSAPP_URL } from "../../data/valoracion";
 
 /* Portada de la nueva home: una pantalla y poco más.
-   El titular, el precio y los dos botones están desde el primer fotograma, escritos en el HTML. La
-   foto nace de un punto y se abre en círculo, como hasta ahora, pero sola: en segundo y medio, sin
-   esperar al scroll ni al JavaScript (es una animación de CSS). */
+   Todo está escrito en el HTML y entra solo, con CSS, sin esperar al scroll ni al JavaScript. La foto
+   nace de un punto y se abre en círculo mientras llega el texto, por este orden: Pilates; Reformer,
+   que sale de un desenfoque como todas las cursivas; las dos líneas pequeñas a la vez; y el resto. */
 
 export default function Portada() {
   return (

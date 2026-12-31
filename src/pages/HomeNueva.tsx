@@ -7,17 +7,19 @@ import Tarifas from "../components/nueva/Tarifas";
 import Preguntas from "../components/nueva/Preguntas";
 import Ubicacion from "../components/nueva/Ubicacion";
 import { useAnclas } from "../components/nueva/useAnclas";
+import { useCursivas } from "../components/nueva/useCursivas";
 import "../components/nueva/nueva.css";
 
 let primeraCarga = true;
 
-/* PROPUESTA de nueva home, sin publicar. Solo se compila con VITE_HOME=nueva (ver App.tsx y Layout.tsx).
+/* La home. Se compila con VITE_HOME=nueva (ver vite.config.ts); sin ella sale la anterior, Home.tsx.
    Qué es → por qué es distinto → cómo se empieza → quién lo cuenta → cuánto cuesta → dudas → dónde.
    La filosofía va con Génesis, en Nuestro estudio. */
 export default function HomeNueva() {
   const raiz = useRef<HTMLDivElement>(null);
   const [aplaza] = useState(() => primeraCarga);
   useAnclas();
+  useCursivas(raiz);
 
   /* En la primera carga el navegador pinta la portada sin colocar antes lo que está lejos (nueva.css).
      Después se coloca el resto por tramos, en sus ratos libres; de golpe si alguien ya va hacia abajo */

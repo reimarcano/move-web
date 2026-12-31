@@ -706,21 +706,26 @@ html {
     :is(h1, h2):is(.reveal, .reveal *) :is(em, .italic) { opacity: 1; filter: none; transition: none; }
   }
 
-  /* Botón de WhatsApp: respira tres veces al llegar, para que se sepa dónde está, y se queda quieto */
-  @keyframes burbuja-respira {
-    0%, 100% { transform: scale(1); }
-    45%      { transform: scale(1.045); }
+  /* Botón de WhatsApp: late como un corazón, dos golpes y una pausa larga */
+  @keyframes heartbeat {
+    0%   { transform: scale(1);    }
+    8%   { transform: scale(1.06); }  /* lub */
+    16%  { transform: scale(1);    }  /* reposo */
+    24%  { transform: scale(1.04); }  /* dub */
+    32%  { transform: scale(1);    }  /* reposo */
+    100% { transform: scale(1);    }  /* pausa larga */
   }
 
-  @keyframes burbuja-eco {
-    0%   { transform: scale(1);   opacity: 0; }
-    20%  { opacity: 0.22; }
-    100% { transform: scale(1.4); opacity: 0; }
+  @keyframes heartbeat-ring {
+    0%   { transform: scale(1);    opacity: 0.35; }
+    30%  { transform: scale(1.5);  opacity: 0;    }
+    100% { transform: scale(1.5);  opacity: 0;    }
   }
 
   .whatsapp-bubble {
-    animation: burbuja-respira 4.4s ease-in-out 2s 3;
+    animation: heartbeat 2.8s ease-in-out infinite;
     position: relative;
+    box-shadow: 0 0 0 1px rgb(246 243 236 / 0.4); /* sobre el pie marrón, el borde claro dibuja el círculo */
   }
 
   .whatsapp-bubble::before {
@@ -730,8 +735,7 @@ html {
     border-radius: 50%;
     background: #493523;
     z-index: -1;
-    opacity: 0;
-    animation: burbuja-eco 4.4s ease-out 2s 3;
+    animation: heartbeat-ring 2.8s ease-out infinite;
   }
 
   .whatsapp-bubble:hover {

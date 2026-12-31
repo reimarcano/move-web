@@ -4,12 +4,13 @@ import { Menu, X } from "lucide-react";
 import { VALORACION_WHATSAPP_URL } from "../../data/valoracion";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import { useScrollSereno } from "../../hooks/useScrollSereno";
+import BurbujaWhatsapp from "../BurbujaWhatsapp";
 import Layout from "../Layout";
 import Pie from "../Pie";
-import ReservaFlotante, { useReservaPropia } from "./ReservaFlotante";
+import { useReservaPropia } from "./useReservaPropia";
 
 /* El marco de la nueva home. Las demás páginas siguen con el suyo (Layout), sin cambios.
-   Diferencias: sin galería de Instagram y una sola reserva a la vista. El pie es el mismo. */
+   Diferencias: sin galería de Instagram y una sola reserva a la vista. El WhatsApp y el pie son los mismos. */
 export default function LayoutNuevo() {
   const { pathname } = useLocation();
   return pathname === "/" ? <MarcoHome /> : <Layout />;
@@ -156,7 +157,7 @@ function MarcoHome() {
         <Outlet />
       </main>
 
-      <ReservaFlotante visible={!propia && !cabecera && !menu} />
+      <BurbujaWhatsapp />
       <div className="pi" data-bloque="pie"><Pie /></div>
     </div>
   );
