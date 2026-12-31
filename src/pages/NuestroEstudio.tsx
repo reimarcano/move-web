@@ -72,6 +72,7 @@ export default function NuestroEstudio() {
               {GENESIS.nombre} <em>{GENESIS.apellido}</em>
             </h2>
             <p className="m-text reveal reveal-delay-2">{GENESIS.texto}</p>
+            {import.meta.env.HOME_NUEVA && <p className="m-quote es-filosofia reveal reveal-delay-3">{GENESIS.filosofia}</p>}
           </div>
         </section>
       </div>

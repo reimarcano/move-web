@@ -11,7 +11,7 @@ export default function Ubicacion() {
     <section id="ubicacion" className="ub" data-bloque="ubicacion" aria-labelledby="ubicacion-titulo">
       <div className="ub-copy">
         <h2 id="ubicacion-titulo" className="nv-titulo reveal">
-          Nos vemos <em>en MOVE.</em>
+          Nos vemos <em>en Move.</em>
         </h2>
         <div className="ub-datos">
           <address>
@@ -31,8 +31,8 @@ export default function Ubicacion() {
           </dl>
         </div>
         <div className="ub-acciones">
-          <a href={GOOGLE_RESENAS_URL} target="_blank" rel="noreferrer" className="btn-outline" data-mapa>Cómo llegar</a>
-          <a href={whatsappUrl(MENSAJES.general)} target="_blank" rel="noreferrer" className="nv-enlace">Consultar disponibilidad</a>
+          <a href={GOOGLE_RESENAS_URL} target="_blank" rel="noreferrer" className="btn-primary" data-mapa>Cómo llegar</a>
+          <a href={whatsappUrl(MENSAJES.general)} target="_blank" rel="noreferrer" className="btn-primary">Consultar disponibilidad</a>
         </div>
       </div>
       <figure ref={foto} className="ub-foto">

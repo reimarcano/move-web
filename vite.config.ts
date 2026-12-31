@@ -12,6 +12,8 @@ export default defineConfig(({mode}) => {
     plugins: [react(), tailwindcss()],
     define: {
       'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
+      // Lo que cambia en las demás páginas cuando se enciende la nueva home (Nuestro estudio: la filosofía)
+      'import.meta.env.HOME_NUEVA': JSON.stringify(homeNueva),
     },
     resolve: {
       alias: [

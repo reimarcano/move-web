@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { VALORACION_WHATSAPP_URL } from "../../data/valoracion";
 
-/** ¿Se ve ya el botón de reserva de la propia página (portada o valoración), o el pie? */
+/** ¿Se ve ya el botón de reserva de la propia página, los pasos que llevan a él, o el pie? */
 export function useReservaPropia() {
   const [propia, setPropia] = useState(true);
   useEffect(() => {
@@ -10,7 +10,7 @@ export function useReservaPropia() {
       for (const e of entradas) dentro[e.isIntersecting ? "add" : "delete"](e.target);
       setPropia(dentro.size > 0);
     });
-    document.querySelectorAll("[data-reserva], .pi").forEach((el) => io.observe(el));
+    document.querySelectorAll("[data-reserva], .pv-steps, .pv-cta a, .pi").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
   return propia;

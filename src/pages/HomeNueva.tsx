@@ -1,19 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import Portada from "../components/nueva/Portada";
 import Diferencias from "../components/nueva/Diferencias";
-import Valoracion from "../components/nueva/Valoracion";
+import PrimeraVez from "../components/PrimeraVez";
 import Resenas from "../components/nueva/Resenas";
 import Tarifas from "../components/nueva/Tarifas";
 import Preguntas from "../components/nueva/Preguntas";
 import Ubicacion from "../components/nueva/Ubicacion";
-import Filosofia from "../components/nueva/Filosofia";
 import { useAnclas } from "../components/nueva/useAnclas";
 import "../components/nueva/nueva.css";
 
 let primeraCarga = true;
 
 /* PROPUESTA de nueva home, sin publicar. Solo se compila con VITE_HOME=nueva (ver App.tsx y Layout.tsx).
-   Qué es → por qué es distinto → cómo se empieza → quién lo cuenta → cuánto cuesta → dudas → dónde → por qué. */
+   Qué es → por qué es distinto → cómo se empieza → quién lo cuenta → cuánto cuesta → dudas → dónde.
+   La filosofía va con Génesis, en Nuestro estudio. */
 export default function HomeNueva() {
   const raiz = useRef<HTMLDivElement>(null);
   const [aplaza] = useState(() => primeraCarga);
@@ -53,12 +53,13 @@ export default function HomeNueva() {
     <div ref={raiz} className="w-full inicio nueva" data-aplaza={aplaza || undefined}>
       <Portada />
       <Diferencias />
-      <Valoracion />
+      <div data-bloque="valoracion">
+        <PrimeraVez />
+      </div>
       <Resenas />
       <Tarifas />
       <Preguntas />
       <Ubicacion />
-      <Filosofia />
     </div>
   );
 }

@@ -1330,11 +1330,18 @@ html {
 .es-guide-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .es-guide-copy { display: flex; flex-direction: column; justify-content: center; padding: 40px var(--section-x) 96px; }
 .es-guide-copy .m-text { max-width: 46ch; margin-top: 20px; color: var(--color-paper-2); }
+.es-filosofia { max-width: 34ch; margin-top: clamp(20px, 5svh, 48px); }
+/* En horizontal, presentación y frase caben siempre en una pantalla: la página pasa de carta en carta */
+@media (min-width: 768px) and (orientation: landscape) {
+  .es-guide-copy:has(.es-filosofia) { padding-block: 5svh; }
+  .es-filosofia { font-size: clamp(19px, min(2.2vw, 3.9svh), var(--fs-h3)); line-height: 1.36; }
+}
 /* Se llega de una vez: el texto entra con la carta, sin desenfoque */
 .es-guide .reveal { filter: none; transform: translateY(12px); transition-duration: 0.5s; }
 .es-guide .reveal.visible { transform: none; }
 .es-guide .reveal-delay-1 { transition-delay: 0.06s; }
 .es-guide .reveal-delay-2 { transition-delay: 0.12s; }
+.es-guide .reveal-delay-3 { transition-delay: 0.18s; }
 
 @media (min-width: 768px) {
   .es { --carta: 48px; --es-techo: 64px; }
