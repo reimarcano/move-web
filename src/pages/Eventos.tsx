@@ -61,7 +61,7 @@ function CapituloExperiencia({ experiencia, primero }: { experiencia: Experienci
               tabIndex={copia ? -1 : undefined}
               aria-label={`Ampliar foto: ${foto.alt}`}
             >
-              <img src={foto.src} alt="" loading="lazy" decoding="async" draggable={false} />
+              <img src={foto.src} alt={copia ? "" : foto.alt} loading="lazy" decoding="async" draggable={false} />
             </button>
           )}
         </FilaFotos>
