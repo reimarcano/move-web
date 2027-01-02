@@ -9,7 +9,7 @@ export default function NotFound() {
       <section className="m-section">
         <div className="m-head">
           <span className="m-eyebrow reveal">Error 404</span>
-          <h1 className="m-title text-display reveal reveal-delay-1">
+          <h1 className="m-title text-h1 reveal reveal-delay-1">
             Esta página <em>no existe.</em>
           </h1>
           <p className="m-intro reveal reveal-delay-2">
