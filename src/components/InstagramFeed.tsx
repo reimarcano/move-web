@@ -30,7 +30,7 @@ export default function InstagramFeed() {
           >
             <img
               src={src}
-              alt=""
+              alt={copia ? "" : alt}
               loading="lazy"
               decoding="async"
               draggable={false}
