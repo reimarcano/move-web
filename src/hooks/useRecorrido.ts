@@ -2,13 +2,13 @@ import { useCallback, useEffect, useRef, type RefObject } from "react";
 import { crearPaginador } from "../lib/paginador";
 
 /* ────────────────────────────────────────────
-   Los movimientos de las páginas por cartas (Clases y Precios):
+   Los movimientos de Clases, Precios y Nuestro estudio:
 
    1. La carta: la segunda sección sube sobre la apertura, que se
       hunde, igual que en la portada del Home.                         data-carta
    2. Las cartas: en pantallas grandes la página sigue a la rueda y
       se posa siempre en una sección entera (lib/paginador.ts).        data-parada
-      En el móvil manda el dedo.
+      En el móvil manda el dedo. Clases no lo usa: allí el scroll es libre.
 
    Devuelve `llevarA(selector)`, que lleva la página a otra sección.
    ──────────────────────────────────────────── */
@@ -92,7 +92,7 @@ function paginar(raiz: HTMLElement) {
   };
 }
 
-export function useRecorrido(ref: RefObject<HTMLElement | null>, viva: boolean) {
+export function useRecorrido(ref: RefObject<HTMLElement | null>, viva: boolean, deCartaEnCarta = true) {
   const irA = useRef(deslizar);
 
   useEffect(() => {
@@ -107,7 +107,7 @@ export function useRecorrido(ref: RefObject<HTMLElement | null>, viva: boolean) 
     let paginas: ReturnType<typeof paginar> | null = null;
     const alCambiar = () => {
       paginas?.quitar();
-      paginas = grande.matches ? paginar(raiz) : null;
+      paginas = deCartaEnCarta && grande.matches ? paginar(raiz) : null;
       irA.current = paginas?.ir ?? deslizar;
     };
     alCambiar();
@@ -122,7 +122,7 @@ export function useRecorrido(ref: RefObject<HTMLElement | null>, viva: boolean) 
       irA.current = deslizar;
       soltarApertura();
     };
-  }, [ref, viva]);
+  }, [ref, viva, deCartaEnCarta]);
 
   return useCallback(
     (selector: string) => {

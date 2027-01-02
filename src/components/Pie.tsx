@@ -46,7 +46,7 @@ export default function Pie() {
               className="mb-5 font-normal leading-normal"
               style={{ 
                 fontFamily: 'var(--font-sans)',
-                fontSize: 'var(--fs-micro)',
+                fontSize: 'var(--fs-label)',
                 color: 'rgba(246,243,236,0.45)',
                 textTransform: 'uppercase',
                 letterSpacing: '0.15em'
@@ -88,7 +88,7 @@ export default function Pie() {
               className="mb-5 font-normal leading-normal"
               style={{ 
                 fontFamily: 'var(--font-sans)',
-                fontSize: 'var(--fs-micro)',
+                fontSize: 'var(--fs-label)',
                 color: 'rgba(246,243,236,0.45)',
                 textTransform: 'uppercase',
                 letterSpacing: '0.15em'
@@ -159,7 +159,7 @@ export default function Pie() {
               className="mb-5 font-normal leading-normal"
               style={{ 
                 fontFamily: 'var(--font-sans)',
-                fontSize: 'var(--fs-micro)',
+                fontSize: 'var(--fs-label)',
                 color: 'rgba(246,243,236,0.45)',
                 textTransform: 'uppercase',
                 letterSpacing: '0.15em'
@@ -209,7 +209,7 @@ export default function Pie() {
             className="m-0 text-center md:text-left font-normal"
             style={{ 
               fontFamily: 'var(--font-sans)',
-              fontSize: 'var(--fs-micro)',
+              fontSize: 'var(--fs-label)',
               color: 'rgba(246,243,236,0.35)'
             }}
           >
@@ -219,7 +219,7 @@ export default function Pie() {
             className="m-0 text-center md:text-right font-normal"
             style={{ 
               fontFamily: 'var(--font-sans)',
-              fontSize: 'var(--fs-micro)',
+              fontSize: 'var(--fs-label)',
               color: 'rgba(246,243,236,0.35)'
             }}
           >

@@ -30,7 +30,7 @@ export default function Contacto() {
       <section className="m-section">
         <div className="m-head">
           <span className="m-eyebrow reveal">Contacto</span>
-          <h1 className="m-title text-display reveal reveal-delay-1">
+          <h1 className="m-title text-h1 reveal reveal-delay-1">
             Estamos aquí <em>para ti.</em>
           </h1>
           <p className="m-intro reveal reveal-delay-2">

@@ -144,9 +144,9 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
           <p className="mx-auto mb-2 text-label leading-[1.4] text-[#5E5146] sm:hidden">Usamos cookies necesarias y, con tu permiso, para mejorar tu experiencia y mostrarte nuestra ubicación. <a href="/cookies" className="text-[#7F7763] underline underline-offset-2">Política</a></p>
           <p className="mx-auto mb-2 hidden max-w-[700px] text-label leading-[1.5] text-[#5E5146] sm:block">Utilizamos cookies necesarias para que la web funcione y, si lo autorizas, para mejorar nuestros servicios, analizar el uso de la web y mostrarte nuestra ubicación con Google Maps. Consulta nuestra <a href="/cookies" className="text-[#7F7763] underline underline-offset-2">Política de cookies</a>.</p>
           <div className="grid grid-cols-3 gap-1.5 sm:mx-auto sm:flex sm:w-fit sm:items-center sm:gap-x-2">
-            <button type="button" onClick={() => saveConsent(EMPTY_PREFERENCES)} className="btn-outline w-full !px-1.5 !py-2 text-micro sm:w-auto sm:!px-3">RECHAZAR</button>
-            <button type="button" onClick={openPreferences} className="btn-outline w-full border-transparent !px-1.5 !py-2 text-micro sm:w-auto sm:!px-3">PERSONALIZAR</button>
-            <button type="button" onClick={() => saveConsent(ALL_PREFERENCES)} className="btn-primary w-full !px-1.5 !py-2 text-micro sm:w-auto sm:!px-3">ACEPTAR</button>
+            <button type="button" onClick={() => saveConsent(EMPTY_PREFERENCES)} className="btn-outline w-full !px-1.5 !py-2 sm:w-auto sm:!px-3">RECHAZAR</button>
+            <button type="button" onClick={openPreferences} className="btn-outline w-full border-transparent !px-1.5 !py-2 sm:w-auto sm:!px-3">PERSONALIZAR</button>
+            <button type="button" onClick={() => saveConsent(ALL_PREFERENCES)} className="btn-primary w-full !px-1.5 !py-2 sm:w-auto sm:!px-3">ACEPTAR</button>
           </div>
         </aside>
       )}

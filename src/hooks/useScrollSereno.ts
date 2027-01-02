@@ -1,12 +1,15 @@
 import { useEffect } from "react";
+import { crearEncaje } from "../lib/encaje";
 import { perseguir } from "../lib/inercia";
 
 /* Scroll sereno: con rueda o trackpad cada gesto avanza algo menos y llega con inercia
    suave, para recorrer la web sin prisa. No toca el táctil (el dedo manda), ni el
-   teclado, ni la barra de desplazamiento; con movimiento reducido no hace nada. */
+   teclado, ni la barra de desplazamiento; con movimiento reducido no hace nada.
+   Si la página tiene una sección con [data-encaja], se para en ella (lib/encaje.ts). */
 
 const STEP = 0.72; // fracción del desplazamiento de cada gesto de rueda
 const PESO = 0.19; // segundos que tarda, más o menos, en llegar al destino (más alto = más calma)
+const SILENCIO = 130; // ms sin rueda: se ha soltado
 const MAX_AHEAD = 1.5; // el destino nunca se aleja más de 1,5 pantallas de donde estás
 
 /* ¿La rueda actúa sobre algo con scroll propio (menú, panel, modal) que aún puede moverse? */
@@ -33,10 +36,20 @@ export function useScrollSereno() {
     let antes = 0;
     let paso = 0; // milisegundos que avanza cada fotograma
     let raf = 0;
+    let silencio = 0;
+    const encaje = crearEncaje();
 
     const stop = () => {
       cancelAnimationFrame(raf);
       raf = 0;
+    };
+
+    // un gesto nuevo parte de donde estás, y de cero
+    const partir = () => {
+      target = pagina.va = last = window.scrollY;
+      pagina.veloz = 0;
+      antes = performance.now();
+      paso = 16;
     };
 
     const frame = (ahora: number) => {
@@ -66,22 +79,31 @@ export function useScrollSereno() {
 
       event.preventDefault();
       const y = window.scrollY;
-      if (!raf) {
-        // un gesto nuevo parte de donde estás, y de cero
-        target = pagina.va = last = y;
-        pagina.veloz = 0;
-        antes = performance.now();
-        paso = 16;
-      }
+      const viaja = raf !== 0;
+      if (!viaja) partir();
       // Al cambiar de sentido se olvida lo que quedaba por recorrer: frena y vuelve
       if ((target - pagina.va) * event.deltaY < 0) target = pagina.va;
 
       const unit = event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? window.innerHeight : 1;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const reach = window.innerHeight * MAX_AHEAD;
-      const next = target + event.deltaY * unit * STEP;
-      target = Math.min(Math.max(next, y - reach, 0), y + reach, max);
+      const avance = event.deltaY * unit;
+      const next = Math.min(Math.max(target + avance * STEP, y - reach, 0), y + reach, max);
+      const hasta = encaje.ajustar(event.timeStamp, avance, target, next, viaja);
+      if (hasta === null) return;
+      target = hasta;
+      if (!raf) raf = requestAnimationFrame(frame);
 
+      clearTimeout(silencio);
+      silencio = window.setTimeout(soltar, SILENCIO);
+    };
+
+    const soltar = () => {
+      if (Math.abs(window.scrollY - last) > 2) return; // otro ha movido la página
+      const fin = encaje.soltar(target);
+      if (fin === target) return;
+      if (!raf) partir();
+      target = fin;
       if (!raf) raf = requestAnimationFrame(frame);
     };
 
@@ -89,6 +111,7 @@ export function useScrollSereno() {
 
     return () => {
       stop();
+      clearTimeout(silencio);
       window.removeEventListener("wheel", onWheel);
     };
   }, []);

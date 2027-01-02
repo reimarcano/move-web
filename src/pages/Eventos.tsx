@@ -138,7 +138,7 @@ export default function Eventos() {
             <a href={WHATSAPP_LISTA_ESPERA} target="_blank" rel="noopener noreferrer" className="btn-primary">
               Apúntame a la lista de espera
             </a>
-            <p className="m-text text-label text-mid">Te respondemos por WhatsApp en horario del estudio.</p>
+            <p className="m-text text-small text-mid">Te respondemos por WhatsApp en horario del estudio.</p>
           </div>
         </div>
       </section>

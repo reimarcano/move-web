@@ -181,7 +181,7 @@ export default function Reviews() {
           href={GOOGLE_RESENAS_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-outline flex items-center justify-center gap-2 w-fit whitespace-nowrap px-5 text-micro tracking-[0.09em] sm:px-8 sm:text-label sm:tracking-[0.12em]"
+          className="btn-outline flex items-center justify-center gap-2 w-fit whitespace-nowrap px-5 tracking-[0.05em] sm:px-8 sm:tracking-[0.12em]"
         >
           <GoogleLogo />
           Ver todas las reseñas en Google
